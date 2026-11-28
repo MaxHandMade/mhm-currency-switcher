@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Internal
 
-- `bin/build-release.py --list-shipped` prints what the ZIP would contain without building it, and `bin/test-distignore.py` pins the total (343, the 2.3.1 package). A file that would ship without anyone deciding so now fails CI instead of passing every check that names a specific file.
+- **The shipped file list is pinned.** `bin/shipped-manifest.txt` holds the 343 files of the 2.3.1 download from WordPress.org. `bin/build-release.py` refuses to build when the tree it would package differs from the list (it names each extra and each missing file), and checks that the ZIP holds exactly the files it staged. `bin/test-distignore.py` runs the same comparison in CI, so a change to `.distignore` or to the tracked files that alters the package fails there. `--list-shipped` prints the list without building; `--write-manifest` accepts a reviewed change.
 
 ## [2.3.1] - 2026-11-21
 

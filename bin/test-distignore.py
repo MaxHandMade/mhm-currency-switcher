@@ -19,7 +19,7 @@ importlib (build-release.py has a hyphen in its filename, so it cannot be
 imported with a plain `import` statement) — a reimplementation here would
 drift from the shipped function and could pass while the real one fails.
 
-It also pins the TOTAL number of shipped files (see EXPECTED_SHIPPED).
+It also pins the whole shipped file list (bin/shipped-manifest.txt).
 
 Usage:
     python bin/test-distignore.py
@@ -36,7 +36,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BUILD_RELEASE_PATH = ROOT / "bin" / "build-release.py"
 DISTIGNORE_PATH = ROOT / ".distignore"
-EXPECTED_SHIPPED = 343
 
 
 def load_build_release():
@@ -137,18 +136,25 @@ def main() -> int:
 
     # Shipped-surface lock (pre-ZIP law, Kural 7). Every check above names a
     # file; none of them can see a file nobody thought of. The surface grows
-    # by falling outside the rules, not by breaking one, so the total is
-    # pinned here. The count comes from the builder's own walk
-    # (iter_shipped), the same one that fills the ZIP.
+    # by falling outside the rules, not by breaking one, so the whole list is
+    # pinned in bin/shipped-manifest.txt, and compared as a set: a count alone
+    # stays green when one file arrives and another leaves. The list comes
+    # from the builder's own walk (iter_shipped), the one that fills the ZIP,
+    # and build-release.py refuses to build when it disagrees.
     #
-    # When this fails: run `python bin/build-release.py --list-shipped`,
-    # justify every new or missing entry against the previous release, then
-    # update EXPECTED_SHIPPED. A break here is the gate working.
-    # 343 = the 2.3.1 package on WordPress.org (trunk, tag and download agree).
+    # When this fails: read the NOT IN MANIFEST / MISSING lines, justify each
+    # against the previous release, then run
+    # `python bin/build-release.py --write-manifest`. A break here is the gate
+    # working. 343 entries = the 2.3.1 download from WordPress.org.
     shipped = list(build_release.iter_shipped(patterns))
+    added, missing = build_release.manifest_diff(shipped)
+    for rel in added:
+        print(f"       NOT IN MANIFEST : {rel}")
+    for rel in missing:
+        print(f"       MISSING         : {rel}")
     check(
-        f"shipped surface is {EXPECTED_SHIPPED} files (found {len(shipped)})",
-        len(shipped) == EXPECTED_SHIPPED,
+        f"shipped surface matches bin/shipped-manifest.txt ({len(shipped)} files)",
+        bool(build_release.load_manifest()) and not added and not missing,
     )
 
     print()

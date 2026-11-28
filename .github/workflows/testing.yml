@@ -52,7 +52,7 @@ jobs:
       - name: WP.org compliance gate (no legacy prefix)
         run: bash bin/check-legacy-tokens.sh --source
 
-      - name: .distignore pattern gate (languages/ exclusion)
+      - name: .distignore pattern gate + shipped-surface manifest
         run: python3 bin/test-distignore.py
 
   phpunit:

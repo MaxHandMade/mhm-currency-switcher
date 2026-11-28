@@ -7,6 +7,7 @@ Produces: build/mhm-currency-switcher.<version>.zip
 Usage:
     python bin/build-release.py                  # build the ZIP
     python bin/build-release.py --list-shipped   # list what would ship, build nothing
+    python bin/build-release.py --write-manifest # accept the current surface
 
 What it does:
     1. Reads the version from mhm-currency-switcher.php
@@ -39,6 +40,10 @@ BUILD_DIR = ROOT / "build"
 STAGING_DIR = BUILD_DIR / "zip-staging" / PLUGIN_SLUG
 DISTIGNORE = ROOT / ".distignore"
 MAIN_PLUGIN_FILE = ROOT / f"{PLUGIN_SLUG}.php"
+# The accepted shipped surface, one relative path per line, sorted. The build
+# refuses to run when the walk disagrees with it, and bin/test-distignore.py
+# checks the same thing in CI (pre-ZIP law, Kural 7). bin/ never ships.
+MANIFEST = ROOT / "bin" / "shipped-manifest.txt"
 
 VERSION_RE = re.compile(r"define\(\s*'MHMCS_VERSION'\s*,\s*'([^']+)'\s*\)\s*;")
 
@@ -160,6 +165,23 @@ def create_zip(version: str) -> Path:
     return zip_path
 
 
+def load_manifest() -> list[str]:
+    if not MANIFEST.exists():
+        return []
+    return [
+        line.strip()
+        for line in MANIFEST.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+
+
+def manifest_diff(shipped: list[str]) -> tuple[list[str], list[str]]:
+    """Return (would ship but not accepted, accepted but would not ship)."""
+    accepted = set(load_manifest())
+    walked = set(shipped)
+    return sorted(walked - accepted), sorted(accepted - walked)
+
+
 def main() -> int:
     if not MAIN_PLUGIN_FILE.exists():
         sys.exit(f"ERROR: {MAIN_PLUGIN_FILE} not found")
@@ -175,6 +197,23 @@ def main() -> int:
         print(f"[build] Shipped  : {len(shipped)} files")
         return 0
 
+    if "--write-manifest" in sys.argv[1:]:
+        shipped = sorted(iter_shipped(patterns))
+        MANIFEST.write_text("\n".join(shipped) + "\n", encoding="utf-8", newline="\n")
+        print(f"[build] Manifest : {len(shipped)} files -> {MANIFEST}")
+        return 0
+
+    added, missing = manifest_diff(list(iter_shipped(patterns)))
+    if added or missing:
+        for rel in added:
+            print(f"[build] NOT IN MANIFEST : {rel}")
+        for rel in missing:
+            print(f"[build] MISSING         : {rel}")
+        sys.exit(
+            "ERROR: the tree does not match bin/shipped-manifest.txt. Remove the "
+            "stray files, or justify each change and run --write-manifest."
+        )
+
     version = read_version()
 
     print(f"[build] Plugin   : {PLUGIN_SLUG}")
@@ -186,6 +225,13 @@ def main() -> int:
     print(f"[build] Staged   : {copied} files -> {STAGING_DIR}")
 
     zip_path = create_zip(version)
+    # The ZIP is filled by a second walk over the staging dir. If clearing an
+    # old staging dir failed (rmtree ignores errors), a leftover would ship
+    # while "Staged" still printed the right number; count the archive too.
+    with zipfile.ZipFile(zip_path) as zf:
+        in_zip = len([n for n in zf.namelist() if not n.endswith("/")])
+    if in_zip != copied:
+        sys.exit(f"ERROR: ZIP holds {in_zip} files but {copied} were staged")
     size_mb = zip_path.stat().st_size / (1024 * 1024)
     print(f"[build] SUCCESS  : {zip_path}")
     print(f"[build] Size     : {size_mb:.2f} MB")
