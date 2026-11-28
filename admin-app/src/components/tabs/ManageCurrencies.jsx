@@ -24,6 +24,18 @@ import {
 import { toFieldValue, parseFieldValue } from '../../utils/numeric-field';
 
 /**
+ * Get the flag image URL for a currency code.
+ *
+ * @param {string} code ISO 4217 currency code.
+ * @return {string} Flag SVG URL.
+ */
+const getFlagUrl = ( code ) => {
+	const { flagBaseUrl = '', flagMap = {} } = window.mhmCsAdmin || {};
+	const country = flagMap[ code ] || code.substring( 0, 2 ).toLowerCase();
+	return flagBaseUrl + country + '.svg';
+};
+
+/**
  * ManageCurrencies tab component.
  *
  * @param {Object}                         props                    Component props.
@@ -40,18 +52,6 @@ import { toFieldValue, parseFieldValue } from '../../utils/numeric-field';
  *                                                                  ('manual' | 'hourly' | 'twicedaily' | 'daily').
  * @return {Element} ManageCurrencies tab.
  */
-/**
- * Get the flag image URL for a currency code.
- *
- * @param {string} code ISO 4217 currency code.
- * @return {string} Flag SVG URL.
- */
-const getFlagUrl = ( code ) => {
-	const { flagBaseUrl = '', flagMap = {} } = window.mhmCsAdmin || {};
-	const country = flagMap[ code ] || code.substring( 0, 2 ).toLowerCase();
-	return flagBaseUrl + country + '.svg';
-};
-
 const ManageCurrencies = ( {
 	currencies,
 	onChange,
