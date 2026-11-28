@@ -4,12 +4,12 @@ Tags: woocommerce, currency, multi-currency, currency switcher, exchange rate
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.3.1
+Stable tag: 2.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Requires Plugins: woocommerce
 WC requires at least: 9.1
-WC tested up to: 11.2
+WC tested up to: 11.3
 
 Multi-currency support for WooCommerce. Let your customers browse, shop, and checkout in their preferred currency with real-time exchange rates.
 
@@ -372,6 +372,13 @@ minifier or bundler is involved, and no code is generated at install time or at
 runtime.
 
 == Changelog ==
+
+= 2.3.2 =
+* Long column headings on the Currencies tab now break between syllables,
+  with a hyphen, instead of at whatever letter reaches the edge of the
+  column (for example German "Reihen- / folge" instead of "Reihenf / olge").
+  English and Turkish headings fit on one line, as before.
+* Tested with WooCommerce 11.3.
 
 = 2.3.1 =
 * German (de_DE) and Spanish (es_ES) translations now ship with the plugin.
@@ -784,6 +791,10 @@ runtime.
   development builds are not carried over.
 
 == Upgrade Notice ==
+
+= 2.3.2 =
+Long column headings on the Currencies tab now break between syllables.
+Tested with WooCommerce 11.3.
 
 = 2.3.1 =
 Adds German and Spanish translations. WordPress.org translations now reach the
