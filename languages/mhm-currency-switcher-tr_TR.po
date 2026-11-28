@@ -1,13 +1,13 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: MHM Currency Switcher 2.3.0\n"
+"Project-Id-Version: MHM Currency Switcher 2.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mhm-currency-switcher\n"
 "Last-Translator: MaxHandMade <info@maxhandmade.com>\n"
 "Language-Team: Turkish <info@maxhandmade.com>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-04T02:04:56+00:00\n"
+"POT-Creation-Date: 2026-11-28T11:08:14+00:00\n"
 "PO-Revision-Date: 2026-09-18T12:00:00+00:00\n"
 "Language: tr_TR\n"
 "X-Generator: WP-CLI 2.12.0\n"
@@ -1010,31 +1010,31 @@ msgstr "Yardım ve kaynaklar"
 msgid "Documentation"
 msgstr "Belgeler"
 
-#: admin-app/src/components/tabs/About.jsx:84
+#: admin-app/src/components/tabs/About.jsx:89
 msgid "Support forum on WordPress.org"
 msgstr "WordPress.org destek forumu"
 
-#: admin-app/src/components/tabs/About.jsx:92
+#: admin-app/src/components/tabs/About.jsx:97
 msgid "Report a bug on GitHub"
 msgstr "GitHub'da hata bildir"
 
-#: admin-app/src/components/tabs/About.jsx:102
+#: admin-app/src/components/tabs/About.jsx:107
 msgid "Developer"
 msgstr "Geliştirici"
 
-#: admin-app/src/components/tabs/About.jsx:106
+#: admin-app/src/components/tabs/About.jsx:111
 msgid "wpalemi.com"
 msgstr "wpalemi.com"
 
-#: admin-app/src/components/tabs/About.jsx:120
+#: admin-app/src/components/tabs/About.jsx:125
 msgid "Another plugin from us"
 msgstr "Bizden bir eklenti daha"
 
-#: admin-app/src/components/tabs/About.jsx:126
+#: admin-app/src/components/tabs/About.jsx:131
 msgid "MHM Rentiva turns WordPress into a vehicle rental site: fleet, availability, bookings and payments. Free on WordPress.org."
 msgstr "MHM Rentiva, WordPress'i bir araç kiralama sitesine dönüştürür: filo, müsaitlik, rezervasyonlar ve ödemeler. WordPress.org'da ücretsiz."
 
-#: admin-app/src/components/tabs/About.jsx:132
+#: admin-app/src/components/tabs/About.jsx:137
 msgid "View MHM Rentiva on WordPress.org"
 msgstr "MHM Rentiva'yı WordPress.org'da görüntüle"
 
@@ -1053,10 +1053,6 @@ msgstr "Sonraki güncellemenin zamanı %s idi; siteye yapılacak ilk ziyareti be
 #, js-format
 msgid "Next update: %1$s, about %2$s from now. It runs on the first visit to the site after that time."
 msgstr "Sonraki güncelleme: %1$s, yaklaşık %2$s sonra. O saatten sonra siteye yapılan ilk ziyarette çalışır."
-
-#: admin-app/src/components/tabs/About.jsx:76
-msgid "English and Turkish."
-msgstr "İngilizce ve Türkçe."
 
 #: src/Core/CacheCompatDiagnostic.php:778
 #: src/Core/CacheCompatDiagnostic.php:820
@@ -1078,3 +1074,7 @@ msgstr "Ya o betiğin yeniden yüklenmesine izin verin ya da mini sepeti ön bel
 #: src/Core/CacheCompatDiagnostic.php:816
 msgid "This notice clears itself once that same page renders normally again, or when cache compatibility is switched off."
 msgstr "Bu uyarı, aynı sayfa yeniden normal şekilde işlendiğinde ya da ön bellek uyumluluğu kapatıldığında kendiliğinden kalkar."
+
+#: admin-app/src/components/tabs/About.jsx:81
+msgid "English, Turkish, German and Spanish."
+msgstr "İngilizce, Türkçe, Almanca ve İspanyolca."

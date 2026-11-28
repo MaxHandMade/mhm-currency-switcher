@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: MHM Currency Switcher 2.3.0\n"
+"Project-Id-Version: MHM Currency Switcher 2.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mhm-currency-switcher\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-04T02:04:56+00:00\n"
+"POT-Creation-Date: 2026-11-28T11:08:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: mhm-currency-switcher\n"
@@ -468,35 +468,35 @@ msgstr ""
 msgid "Documentation"
 msgstr ""
 
-#: admin-app/src/components/tabs/About.jsx:76
-msgid "English and Turkish."
+#: admin-app/src/components/tabs/About.jsx:81
+msgid "English, Turkish, German and Spanish."
 msgstr ""
 
-#: admin-app/src/components/tabs/About.jsx:84
+#: admin-app/src/components/tabs/About.jsx:89
 msgid "Support forum on WordPress.org"
 msgstr ""
 
-#: admin-app/src/components/tabs/About.jsx:92
+#: admin-app/src/components/tabs/About.jsx:97
 msgid "Report a bug on GitHub"
 msgstr ""
 
-#: admin-app/src/components/tabs/About.jsx:102
+#: admin-app/src/components/tabs/About.jsx:107
 msgid "Developer"
 msgstr ""
 
-#: admin-app/src/components/tabs/About.jsx:106
+#: admin-app/src/components/tabs/About.jsx:111
 msgid "wpalemi.com"
 msgstr ""
 
-#: admin-app/src/components/tabs/About.jsx:120
+#: admin-app/src/components/tabs/About.jsx:125
 msgid "Another plugin from us"
 msgstr ""
 
-#: admin-app/src/components/tabs/About.jsx:126
+#: admin-app/src/components/tabs/About.jsx:131
 msgid "MHM Rentiva turns WordPress into a vehicle rental site: fleet, availability, bookings and payments. Free on WordPress.org."
 msgstr ""
 
-#: admin-app/src/components/tabs/About.jsx:132
+#: admin-app/src/components/tabs/About.jsx:137
 msgid "View MHM Rentiva on WordPress.org"
 msgstr ""
 
