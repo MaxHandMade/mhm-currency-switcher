@@ -60,7 +60,7 @@ const getFlagUrl = ( code ) => {
  * @param {string} props.code   Currency code.
  * @param {number} props.width  Image width.
  * @param {number} props.height Image height.
- * @return {JSX.Element} Flag image or placeholder.
+ * @return {Element} Flag image or placeholder.
  */
 const FlagIcon = ( { code, width = 20, height = 15 } ) => {
 	const [ failed, setFailed ] = useState( false );
@@ -95,12 +95,12 @@ const FlagIcon = ( { code, width = 20, height = 15 } ) => {
 /**
  * CurrencyPicker component.
  *
- * @param {Object}   props              Component props.
- * @param {Array}    props.currencies   Available currencies [{label, value, name}].
- * @param {string}   props.value        Currently selected currency code.
- * @param {Function} props.onChange     Callback when selection changes.
- * @param {Object}   props.wcCurrencies Map of code => label for WC currencies.
- * @return {JSX.Element} CurrencyPicker.
+ * @param {Object}                 props              Component props.
+ * @param {Array}                  props.currencies   Available currencies [{label, value, name}].
+ * @param {string}                 props.value        Currently selected currency code.
+ * @param {(code: string) => void} props.onChange     Callback when selection changes.
+ * @param {Object}                 props.wcCurrencies Map of code => label for WC currencies.
+ * @return {Element} CurrencyPicker.
  */
 const CurrencyPicker = ( { currencies, value, onChange, wcCurrencies } ) => {
 	const [ isOpen, setIsOpen ] = useState( false );

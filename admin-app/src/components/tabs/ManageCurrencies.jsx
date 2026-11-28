@@ -26,19 +26,19 @@ import { toFieldValue, parseFieldValue } from '../../utils/numeric-field';
 /**
  * ManageCurrencies tab component.
  *
- * @param {Object}   props                    Component props.
- * @param {Array}    props.currencies         Array of currency config objects.
- * @param {Function} props.onChange           Callback when currencies change.
- * @param {string}   props.baseCurrency       WooCommerce base currency code.
- * @param {Object}   props.wcCurrencies       Map of code => label for WC currencies.
- * @param {Function} props.onSyncRates        Callback to trigger rate sync.
- * @param {boolean}  props.syncing            Whether a rate sync is in progress.
- * @param {?Object}  props.lastSync           Stored { time, base } from the last
- *                                            successful sync, or null when none has
- *                                            ever been recorded.
- * @param {string}   props.rateUpdateInterval Configured rate_update_interval
- *                                            ('manual' | 'hourly' | 'twicedaily' | 'daily').
- * @return {JSX.Element} ManageCurrencies tab.
+ * @param {Object}                         props                    Component props.
+ * @param {Array}                          props.currencies         Array of currency config objects.
+ * @param {(currencies: Object[]) => void} props.onChange           Callback when currencies change.
+ * @param {string}                         props.baseCurrency       WooCommerce base currency code.
+ * @param {Object}                         props.wcCurrencies       Map of code => label for WC currencies.
+ * @param {() => Promise<void>}            props.onSyncRates        Callback to trigger rate sync.
+ * @param {boolean}                        props.syncing            Whether a rate sync is in progress.
+ * @param {?Object}                        props.lastSync           Stored { time, base } from the last
+ *                                                                  successful sync, or null when none has
+ *                                                                  ever been recorded.
+ * @param {string}                         props.rateUpdateInterval Configured rate_update_interval
+ *                                                                  ('manual' | 'hourly' | 'twicedaily' | 'daily').
+ * @return {Element} ManageCurrencies tab.
  */
 /**
  * Get the flag image URL for a currency code.
@@ -887,7 +887,7 @@ const ManageCurrencies = ( {
 										: __(
 												'Edit format',
 												'mhm-currency-switcher'
-										  ) }
+											) }
 								</Button>
 							</div>
 
