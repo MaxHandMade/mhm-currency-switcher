@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Internal
 
 - **The shipped file list is pinned.** `bin/shipped-manifest.txt` holds the 343 files of the 2.3.1 download from WordPress.org. `bin/build-release.py` refuses to build when the tree it would package differs from the list (it names each extra and each missing file), and checks the finished ZIP against the list again, path for path, deleting it if they differ. `bin/test-distignore.py` runs the same comparison in CI, so a change to `.distignore` or to the tracked files that alters the package fails there. `--list-shipped` prints the list without building; `--write-manifest` accepts a reviewed change.
+- **Build tooling: `@wordpress/scripts` 28 → 37.** The admin bundle keeps the same six script dependencies, the same strings and the same globals; only webpack's runtime changed. Jest, jsdom and React, which the JS tests load directly, are now declared instead of arriving through `@wordpress/scripts`: version 37 no longer brings them, and three of the seven test files stopped loading until they were declared. The panel was checked in a browser on WordPress 7.1 and on the 6.6 floor.
 
 ## [2.3.1] - 2026-11-21
 
