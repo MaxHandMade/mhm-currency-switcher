@@ -323,9 +323,16 @@
  * content-sized — but on this grid today the two behave the same, and the
  * difference that matters is against `normal`, which leaves the label
  * unbroken and pushes the grid 73px wider.
+ *
+ * `hyphens: auto` decides WHERE the word breaks; `overflow-wrap` stays as the
+ * fallback. Without it German "Reihenfolge" split mid-syllable with no mark.
+ * The browser hyphenates only where it has a dictionary for the document's
+ * `lang` (WordPress sets it on <html> from the admin locale); for any other
+ * locale nothing changes and `overflow-wrap` breaks the word as before.
  */
 .mhmcs-row--head .mhmcs-cell {
 	overflow-wrap: anywhere;
+	hyphens: auto;
 }
 
 .mhmcs-cell--currency {

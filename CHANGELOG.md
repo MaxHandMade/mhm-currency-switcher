@@ -5,6 +5,16 @@ All notable changes to the MHM Currency Switcher plugin will be documented in th
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **Long column headings on the Currencies tab break at a syllable, with a hyphen.** A heading too long for its column used to break at whatever letter hit the edge (German "REIHENF / OLGE", "AKTIONE / N"). The header row now uses `hyphens: auto`: German shows "REIHEN- / FOLGE" and "AKTIO- / NEN", Spanish "ACTI- / VADO" (measured in Chrome at 1920px). English headings fit on one line, before and after. Where the browser has no hyphenation dictionary for the admin language, the old break remains as the fallback.
+
+### Internal
+
+- `bin/build-release.py --list-shipped` prints what the ZIP would contain without building it, and `bin/test-distignore.py` pins the total (343, the 2.3.1 package). A file that would ship without anyone deciding so now fails CI instead of passing every check that names a specific file.
+
 ## [2.3.1] - 2026-11-21
 
 ### Added

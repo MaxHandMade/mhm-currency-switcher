@@ -5,7 +5,8 @@ Build a WordPress-installable release ZIP for MHM Currency Switcher.
 Produces: build/mhm-currency-switcher.<version>.zip
 
 Usage:
-    python bin/build-release.py
+    python bin/build-release.py                  # build the ZIP
+    python bin/build-release.py --list-shipped   # list what would ship, build nothing
 
 What it does:
     1. Reads the version from mhm-currency-switcher.php
@@ -87,14 +88,14 @@ def is_excluded(rel_path: str, patterns: list[str]) -> bool:
     return False
 
 
-def stage_files(patterns: list[str]) -> int:
-    if BUILD_DIR.exists():
-        # Only clear the staging subdir, keep older ZIPs in build/
-        if STAGING_DIR.parent.exists():
-            shutil.rmtree(STAGING_DIR.parent, ignore_errors=True)
-    STAGING_DIR.mkdir(parents=True, exist_ok=True)
+def iter_shipped(patterns: list[str]):
+    """Yield every relative POSIX path the release ZIP will contain.
 
-    copied = 0
+    This is the single walk both the builder and the shipped-surface gate
+    use, so the count the gate pins is the count the builder ships. It walks
+    the FILE SYSTEM, not git: an untracked file that .distignore does not
+    exclude ships too, and the gate must see it.
+    """
     for root, dirs, files in os.walk(ROOT):
         root_path = Path(root)
         # Compute path relative to plugin root with POSIX separators
@@ -112,7 +113,7 @@ def stage_files(patterns: list[str]) -> int:
             if is_excluded(rel_d, patterns):
                 continue
             pruned.append(d)
-        dirs[:] = pruned
+        dirs[:] = sorted(pruned)
 
         # Never walk into our own staging output — but ONLY at the plugin root.
         # Do not prune nested "build" dirs like admin-app/build/, which contain
@@ -120,15 +121,26 @@ def stage_files(patterns: list[str]) -> int:
         if rel_root == "" and "build" in dirs:
             dirs.remove("build")
 
-        for f in files:
+        for f in sorted(files):
             rel_f = f"{rel_root}/{f}" if rel_root else f
             if is_excluded(rel_f, patterns):
                 continue
-            src = root_path / f
-            dest = STAGING_DIR / rel_f
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, dest)
-            copied += 1
+            yield rel_f
+
+
+def stage_files(patterns: list[str]) -> int:
+    if BUILD_DIR.exists():
+        # Only clear the staging subdir, keep older ZIPs in build/
+        if STAGING_DIR.parent.exists():
+            shutil.rmtree(STAGING_DIR.parent, ignore_errors=True)
+    STAGING_DIR.mkdir(parents=True, exist_ok=True)
+
+    copied = 0
+    for rel_f in iter_shipped(patterns):
+        dest = STAGING_DIR / rel_f
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / rel_f, dest)
+        copied += 1
     return copied
 
 
@@ -152,8 +164,18 @@ def main() -> int:
     if not MAIN_PLUGIN_FILE.exists():
         sys.exit(f"ERROR: {MAIN_PLUGIN_FILE} not found")
 
-    version = read_version()
     patterns = load_distignore()
+
+    if "--list-shipped" in sys.argv[1:]:
+        # Print what the ZIP would contain, then the count, and build nothing.
+        # bin/test-distignore.py pins this count (pre-ZIP law, Kural 7).
+        shipped = list(iter_shipped(patterns))
+        for rel in shipped:
+            print(rel)
+        print(f"[build] Shipped  : {len(shipped)} files")
+        return 0
+
+    version = read_version()
 
     print(f"[build] Plugin   : {PLUGIN_SLUG}")
     print(f"[build] Version  : {version}")

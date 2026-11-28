@@ -19,6 +19,8 @@ importlib (build-release.py has a hyphen in its filename, so it cannot be
 imported with a plain `import` statement) — a reimplementation here would
 drift from the shipped function and could pass while the real one fails.
 
+It also pins the TOTAL number of shipped files (see EXPECTED_SHIPPED).
+
 Usage:
     python bin/test-distignore.py
     python3 bin/test-distignore.py
@@ -34,6 +36,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BUILD_RELEASE_PATH = ROOT / "bin" / "build-release.py"
 DISTIGNORE_PATH = ROOT / ".distignore"
+EXPECTED_SHIPPED = 343
 
 
 def load_build_release():
@@ -130,6 +133,22 @@ def main() -> int:
     check(
         "mhm-currency-switcher.php is NOT excluded",
         not build_release.is_excluded("mhm-currency-switcher.php", patterns),
+    )
+
+    # Shipped-surface lock (pre-ZIP law, Kural 7). Every check above names a
+    # file; none of them can see a file nobody thought of. The surface grows
+    # by falling outside the rules, not by breaking one, so the total is
+    # pinned here. The count comes from the builder's own walk
+    # (iter_shipped), the same one that fills the ZIP.
+    #
+    # When this fails: run `python bin/build-release.py --list-shipped`,
+    # justify every new or missing entry against the previous release, then
+    # update EXPECTED_SHIPPED. A break here is the gate working.
+    # 343 = the 2.3.1 package on WordPress.org (trunk, tag and download agree).
+    shipped = list(build_release.iter_shipped(patterns))
+    check(
+        f"shipped surface is {EXPECTED_SHIPPED} files (found {len(shipped)})",
+        len(shipped) == EXPECTED_SHIPPED,
     )
 
     print()
