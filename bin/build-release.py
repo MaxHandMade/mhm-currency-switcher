@@ -12,9 +12,13 @@ Usage:
 What it does:
     1. Reads the version from mhm-currency-switcher.php
     2. Reads .distignore for the exclusion list
+    2b. Refuses to continue unless the files it would package equal
+        bin/shipped-manifest.txt (it names every extra and every missing file)
     3. Stages a clean copy of the plugin under build/zip-staging/mhm-currency-switcher/
     4. Creates build/mhm-currency-switcher.<version>.zip with POSIX (forward-slash)
        paths so WordPress's built-in unzip_file() and every other unzip tool accepts it
+    5. Checks the ZIP against the manifest again, path for path, and deletes it
+       if they differ
 
 Why a separate script (and not Compress-Archive):
     PowerShell's Compress-Archive writes ZIPs with backslash path separators on
@@ -97,7 +101,7 @@ def iter_shipped(patterns: list[str]):
     """Yield every relative POSIX path the release ZIP will contain.
 
     This is the single walk both the builder and the shipped-surface gate
-    use, so the count the gate pins is the count the builder ships. It walks
+    use, so the list the gate pins is the list the builder ships. It walks
     the FILE SYSTEM, not git: an untracked file that .distignore does not
     exclude ships too, and the gate must see it.
     """
@@ -166,13 +170,25 @@ def create_zip(version: str) -> Path:
 
 
 def load_manifest() -> list[str]:
+    """Return the accepted list; exit if it was edited out of shape.
+
+    A missing file returns [], which every caller treats as a failure. The
+    list must stay sorted and free of duplicates (--write-manifest writes it
+    that way), so a hand edit cannot hide a line behind a duplicate.
+    """
     if not MANIFEST.exists():
         return []
-    return [
+    entries = [
         line.strip()
         for line in MANIFEST.read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
+    if entries != sorted(set(entries)):
+        sys.exit(
+            f"ERROR: {MANIFEST} is not sorted or has duplicate lines; "
+            "regenerate it with --write-manifest"
+        )
+    return entries
 
 
 def manifest_diff(shipped: list[str]) -> tuple[list[str], list[str]]:
@@ -190,7 +206,7 @@ def main() -> int:
 
     if "--list-shipped" in sys.argv[1:]:
         # Print what the ZIP would contain, then the count, and build nothing.
-        # bin/test-distignore.py pins this count (pre-ZIP law, Kural 7).
+        # bin/shipped-manifest.txt pins this list (pre-ZIP law, Kural 7).
         shipped = list(iter_shipped(patterns))
         for rel in shipped:
             print(rel)
@@ -227,11 +243,23 @@ def main() -> int:
     zip_path = create_zip(version)
     # The ZIP is filled by a second walk over the staging dir. If clearing an
     # old staging dir failed (rmtree ignores errors), a leftover would ship
-    # while "Staged" still printed the right number; count the archive too.
+    # while "Staged" still printed the right number, so the archive itself is
+    # compared with the manifest, path for path. A rejected ZIP is deleted:
+    # it carries the release name, and a next step that ignores the exit code
+    # would otherwise pick it up.
     with zipfile.ZipFile(zip_path) as zf:
-        in_zip = len([n for n in zf.namelist() if not n.endswith("/")])
-    if in_zip != copied:
-        sys.exit(f"ERROR: ZIP holds {in_zip} files but {copied} were staged")
+        in_zip = {
+            n[len(PLUGIN_SLUG) + 1 :]
+            for n in zf.namelist()
+            if not n.endswith("/") and n.startswith(PLUGIN_SLUG + "/")
+        }
+        all_files = [n for n in zf.namelist() if not n.endswith("/")]
+    if len(all_files) != copied or in_zip != set(load_manifest()):
+        zip_path.unlink()
+        sys.exit(
+            f"ERROR: ZIP holds {len(all_files)} files, {copied} were staged and "
+            "its paths differ from bin/shipped-manifest.txt; ZIP deleted"
+        )
     size_mb = zip_path.stat().st_size / (1024 * 1024)
     print(f"[build] SUCCESS  : {zip_path}")
     print(f"[build] Size     : {size_mb:.2f} MB")
@@ -241,6 +269,7 @@ def main() -> int:
     with zipfile.ZipFile(zip_path) as zf:
         roots = {name.split("/")[0] for name in zf.namelist()}
     if roots != {PLUGIN_SLUG}:
+        zip_path.unlink()
         sys.exit(f"ERROR: ZIP has unexpected top-level dirs: {sorted(roots)}")
     print(f"[build] Verified : single root '{PLUGIN_SLUG}/'")
     return 0
