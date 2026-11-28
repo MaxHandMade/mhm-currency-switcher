@@ -374,7 +374,7 @@ runtime.
 == Changelog ==
 
 = 2.3.2 =
-* Long column headings on the Currencies tab now break between syllables,
+* Long column headings on the Manage Currencies tab now break between syllables,
   with a hyphen, instead of at whatever letter reaches the edge of the
   column (for example German "Reihen- / folge" instead of "Reihenf / olge").
   English and Turkish headings fit on one line, as before.
@@ -793,7 +793,7 @@ runtime.
 == Upgrade Notice ==
 
 = 2.3.2 =
-Long column headings on the Currencies tab now break between syllables.
+Long column headings on the Manage Currencies tab now break between syllables.
 Tested with WooCommerce 11.3.
 
 = 2.3.1 =

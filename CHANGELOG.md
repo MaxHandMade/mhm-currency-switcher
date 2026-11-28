@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **Long column headings on the Currencies tab break at a syllable, with a hyphen.** A heading too long for its column used to break at whatever letter hit the edge (German "REIHENF / OLGE", "AKTIONE / N"). The header row now uses `hyphens: auto`: German shows "REIHEN- / FOLGE" and "AKTIO- / NEN" (measured in Chrome at 1920px and 1201px viewports), Spanish "ACTI- / VADO" (1920px). English and Turkish headings fit on one line at both widths, before and after. Where the browser has no hyphenation dictionary for the admin language, the old break remains as the fallback.
+- **Long column headings on the Manage Currencies tab break at a syllable, with a hyphen.** A heading too long for its column used to break at whatever letter hit the edge (German "REIHENF / OLGE", "AKTIONE / N"). The header row now uses `hyphens: auto`: German shows "REIHEN- / FOLGE" and "AKTIO- / NEN" (measured in Chrome at 1920px and 1201px viewports), Spanish "ACTI- / VADO" (1920px). English and Turkish headings fit on one line at both widths, before and after. Where the browser has no hyphenation dictionary for the admin language, the old break remains as the fallback.
 
 ### Internal
 
