@@ -19,6 +19,8 @@ importlib (build-release.py has a hyphen in its filename, so it cannot be
 imported with a plain `import` statement) — a reimplementation here would
 drift from the shipped function and could pass while the real one fails.
 
+It also pins the whole shipped file list (bin/shipped-manifest.txt).
+
 Usage:
     python bin/test-distignore.py
     python3 bin/test-distignore.py
@@ -130,6 +132,29 @@ def main() -> int:
     check(
         "mhm-currency-switcher.php is NOT excluded",
         not build_release.is_excluded("mhm-currency-switcher.php", patterns),
+    )
+
+    # Shipped-surface lock (pre-ZIP law, Kural 7). Every check above names a
+    # file; none of them can see a file nobody thought of. The surface grows
+    # by falling outside the rules, not by breaking one, so the whole list is
+    # pinned in bin/shipped-manifest.txt, and compared as a set: a count alone
+    # stays green when one file arrives and another leaves. The list comes
+    # from the builder's own walk (iter_shipped), the one that fills the ZIP,
+    # and build-release.py refuses to build when it disagrees.
+    #
+    # When this fails: read the NOT IN MANIFEST / MISSING lines, justify each
+    # against the previous release, then run
+    # `python bin/build-release.py --write-manifest`. A break here is the gate
+    # working. 343 entries = the 2.3.1 download from WordPress.org.
+    shipped = list(build_release.iter_shipped(patterns))
+    added, missing = build_release.manifest_diff(shipped)
+    for rel in added:
+        print(f"       NOT IN MANIFEST : {rel}")
+    for rel in missing:
+        print(f"       MISSING         : {rel}")
+    check(
+        f"shipped surface matches bin/shipped-manifest.txt ({len(shipped)} files)",
+        bool(build_release.load_manifest()) and not added and not missing,
     )
 
     print()
