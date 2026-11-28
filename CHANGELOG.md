@@ -5,11 +5,15 @@ All notable changes to the MHM Currency Switcher plugin will be documented in th
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.3.2] - 2026-11-28
+
+### Compatibility
+
+- **WC tested up to: 11.3.** The automated suite ran against WooCommerce 11.3.1 on WordPress 7.1.5 (PHP 8.2, with and without HPOS, and PHP 8.4) and passed.
 
 ### Fixed
 
-- **Long column headings on the Currencies tab break at a syllable, with a hyphen.** A heading too long for its column used to break at whatever letter hit the edge (German "REIHENF / OLGE", "AKTIONE / N"). The header row now uses `hyphens: auto`: German shows "REIHEN- / FOLGE" and "AKTIO- / NEN" (measured in Chrome at 1920px and 1201px viewports), Spanish "ACTI- / VADO" (1920px). English and Turkish headings fit on one line at both widths, before and after. Where the browser has no hyphenation dictionary for the admin language, the old break remains as the fallback.
+- **Long column headings on the Manage Currencies tab break at a syllable, with a hyphen.** A heading too long for its column used to break at whatever letter hit the edge (German "REIHENF / OLGE", "AKTIONE / N"). The header row now uses `hyphens: auto`: German shows "REIHEN- / FOLGE" and "AKTIO- / NEN" (measured in Chrome at 1920px and 1201px viewports), Spanish "ACTI- / VADO" (1920px). English and Turkish headings fit on one line at both widths, before and after. Where the browser has no hyphenation dictionary for the admin language, the old break remains as the fallback.
 
 ### Internal
 
