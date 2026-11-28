@@ -23,7 +23,7 @@ import { ExternalLink, Notice } from '@wordpress/components';
  *
  * @param {Object} props       Component props.
  * @param {Object} props.about Static payload from mhmCsAdmin.about.
- * @return {JSX.Element} About tab.
+ * @return {Element} About tab.
  */
 const About = ( { about } ) => {
 	if ( ! about ) {

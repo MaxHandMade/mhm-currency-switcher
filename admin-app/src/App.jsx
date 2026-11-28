@@ -191,7 +191,7 @@ const describeAdjustment = ( adjustment ) => {
 						),
 						adjustment.code,
 						adjustment.field
-				  )
+					)
 				: sprintf(
 						/* translators: %s: setting field name. */
 						__(
@@ -199,14 +199,14 @@ const describeAdjustment = ( adjustment ) => {
 							'mhm-currency-switcher'
 						),
 						adjustment.field
-				  );
+					);
 	}
 };
 
 /**
  * Main App component.
  *
- * @return {JSX.Element} App root.
+ * @return {Element} App root.
  */
 const App = () => {
 	const [ settings, setSettings ] = useState( {} );
@@ -345,14 +345,14 @@ const App = () => {
 								),
 								...adjustments.map( describeAdjustment ),
 							].join( ' ' ),
-					  }
+						}
 					: {
 							type: 'success',
 							message: __(
 								'Settings saved successfully.',
 								'mhm-currency-switcher'
 							),
-					  }
+						}
 			);
 		} catch ( error ) {
 			setNotice( {

@@ -23,11 +23,11 @@ const MAX_WIDGET_CURRENCIES = 5;
 /**
  * DisplayOptions tab component.
  *
- * @param {Object}   props            Component props.
- * @param {Object}   props.settings   Current plugin settings.
- * @param {Function} props.onChange   Callback when settings change.
- * @param {Array}    props.currencies Array of currency config objects.
- * @return {JSX.Element} DisplayOptions tab.
+ * @param {Object}                     props            Component props.
+ * @param {Object}                     props.settings   Current plugin settings.
+ * @param {(settings: Object) => void} props.onChange   Callback when settings change.
+ * @param {Array}                      props.currencies Array of currency config objects.
+ * @return {Element} DisplayOptions tab.
  */
 const DisplayOptions = ( { settings, onChange, currencies } ) => {
 	const switcher = settings.switcher || {};

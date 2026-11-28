@@ -17,23 +17,23 @@ import {
 /**
  * AdvancedSettings tab component.
  *
- * @param {Object}   props              Component props.
- * @param {Object}   props.settings     Current plugin settings.
- * @param {Function} props.onChange     Callback when settings change.
- * @param {Array}    props.currencies   Currency rows, used only to decide
- *                                      whether a sync signal has anything to
- *                                      say (see freshnessState()).
- * @param {?Object}  props.lastSync     Stored { time, base } from the last
- *                                      successful sync, or null when none has
- *                                      ever been recorded.
- * @param {?Object}  props.nextSync     { time, formatted } for the next scheduled
- *                                      sync, or null when none is scheduled. The
- *                                      absolute string is formatted by PHP: the
- *                                      timestamp is UTC and the shop's timezone is
- *                                      a WordPress option, so rendering it here
- *                                      would show the visitor's zone instead.
- * @param {string}   props.baseCurrency WooCommerce base currency code.
- * @return {JSX.Element} AdvancedSettings tab.
+ * @param {Object}                     props              Component props.
+ * @param {Object}                     props.settings     Current plugin settings.
+ * @param {(settings: Object) => void} props.onChange     Callback when settings change.
+ * @param {Array}                      props.currencies   Currency rows, used only to decide
+ *                                                        whether a sync signal has anything to
+ *                                                        say (see freshnessState()).
+ * @param {?Object}                    props.lastSync     Stored { time, base } from the last
+ *                                                        successful sync, or null when none has
+ *                                                        ever been recorded.
+ * @param {?Object}                    props.nextSync     { time, formatted } for the next scheduled
+ *                                                        sync, or null when none is scheduled. The
+ *                                                        absolute string is formatted by PHP: the
+ *                                                        timestamp is UTC and the shop's timezone is
+ *                                                        a WordPress option, so rendering it here
+ *                                                        would show the visitor's zone instead.
+ * @param {string}                     props.baseCurrency WooCommerce base currency code.
+ * @return {Element} AdvancedSettings tab.
  */
 const AdvancedSettings = ( {
 	settings,
