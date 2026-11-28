@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **The About tab names every language the documentation is written in.** Next to the Documentation link it said "English and Turkish.", but the documentation site has also been in German and Spanish since 2.3.1 (measured 2026-11-28: `/`, `/tr/`, `/de/` and `/es/` answer 200 with `html lang` en-US, tr-TR, de-DE, es-ES). It now says "English, Turkish, German and Spanish.", translated in the bundled Turkish, German and Spanish catalogues.
+- **The About tab names every language the documentation is written in.** Next to the Documentation link it said "English and Turkish.", but the documentation site has also been in German and Spanish since 2026-11-24 (measured 2026-11-28: `/`, `/tr/`, `/de/` and `/es/` answer 200 with `html lang` en-US, tr-TR, de-DE, es-ES). It now says "English, Turkish, German and Spanish.", translated in the bundled Turkish, German and Spanish catalogues.
 
 ## [2.3.2] - 2026-11-28
 

@@ -73,7 +73,7 @@ const About = ( { about } ) => {
 							 * non-English reader knows what to expect, and it
 							 * was telling exactly that reader the wrong thing.
 							 * Then said "English and Turkish." after the site
-							 * added German and Spanish (2.3.1): measured
+							 * added German and Spanish (2026-11-24): measured
 							 * 2026-11-28, / /tr/ /de/ /es/ all answer 200 with
 							 * html lang en-US, tr-TR, de-DE, es-ES. When the
 							 * docs gain a language, this line changes with it.
