@@ -88,6 +88,16 @@
 	<rule ref="PSR2.Files.EndFileNewline">
 		<exclude-pattern>./admin-app/build/*</exclude-pattern>
 	</rule>
+	<!--
+		Added with @wordpress/scripts 37, which writes index.asset.php as a
+		multi-line array: no trailing comma, unaligned double arrows.
+	-->
+	<rule ref="NormalizedArrays.Arrays.CommaAfterLast">
+		<exclude-pattern>./admin-app/build/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.Arrays.MultipleStatementAlignment">
+		<exclude-pattern>./admin-app/build/*</exclude-pattern>
+	</rule>
 
 	<!-- Allow PSR-4 file naming in src/ directory -->
 	<rule ref="WordPress.Files.FileName">
