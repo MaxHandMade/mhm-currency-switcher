@@ -40,7 +40,8 @@ if ( ! function_exists( 'mhmcs_can_convert' ) ) {
 	 * @since 2.4.0
 	 *
 	 * @param string $to Target currency code (ISO 4217); trimmed and upper-cased.
-	 * @return bool True when mhmcs_convert() would succeed for this code.
+	 * @return bool True when the currency can be converted to; mhmcs_convert()
+	 *              may still reject the amount.
 	 */
 	function mhmcs_can_convert( string $to ): bool {
 		$code = strtoupper( trim( $to ) );
