@@ -57,6 +57,23 @@ final class CurrencyStore {
 	private bool $loaded = false;
 
 	/**
+	 * The `base_currency` key exactly as the stored option held it at load().
+	 *
+	 * Null when the key was absent or malformed; `load()`'s 'USD' default is
+	 * NOT the witness. Only meaningful when `$witness_captured` is true.
+	 *
+	 * @var string|null
+	 */
+	private ?string $stored_witness = null;
+
+	/**
+	 * Whether `$stored_witness` was captured by load().
+	 *
+	 * @var bool
+	 */
+	private bool $witness_captured = false;
+
+	/**
 	 * Build the default value for the `mhmcs_currencies` option.
 	 *
 	 * Base currency comes from the WooCommerce store setting; the currency
@@ -85,6 +102,9 @@ final class CurrencyStore {
 	 */
 	public function load(): void {
 		$raw = get_option( self::OPTION_KEY, '' );
+
+		$this->stored_witness   = self::witness_from_raw( $raw );
+		$this->witness_captured = true;
 
 		if ( is_string( $raw ) && '' !== $raw ) {
 			$decoded = json_decode( $raw, true );
@@ -295,6 +315,8 @@ final class CurrencyStore {
 	 * @return bool True on success, false on failure.
 	 */
 	public function save(): bool {
+		$this->materialize_rate_bases();
+
 		$data = wp_json_encode(
 			array(
 				'base_currency' => $this->base_currency,
@@ -316,5 +338,126 @@ final class CurrencyStore {
 		 * that made 1.3.1 necessary.
 		 */
 		return OptionWriter::write( self::OPTION_KEY, $data );
+	}
+
+	/**
+	 * Extract the stored `base_currency` witness from a raw option value.
+	 *
+	 * @param mixed $raw Raw option value (JSON string or array).
+	 * @return string|null Uppercased code, or null when absent or malformed.
+	 */
+	private static function witness_from_raw( $raw ): ?string {
+		if ( is_string( $raw ) && '' !== $raw ) {
+			$raw = json_decode( $raw, true );
+		}
+
+		if ( ! is_array( $raw ) || ! isset( $raw['base_currency'] ) || ! is_string( $raw['base_currency'] ) ) {
+			return null;
+		}
+
+		return self::normalize_code( $raw['base_currency'] );
+	}
+
+	/**
+	 * Normalise a candidate ISO 4217 code: trim, uppercase, three letters.
+	 *
+	 * @param mixed $value Candidate value.
+	 * @return string|null The code, or null when it is not one.
+	 */
+	private static function normalize_code( $value ): ?string {
+		if ( ! is_string( $value ) ) {
+			return null;
+		}
+
+		$code = strtoupper( trim( $value ) );
+
+		return 1 === preg_match( '/^[A-Z]{3}$/', $code ) ? $code : null;
+	}
+
+	/**
+	 * The base currency the stored option carried when it was loaded.
+	 *
+	 * Null when the key was absent or malformed (never the 'USD' default).
+	 * A store that was never load()ed reads the raw option at this moment.
+	 *
+	 * @since 2.4.1
+	 *
+	 * @return string|null
+	 */
+	public function stored_base_witness(): ?string {
+		if ( $this->witness_captured ) {
+			return $this->stored_witness;
+		}
+
+		if ( ! function_exists( 'get_option' ) ) {
+			return null;
+		}
+
+		return self::witness_from_raw( get_option( self::OPTION_KEY, '' ) );
+	}
+
+	/**
+	 * The WooCommerce base a currency row's rate was taken against.
+	 *
+	 * A valid `rate.base` stamp wins. Otherwise old data is derived: an auto
+	 * row takes the last sync's base, falling back to the witness; a manual
+	 * row takes the witness. Null means "no stamp" (never-synced old data).
+	 *
+	 * @since 2.4.1
+	 *
+	 * @param array<string, mixed> $row Currency row.
+	 * @return string|null Uppercase ISO code or null.
+	 */
+	public function effective_rate_base( array $row ): ?string {
+		$rate = isset( $row['rate'] ) && is_array( $row['rate'] ) ? $row['rate'] : array();
+
+		$stamp = self::normalize_code( $rate['base'] ?? null );
+		if ( null !== $stamp ) {
+			return $stamp;
+		}
+
+		$type = isset( $rate['type'] ) ? (string) $rate['type'] : 'auto';
+
+		if ( 'manual' !== $type && function_exists( 'get_option' ) ) {
+			$last_sync = get_option( 'mhmcs_rates_last_sync', array() );
+
+			if ( is_array( $last_sync ) ) {
+				$synced = self::normalize_code( $last_sync['base'] ?? null );
+				if ( null !== $synced ) {
+					return $synced;
+				}
+			}
+		}
+
+		return $this->stored_base_witness();
+	}
+
+	/**
+	 * Write the derived rate base into every row that lacks a valid stamp.
+	 *
+	 * Walks the RAW list (the hidden base row included), leaves order and all
+	 * other fields alone, and keeps the in-memory base unchanged.
+	 *
+	 * @since 2.4.1
+	 *
+	 * @return void
+	 */
+	public function materialize_rate_bases(): void {
+		$rows = array();
+
+		foreach ( $this->currencies as $key => $row ) {
+			if ( is_array( $row ) && isset( $row['rate'] ) && is_array( $row['rate'] )
+				&& null === self::normalize_code( $row['rate']['base'] ?? null ) ) {
+				$derived = $this->effective_rate_base( $row );
+
+				if ( null !== $derived ) {
+					$row['rate']['base'] = $derived;
+				}
+			}
+
+			$rows[ $key ] = $row;
+		}
+
+		$this->set_data( $this->base_currency, $rows );
 	}
 }
