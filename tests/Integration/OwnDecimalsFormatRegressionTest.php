@@ -11,8 +11,7 @@ declare(strict_types=1);
 namespace MhmCurrencySwitcher\Tests\Integration;
 
 use MhmCurrencySwitcher\Core\CurrencyStore;
-use MhmCurrencySwitcher\Integration\WooCommerce\FormatFilter;
-use ReflectionProperty;
+use MhmCurrencySwitcher\Plugin;
 
 /**
  * Class OwnDecimalsFormatRegressionTest
@@ -30,33 +29,16 @@ class OwnDecimalsFormatRegressionTest extends MhmcsIntegrationTestCase {
 	}
 
 	/**
-	 * Reach the shared CurrencyStore through the live FormatFilter.
+	 * The shared CurrencyStore the storefront prices from.
 	 *
 	 * The REST route that configure_currency() uses re-adds `format.decimals`
 	 * (RestAPI sanitizer), so a row WITHOUT that key can only be seeded on the
-	 * store itself. The store is a local of Plugin::initialize_services(), so
-	 * it is found through the FormatFilter registered on wc_get_price_decimals.
+	 * store itself.
 	 *
 	 * @return CurrencyStore
 	 */
 	private function shared_store(): CurrencyStore {
-		global $wp_filter;
-
-		foreach ( $wp_filter['wc_get_price_decimals']->callbacks[100] ?? array() as $callback ) {
-			$function = $callback['function'];
-
-			if ( is_array( $function ) && $function[0] instanceof FormatFilter ) {
-				$property = new ReflectionProperty( FormatFilter::class, 'store' );
-				$property->setAccessible( true );
-				$store = $property->getValue( $function[0] );
-
-				if ( $store instanceof CurrencyStore ) {
-					return $store;
-				}
-			}
-		}
-
-		$this->fail( 'FormatFilter is not registered on wc_get_price_decimals.' );
+		return Plugin::currency_store();
 	}
 
 	/**

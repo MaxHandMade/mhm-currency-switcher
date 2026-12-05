@@ -91,5 +91,24 @@ namespace MhmCurrencySwitcher\Tests\Unit {
 			$this->assertTrue( defined( 'MHMCS_VERSION' ) );
 			$this->assertSame( '0.2.0', MHMCS_VERSION );
 		}
+
+		/**
+		 * The store is built once per request and every caller gets that instance.
+		 *
+		 * @return void
+		 */
+		public function test_currency_store_is_one_instance_per_request(): void {
+			$instance = new \ReflectionProperty( Plugin::class, 'instance' );
+			$instance->setAccessible( true );
+
+			try {
+				$first = Plugin::currency_store();
+
+				$this->assertInstanceOf( \MhmCurrencySwitcher\Core\CurrencyStore::class, $first );
+				$this->assertSame( $first, Plugin::currency_store() );
+			} finally {
+				$instance->setValue( null, null );
+			}
+		}
 	}
 }

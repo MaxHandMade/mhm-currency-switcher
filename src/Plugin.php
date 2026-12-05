@@ -90,6 +90,17 @@ final class Plugin {
 	private ?DetectionService $detection = null;
 
 	/**
+	 * Shared currency store, built on first request for it.
+	 *
+	 * One instance per request, so the storefront wired in
+	 * initialize_services() and any caller of currency_store() see the same
+	 * data, including a rate sync that changes it mid-request.
+	 *
+	 * @var CurrencyStore|null
+	 */
+	private ?CurrencyStore $store = null;
+
+	/**
 	 * Private constructor to enforce singleton.
 	 */
 	private function __construct() {
@@ -109,6 +120,21 @@ final class Plugin {
 		}
 
 		return self::$instance;
+	}
+
+	/**
+	 * The request's one CurrencyStore, built on first use.
+	 *
+	 * @return CurrencyStore
+	 */
+	public static function currency_store(): CurrencyStore {
+		$plugin = self::bootstrap();
+
+		if ( null === $plugin->store ) {
+			$plugin->store = new CurrencyStore();
+		}
+
+		return $plugin->store;
 	}
 
 	/**
@@ -147,7 +173,7 @@ final class Plugin {
 		 */
 		$this->conversion_context = new ConversionContext();
 
-		$store     = new CurrencyStore();
+		$store     = self::currency_store();
 		$converter = new Converter( $store );
 
 		/*
