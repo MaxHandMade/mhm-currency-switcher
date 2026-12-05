@@ -116,6 +116,8 @@ class BlocksCheckoutOrderMetaTest extends MhmcsIntegrationTestCase {
 	 */
 	public function test_store_api_order_processed_hook_records_the_currency_and_rate(): void {
 		$order = $this->order_from_a_blocks_visitor();
+		$order->set_currency( self::TARGET_CURRENCY );
+		$order->save();
 
 		do_action( 'woocommerce_store_api_checkout_order_processed', $order );
 
@@ -124,6 +126,115 @@ class BlocksCheckoutOrderMetaTest extends MhmcsIntegrationTestCase {
 		$this->assertSame( self::TARGET_CURRENCY, $meta['code'], 'The pay-for-existing-order Store API route records no currency code.' );
 		$this->assertEqualsWithDelta( self::TARGET_RATE, (float) $meta['rate'], 0.0001, 'The pay-for-existing-order Store API route records no exchange rate.' );
 		$this->assertSame( self::BASE, $meta['base'], 'The pay-for-existing-order Store API route records no base currency.' );
+	}
+
+	/**
+	 * An order that already exists, being paid for through `CheckoutOrder`,
+	 * keeps the currency and rate it was placed at.
+	 *
+	 * That route never rebuilds the order from a cart: its totals are the ones
+	 * fixed when it was created. Re-stamping it with the visitor's session
+	 * currency would label EUR totals as USD (and record a rate nobody was
+	 * charged at) for any customer whose cookie differs from the order --
+	 * a pay link opened on another device, or an order a third party created
+	 * in a set currency and hands to the customer to pay (a booking's balance).
+	 *
+	 * @return void
+	 */
+	public function test_paying_an_existing_order_keeps_the_currency_it_was_placed_in(): void {
+		$order = $this->order_from_a_blocks_visitor();
+		$order->set_currency( self::TARGET_CURRENCY );
+		$order->update_meta_data( '_mhmcs_currency_code', self::TARGET_CURRENCY );
+		$order->update_meta_data( '_mhmcs_exchange_rate', 1.75 );
+		$order->update_meta_data( '_mhmcs_base_currency', self::BASE );
+		$order->save();
+
+		// The customer opens the pay link in a session that is in the base currency.
+		$this->clear_visitor_currency();
+		$this->reset_detection_service();
+		$this->reset_conversion_context();
+
+		do_action( 'woocommerce_store_api_checkout_order_processed', $order );
+
+		$meta = $this->persisted_meta( $order->get_id() );
+
+		$this->assertSame( self::TARGET_CURRENCY, $meta['code'], 'Paying an existing order overwrote the currency it was placed in with the session currency.' );
+		$this->assertEqualsWithDelta( 1.75, (float) $meta['rate'], 0.0001, 'Paying an existing order overwrote the rate it was placed at.' );
+		$this->assertSame( self::BASE, $meta['base'] );
+		$this->assertSame( self::TARGET_CURRENCY, wc_get_order( $order->get_id() )->get_currency() );
+	}
+
+	/**
+	 * An existing order with no audit trail of ours (created in wp-admin, or by
+	 * another plugin) is recorded in ITS OWN currency, not the session's.
+	 *
+	 * @return void
+	 */
+	public function test_paying_an_order_without_meta_records_the_orders_own_currency(): void {
+		$order = $this->order_from_a_blocks_visitor();
+		$order->set_currency( self::TARGET_CURRENCY );
+		$order->save();
+
+		$this->clear_visitor_currency();
+		$this->reset_detection_service();
+		$this->reset_conversion_context();
+
+		do_action( 'woocommerce_store_api_checkout_order_processed', $order );
+
+		$meta = $this->persisted_meta( $order->get_id() );
+
+		$this->assertSame( self::TARGET_CURRENCY, $meta['code'], 'The order is in EUR but was recorded in the session currency.' );
+		$this->assertEqualsWithDelta( self::TARGET_RATE, (float) $meta['rate'], 0.0001 );
+		$this->assertSame( self::BASE, $meta['base'] );
+	}
+
+	/**
+	 * An order in a currency this plugin has no rate for gets no record at all,
+	 * rather than a rate of 0 that every later reconstruction would divide by.
+	 *
+	 * @return void
+	 */
+	public function test_paying_an_order_in_an_unconfigured_currency_records_nothing(): void {
+		$order = $this->order_from_a_blocks_visitor();
+		$order->set_currency( 'JPY' );
+		$order->save();
+
+		do_action( 'woocommerce_store_api_checkout_order_processed', $order );
+
+		$meta = $this->persisted_meta( $order->get_id() );
+
+		$this->assertSame( '', $meta['code'], 'An order in a currency with no configured rate was stamped anyway.' );
+		$this->assertSame( '', $meta['rate'] );
+		$this->assertSame( '', $meta['base'] );
+	}
+
+	/**
+	 * Lock on the other half of the rule: the Checkout route's draft order is
+	 * REUSED across attempts and rebuilt from the cart each time, so on
+	 * `update_order_meta` an existing record must NOT win. A visitor who
+	 * switches currency between two attempts is charged in the new one; the
+	 * record has to follow.
+	 *
+	 * @return void
+	 */
+	public function test_a_reused_draft_order_follows_the_cart_currency(): void {
+		$order = $this->order_from_a_blocks_visitor();
+
+		do_action( 'woocommerce_store_api_checkout_update_order_meta', $order );
+		$this->assertSame( self::TARGET_CURRENCY, $this->persisted_meta( $order->get_id() )['code'] );
+
+		$this->clear_visitor_currency();
+		$this->reset_detection_service();
+		$this->reset_conversion_context();
+
+		$order = wc_get_order( $order->get_id() );
+		do_action( 'woocommerce_store_api_checkout_update_order_meta', $order );
+		do_action( 'woocommerce_store_api_checkout_order_processed', $order );
+
+		$meta = $this->persisted_meta( $order->get_id() );
+
+		$this->assertSame( self::BASE, $meta['code'], 'The reused draft kept the previous attempt\'s currency.' );
+		$this->assertEqualsWithDelta( 1.0, (float) $meta['rate'], 0.0001 );
 	}
 
 	/**
@@ -164,7 +275,12 @@ class BlocksCheckoutOrderMetaTest extends MhmcsIntegrationTestCase {
 
 		$this->assertNotSame( '', $source, 'Read no PHP source from WooCommerce\'s Store API; the gate would pass on an empty string.' );
 
-		foreach ( array( 'woocommerce_store_api_checkout_update_order_meta', 'woocommerce_store_api_checkout_order_processed' ) as $hook ) {
+		$handlers = array(
+			'woocommerce_store_api_checkout_update_order_meta' => 'save_order_meta_from_store_api',
+			'woocommerce_store_api_checkout_order_processed'   => 'record_order_meta_if_missing',
+		);
+
+		foreach ( $handlers as $hook => $method ) {
 			$this->assertStringContainsString(
 				"do_action( '" . $hook . "'",
 				$source,
@@ -172,7 +288,7 @@ class BlocksCheckoutOrderMetaTest extends MhmcsIntegrationTestCase {
 			);
 
 			$this->assertTrue(
-				$this->plugin_listens_on( $hook ),
+				$this->plugin_listens_on( $hook, $method ),
 				sprintf( 'WooCommerce fires "%s" but this plugin is not listening on it.', $hook )
 			);
 		}
@@ -194,10 +310,11 @@ class BlocksCheckoutOrderMetaTest extends MhmcsIntegrationTestCase {
 	 * whatever the hook is called. The class is the fixed point here, not the
 	 * hook.
 	 *
-	 * @param string $hook Action name.
+	 * @param string $hook   Action name.
+	 * @param string $method CartFilter method expected on it.
 	 * @return bool
 	 */
-	private function plugin_listens_on( string $hook ): bool {
+	private function plugin_listens_on( string $hook, string $method ): bool {
 		$registered = $GLOBALS['wp_filter'][ $hook ] ?? null;
 
 		if ( ! $registered ) {
@@ -210,7 +327,7 @@ class BlocksCheckoutOrderMetaTest extends MhmcsIntegrationTestCase {
 
 				if ( is_array( $function )
 					&& $function[0] instanceof \MhmCurrencySwitcher\Integration\WooCommerce\CartFilter
-					&& 'save_order_meta_from_store_api' === $function[1]
+					&& $method === $function[1]
 				) {
 					return true;
 				}

@@ -106,14 +106,21 @@ final class CartFilter {
 		// and the processed one, but `CheckoutOrder.php` — the route that pays
 		// for an order that already exists — fires only the processed one.
 		// Listening to a single hook would have fixed the common route and left
-		// the same hole one door along. Writing the same three values twice is
-		// harmless; not writing them at all is not.
+		// the same hole one door along.
+		//
+		// 🔴 They are NOT the same moment, so they get different handlers. The
+		// meta action fires right after WooCommerce has rebuilt the order from
+		// the cart (and set its currency from it), so the visitor's currency is
+		// the truth there — and the draft order is reused across attempts, so an
+		// earlier record must be overwritten. On `CheckoutOrder` nothing is
+		// rebuilt: the order's totals were fixed when it was created, and
+		// stamping it with the session's currency relabelled them (2.4.0).
 		//
 		// BlocksCheckoutOrderMetaTest holds these names against WooCommerce's own
 		// source, so a rename upstream fails loudly here instead of silently
 		// re-opening the hole.
 		add_action( 'woocommerce_store_api_checkout_update_order_meta', array( $this, 'save_order_meta_from_store_api' ), 100, 1 );
-		add_action( 'woocommerce_store_api_checkout_order_processed', array( $this, 'save_order_meta_from_store_api' ), 100, 1 );
+		add_action( 'woocommerce_store_api_checkout_order_processed', array( $this, 'record_order_meta_if_missing' ), 100, 1 );
 		add_action( 'woocommerce_add_to_cart', array( $this, 'maybe_recalculate_cart' ), 100, 0 );
 		add_action( 'woocommerce_after_calculate_totals', array( $this, 'remember_totals_currency' ), 100, 0 );
 		add_action( 'woocommerce_cart_loaded_from_session', array( $this, 'maybe_recalculate_for_currency_change' ), 100, 1 );
@@ -344,6 +351,58 @@ final class CartFilter {
 		}
 
 		$this->save_order_meta( $order );
+
+		$order->save();
+	}
+
+	/**
+	 * Record the currency audit trail on `woocommerce_store_api_checkout_order_processed`
+	 * only where the order does not carry one yet.
+	 *
+	 * Two routes fire this action. On `Checkout` the meta action has just
+	 * written the record in the same request, so there is nothing to add. On
+	 * `CheckoutOrder` the order already exists and is being paid as it stands:
+	 * its record is a fact about when it was placed, and the session paying it
+	 * may be in any currency (a pay link opened elsewhere, a balance order
+	 * another plugin created in a set currency). Overwriting it from the session
+	 * labelled the order's totals with a currency they were never in.
+	 *
+	 * An order with no record of ours (made in wp-admin, or by another plugin)
+	 * is recorded in ITS OWN currency. If we have no rate for that currency,
+	 * nothing is written: a rate of 0 is worse than no record, because every
+	 * reconstruction reads the rate as the truth (see save_order_meta()).
+	 *
+	 * @param \WC_Order $order Order being checked out.
+	 * @return void
+	 */
+	public function record_order_meta_if_missing( $order ): void {
+		if ( ! $order instanceof \WC_Order ) {
+			return;
+		}
+
+		if ( '' !== (string) $order->get_meta( '_mhmcs_currency_code', true ) ) {
+			return;
+		}
+
+		$base = $this->store->get_base_currency();
+		$code = (string) $order->get_currency();
+
+		if ( '' === $code ) {
+			$code = $base;
+		}
+
+		$rate = $code === $base ? 1.0 : $this->converter->get_rate( $code );
+
+		if ( $rate <= 0 ) {
+			return;
+		}
+
+		$order->update_meta_data( '_mhmcs_currency_code', $code );
+		// Stored exactly as save_order_meta() stores it, so both routes leave the
+		// same record. WC_Data::update_meta_data() has no type on $value; the
+		// `string|array` is docblock only.
+		$order->update_meta_data( '_mhmcs_exchange_rate', $rate ); // @phpstan-ignore argument.type
+		$order->update_meta_data( '_mhmcs_base_currency', $base );
 
 		$order->save();
 	}

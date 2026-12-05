@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Paying for an existing order through the block checkout keeps the currency it was placed in.** When an order that already exists is paid via the Store API (`CheckoutOrder`, e.g. the block "pay for order" route), the plugin rewrote the order's `_mhmcs_currency_code` and `_mhmcs_exchange_rate` from the paying visitor's session currency. A customer whose session differed from the order (a pay link opened on another device, or an order another plugin created in a set currency) left an order whose recorded currency and rate no longer matched its totals. That route now leaves an existing record alone; an order with no record yet is recorded in its own currency, and nothing is written for a currency the plugin has no rate for. The ordinary block checkout is unchanged: its reused draft order still follows the cart's currency on every attempt.
 - **The About tab names every language the documentation is written in.** Next to the Documentation link it said "English and Turkish.", but the documentation site has also been in German and Spanish since 2026-11-24 (measured 2026-11-28: `/`, `/tr/`, `/de/` and `/es/` answer 200 with `html lang` en-US, tr-TR, de-DE, es-ES). It now says "English, Turkish, German and Spanish.", translated in the bundled Turkish, German and Spanish catalogues.
 
 ## [2.3.2] - 2026-11-28
