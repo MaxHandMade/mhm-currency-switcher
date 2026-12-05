@@ -368,9 +368,12 @@ final class CartFilter {
 	 * labelled the order's totals with a currency they were never in.
 	 *
 	 * An order with no record of ours (made in wp-admin, or by another plugin)
-	 * is recorded in ITS OWN currency. If we have no rate for that currency,
-	 * nothing is written: a rate of 0 is worse than no record, because every
-	 * reconstruction reads the rate as the truth (see save_order_meta()).
+	 * is recorded in ITS OWN currency. If that currency has no usable rate (the
+	 * same gate the storefront sells by, Converter::has_usable_rate(): a row with
+	 * a raw rate of 0 and a fixed fee is not usable even though get_rate() then
+	 * answers the fee), nothing is written: a wrong rate is worse than no
+	 * record, because every reconstruction reads the rate as the truth (see
+	 * save_order_meta()).
 	 * The rate written there is the one current at payment, not at creation:
 	 * nothing of ours recorded the earlier one, and the order's totals were set
 	 * by whoever created it.
@@ -391,11 +394,11 @@ final class CartFilter {
 		// Never empty here: CheckoutOrder loads a saved order, and both order
 		// data stores fill an empty currency on create.
 		$code = (string) $order->get_currency();
-		$rate = $code === $base ? 1.0 : $this->converter->get_rate( $code );
-
-		if ( $rate <= 0 ) {
+		if ( $code !== $base && ! $this->converter->has_usable_rate( $code ) ) {
 			return;
 		}
+
+		$rate = $code === $base ? 1.0 : $this->converter->get_rate( $code );
 
 		$order->update_meta_data( '_mhmcs_currency_code', $code );
 		// Stored exactly as save_order_meta() stores it, so both routes leave the

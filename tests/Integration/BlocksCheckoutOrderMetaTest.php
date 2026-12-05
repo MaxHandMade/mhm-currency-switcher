@@ -231,6 +231,55 @@ class BlocksCheckoutOrderMetaTest extends MhmcsIntegrationTestCase {
 	}
 
 	/**
+	 * A row whose raw rate is 0 but whose fixed fee is 2 answers get_rate() = 2,
+	 * yet Converter::has_usable_rate() says no: the storefront will not sell in
+	 * it. The pay-existing-order record asks that same gate, so it writes
+	 * nothing instead of stamping a rate that is only the fee.
+	 *
+	 * @return void
+	 */
+	public function test_paying_an_order_in_a_currency_with_only_a_fee_records_nothing(): void {
+		$this->configure_currency(
+			array(
+				'code'     => 'SEK',
+				'enabled'  => true,
+				'rate'     => array(
+					'type'  => 'manual',
+					'value' => 0,
+				),
+				'fee'      => array(
+					'type'  => 'fixed',
+					'value' => 2,
+				),
+				'rounding' => array(
+					'type'     => 'disabled',
+					'value'    => 0,
+					'subtract' => 0,
+				),
+				'format'   => array(
+					'symbol'       => 'kr',
+					'decimals'     => 2,
+					'decimal_sep'  => '.',
+					'thousand_sep' => ',',
+					'position'     => 'left',
+				),
+			)
+		);
+
+		$order = $this->order_from_a_blocks_visitor();
+		$order->set_currency( 'SEK' );
+		$order->save();
+
+		do_action( 'woocommerce_store_api_checkout_order_processed', $order );
+
+		$meta = $this->persisted_meta( $order->get_id() );
+
+		$this->assertSame( '', $meta['code'], 'An order in a currency the storefront cannot sell in was stamped anyway.' );
+		$this->assertSame( '', $meta['rate'], 'A fee-only "rate" was recorded as if it were an exchange rate.' );
+		$this->assertSame( '', $meta['base'] );
+	}
+
+	/**
 	 * Lock on the other half of the rule: the Checkout route's draft order is
 	 * REUSED across attempts and rebuilt from the cart each time, so on
 	 * `update_order_meta` an existing record must NOT win. A visitor who
