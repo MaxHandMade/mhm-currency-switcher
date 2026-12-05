@@ -368,6 +368,77 @@ class ConverterTest extends TestCase {
 	}
 
 	/**
+	 * Build a converter over one GBP row carrying a rate-base stamp.
+	 *
+	 * @param string $stamp   The base the rate was taken against.
+	 * @param string $base    The current base currency.
+	 * @param float  $rate    Raw rate.
+	 * @param bool   $enabled Enabled flag.
+	 * @return Converter Converter over the store.
+	 */
+	private function converter_for_stamped_gbp( string $stamp, string $base, float $rate, bool $enabled = true ): Converter {
+		$store = new CurrencyStore();
+		$store->set_data(
+			$base,
+			array(
+				array(
+					'code'    => 'GBP',
+					'enabled' => $enabled,
+					'rate'    => array(
+						'type'  => 'manual',
+						'value' => $rate,
+						'base'  => $stamp,
+					),
+					'fee'     => array(
+						'type'  => 'none',
+						'value' => 0.0,
+					),
+				),
+			)
+		);
+
+		return new Converter( $store );
+	}
+
+	/**
+	 * A rate stamped for another base is unusable, and says why.
+	 *
+	 * Order (spec §3): a zero rate on a stale row is still `stale_base`, a
+	 * disabled stale row is still `disabled`, and the base itself is never stale.
+	 *
+	 * @return void
+	 */
+	public function test_stale_base_order(): void {
+		$stale = $this->converter_for_stamped_gbp( 'USD', 'EUR', 0.9 );
+
+		$this->assertTrue( $stale->is_stale_base( 'GBP' ) );
+		$this->assertFalse( $stale->has_usable_rate( 'GBP' ) );
+		$this->assertSame( 'stale_base', $stale->unsellable_reason( 'GBP' ) );
+		$this->assertFalse( $stale->is_sellable( 'GBP' ) );
+		$this->assertSame( 25.0, $stale->convert( 25.0, 'GBP' ), 'A stale rate must not be applied.' );
+
+		$this->assertSame( 'stale_base', $this->converter_for_stamped_gbp( 'USD', 'EUR', 0.0 )->unsellable_reason( 'GBP' ), 'Stale wins over a zero rate (G5).' );
+		$this->assertSame( 'disabled', $this->converter_for_stamped_gbp( 'USD', 'EUR', 0.9, false )->unsellable_reason( 'GBP' ), 'Disabled is asked before stale.' );
+
+		$this->assertFalse( $stale->is_stale_base( 'EUR' ), 'The base currency is never stale.' );
+		$this->assertFalse( $stale->is_stale_base( 'XYZ' ), 'An unknown code is not stale.' );
+		$this->assertTrue( $stale->has_usable_rate( 'EUR' ) );
+	}
+
+	/**
+	 * A rate stamped for the current base is not stale (case-insensitive).
+	 *
+	 * @return void
+	 */
+	public function test_matching_stamp_is_not_stale(): void {
+		$fresh = $this->converter_for_stamped_gbp( 'eur', 'EUR', 0.9 );
+
+		$this->assertFalse( $fresh->is_stale_base( 'GBP' ) );
+		$this->assertTrue( $fresh->has_usable_rate( 'GBP' ) );
+		$this->assertNull( $fresh->unsellable_reason( 'GBP' ) );
+	}
+
+	/**
 	 * A currency with no rate is not usable.
 	 *
 	 * @return void

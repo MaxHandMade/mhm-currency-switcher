@@ -100,6 +100,12 @@ final class Converter {
 			return true;
 		}
 
+		// A rate taken against another base is not a rate for this one. Asked
+		// before the numbers: whatever they say, they are about the wrong base.
+		if ( $this->is_stale_base( $code ) ) {
+			return false;
+		}
+
 		// The raw rate is asked first, and that order is the point. A fee must
 		// not be able to MANUFACTURE a rate: a currency with no rate at all and
 		// a fixed fee of 2 would otherwise convert every price at "rate 2", a
@@ -117,6 +123,36 @@ final class Converter {
 		// page looked entirely normal. The amounts are not display-only: they
 		// reach the cart and the charge.
 		return $this->get_rate( $code ) > 0.0;
+	}
+
+	/**
+	 * Whether this currency's rate was taken against a base other than today's.
+	 *
+	 * True only when the row's effective stamp exists AND differs from the
+	 * current base. False for the base currency itself, for an unknown code, and
+	 * for a row with no stamp at all (never-synced old data cannot be judged).
+	 *
+	 * @since 2.4.1
+	 *
+	 * @param string $code Currency code (ISO 4217).
+	 * @return bool True when the stored rate belongs to another base.
+	 */
+	public function is_stale_base( string $code ): bool {
+		$base = strtoupper( $this->store->get_base_currency() );
+
+		if ( strtoupper( $code ) === $base ) {
+			return false;
+		}
+
+		$currency = $this->store->get_currency( $code );
+
+		if ( null === $currency ) {
+			return false;
+		}
+
+		$stamp = $this->store->effective_rate_base( $currency );
+
+		return null !== $stamp && strtoupper( $stamp ) !== $base;
 	}
 
 	/**
@@ -148,6 +184,12 @@ final class Converter {
 
 		if ( empty( $currency['enabled'] ) ) {
 			return ConversionUnavailable::DISABLED;
+		}
+
+		// Before the rate check: a stale row with a zero rate is stale first,
+		// which is also what the panel's own flag says.
+		if ( $this->is_stale_base( $code ) ) {
+			return ConversionUnavailable::STALE_BASE;
 		}
 
 		if ( ! $this->has_usable_rate( $code ) ) {
