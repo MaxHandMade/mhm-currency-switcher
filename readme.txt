@@ -4,7 +4,7 @@ Tags: woocommerce, currency, multi-currency, currency switcher, exchange rate
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.3.2
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Requires Plugins: woocommerce
@@ -454,6 +454,21 @@ runtime.
 
 == Changelog ==
 
+= 2.4.0 =
+* New: a conversion API for other plugins. Four functions, `mhmcs_convert()`,
+  `mhmcs_can_convert()`, `mhmcs_get_rate()` and `mhmcs_get_decimals()`,
+  convert an amount with the same rate, fee and rounding rule the storefront
+  applies to a cart line. See "For developers".
+* New: the `mhmcs_use_fixed_price` filter lets another plugin opt a product out
+  of its fixed price, so its base price is converted at the exchange rate
+  instead. Nothing changes unless a plugin uses the filter.
+* Paying for an existing order through the block checkout keeps the currency
+  the order was placed in. Until now the order's recorded currency and rate
+  could be replaced by the paying visitor's currency.
+* Paying for an existing order no longer records a currency the plugin cannot
+  sell in (a currency with a fee but no usable exchange rate).
+* The About tab now lists all four languages the documentation is written in.
+
 = 2.3.2 =
 * Long column headings on the Manage Currencies tab now break between syllables,
   with a hyphen, instead of at whatever letter reaches the edge of the
@@ -872,6 +887,10 @@ runtime.
   development builds are not carried over.
 
 == Upgrade Notice ==
+
+= 2.4.0 =
+Adds a conversion API for other plugins and the `mhmcs_use_fixed_price` filter.
+Paying for an existing order keeps the currency it was placed in.
 
 = 2.3.2 =
 Long column headings on the Manage Currencies tab now break between syllables.
