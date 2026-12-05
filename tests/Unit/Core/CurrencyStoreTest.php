@@ -336,4 +336,77 @@ class CurrencyStoreTest extends TestCase {
 			}
 		}
 	}
+
+	/**
+	 * A row with `format.decimals => 0` (yen style) answers 0, not null: the
+	 * caller must be able to tell "no decimals" from "no answer".
+	 *
+	 * @return void
+	 */
+	public function test_own_decimals_returns_zero_for_jpy_style_row(): void {
+		$row                       = $this->make_currency( 'JPY' );
+		$row['format']['decimals'] = 0;
+
+		$store = new CurrencyStore();
+		$store->set_data( 'USD', array( $row ) );
+
+		$this->assertSame( 0, $store->own_decimals( 'JPY' ) );
+	}
+
+	/**
+	 * A set value is returned as an int.
+	 *
+	 * @return void
+	 */
+	public function test_own_decimals_returns_value_when_set(): void {
+		$row                       = $this->make_currency( 'KWD' );
+		$row['format']['decimals'] = '3';
+
+		$store = new CurrencyStore();
+		$store->set_data( 'USD', array( $row ) );
+
+		$this->assertSame( 3, $store->own_decimals( 'KWD' ) );
+	}
+
+	/**
+	 * A row without a format block has no own decimals.
+	 *
+	 * @return void
+	 */
+	public function test_own_decimals_null_without_format(): void {
+		$row = $this->make_currency( 'EUR' );
+		unset( $row['format'] );
+
+		$store = new CurrencyStore();
+		$store->set_data( 'USD', array( $row ) );
+
+		$this->assertNull( $store->own_decimals( 'EUR' ) );
+	}
+
+	/**
+	 * A format block without a decimals key has no own decimals.
+	 *
+	 * @return void
+	 */
+	public function test_own_decimals_null_without_decimals_key(): void {
+		$row = $this->make_currency( 'EUR' );
+		unset( $row['format']['decimals'] );
+
+		$store = new CurrencyStore();
+		$store->set_data( 'USD', array( $row ) );
+
+		$this->assertNull( $store->own_decimals( 'EUR' ) );
+	}
+
+	/**
+	 * An unlisted code has no own decimals.
+	 *
+	 * @return void
+	 */
+	public function test_own_decimals_null_for_unknown_code(): void {
+		$store = new CurrencyStore();
+		$store->set_data( 'USD', array( $this->make_currency( 'EUR' ) ) );
+
+		$this->assertNull( $store->own_decimals( 'XXX' ) );
+	}
 }

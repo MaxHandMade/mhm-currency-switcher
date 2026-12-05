@@ -449,13 +449,7 @@ final class FormatFilter {
 			return $decimals;
 		}
 
-		$format = $this->get_format();
-
-		if ( null === $format ) {
-			return $decimals;
-		}
-
-		return (int) ( $format['decimals'] ?? $decimals );
+		return $this->store->own_decimals( $this->detection->get_current_currency() ) ?? $decimals;
 	}
 
 	/**
