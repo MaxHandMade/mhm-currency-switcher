@@ -118,6 +118,53 @@ final class Converter {
 	}
 
 	/**
+	 * Why a currency cannot be sold in, or null when it can.
+	 *
+	 * The one definition of "sellable" shared by detection and the public
+	 * conversion API: the row exists, it is enabled, and it has a usable rate.
+	 * The base currency is always sellable. The code is not normalised here;
+	 * the caller does that.
+	 *
+	 * @since 2.4.0
+	 *
+	 * @param string $code Normalised currency code.
+	 * @return string|null 'unknown_currency', 'disabled', 'no_usable_rate' or null.
+	 */
+	public function unsellable_reason( string $code ): ?string {
+		if ( $code === $this->store->get_base_currency() ) {
+			return null;
+		}
+
+		$currency = $this->store->get_currency( $code );
+
+		if ( null === $currency ) {
+			return 'unknown_currency';
+		}
+
+		if ( empty( $currency['enabled'] ) ) {
+			return 'disabled';
+		}
+
+		if ( ! $this->has_usable_rate( $code ) ) {
+			return 'no_usable_rate';
+		}
+
+		return null;
+	}
+
+	/**
+	 * Whether prices can be sold in this currency.
+	 *
+	 * @since 2.4.0
+	 *
+	 * @param string $code Normalised currency code.
+	 * @return bool True when sellable.
+	 */
+	public function is_sellable( string $code ): bool {
+		return null === $this->unsellable_reason( $code );
+	}
+
+	/**
 	 * Convert a price and apply rounding rules.
 	 *
 	 * @param float  $price Price in base currency.
