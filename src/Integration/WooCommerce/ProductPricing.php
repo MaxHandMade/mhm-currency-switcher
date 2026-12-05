@@ -391,7 +391,11 @@ final class ProductPricing {
 		 * asked when a fixed price exists. Keep the answer stable for a
 		 * product: WooCommerce caches a variable product's price range per
 		 * currency, and a changed answer shows there only once that cache
-		 * is rebuilt.
+		 * is rebuilt. Do not call `$product->get_price()` from a callback:
+		 * it runs this filter again.
+		 *
+		 * Only a strict `false` opts out. A callback that forgets to return
+		 * (null) must not switch off every fixed price in the shop.
 		 *
 		 * @since 2.4.0
 		 *
@@ -400,7 +404,7 @@ final class ProductPricing {
 		 * @param string $currency   ISO 4217 code of the currency being priced.
 		 * @param float  $price      The fixed price that would be used.
 		 */
-		if ( ! apply_filters( 'mhmcs_use_fixed_price', true, $product_id, $currency, $price ) ) {
+		if ( false === apply_filters( 'mhmcs_use_fixed_price', true, $product_id, $currency, $price ) ) {
 			return null;
 		}
 

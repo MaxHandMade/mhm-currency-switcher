@@ -88,6 +88,52 @@ class FixedPriceOptOutTest extends MhmcsIntegrationTestCase {
 	}
 
 	/**
+	 * The reason the filter exists: a plugin writes a per-line base price onto
+	 * the product object (`set_price()`, as in `woocommerce_before_calculate_totals`)
+	 * and needs that amount converted once. With a fixed price and no opt-out,
+	 * every such line collapses to the fixed price.
+	 *
+	 * @return void
+	 */
+	public function test_a_line_price_set_by_another_plugin_is_converted_once_when_opted_out(): void {
+		$product = $this->create_simple_product( 100.0 );
+		$this->set_fixed_price( $product->get_id(), '149.99' );
+
+		$this->set_visitor_currency( self::TARGET_CURRENCY );
+
+		$line = wc_get_product( $product->get_id() );
+		$line->set_price( '123' );
+		$this->assertEqualsWithDelta( 149.99, (float) $line->get_price(), 0.001, 'Fixture: without an opt-out the fixed price wins over the line price.' );
+
+		$this->opt_out( $product->get_id() );
+
+		$line = wc_get_product( $product->get_id() );
+		$line->set_price( '123' );
+		$this->assertEqualsWithDelta( 246.0, (float) $line->get_price(), 0.001, 'The line price was not converted (123 * 2.0) once the product opted out.' );
+		$this->assertEqualsWithDelta( 246.0, (float) $line->get_price(), 0.001, 'Reading the price again converted it a second time.' );
+	}
+
+	/**
+	 * Only a strict false opts out: a callback that forgets to return must not
+	 * switch off every fixed price in the shop.
+	 *
+	 * @return void
+	 */
+	public function test_a_callback_that_returns_nothing_keeps_the_fixed_price(): void {
+		$product = $this->create_simple_product( 100.0 );
+		$this->set_fixed_price( $product->get_id(), '149.99' );
+
+		add_filter(
+			'mhmcs_use_fixed_price',
+			static function () {
+				// Deliberately returns nothing.
+			}
+		);
+
+		$this->assertEqualsWithDelta( 149.99, (float) ProductPricing::get_fixed_price( $product->get_id(), self::TARGET_CURRENCY ), 0.001 );
+	}
+
+	/**
 	 * Opting one product out leaves every other product's fixed price alone.
 	 *
 	 * @return void
