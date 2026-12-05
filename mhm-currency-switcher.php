@@ -126,6 +126,15 @@ add_action(
 			return;
 		}
 
+		/*
+		 * The public conversion API (mhmcs_convert() and friends). Loaded here,
+		 * and only here, so the functions exist exactly when the plugin runs:
+		 * never without WooCommerce, and never through Composer's
+		 * `autoload.files`, which would define them in development while the
+		 * shipped ZIP (no vendor/) lacked them.
+		 */
+		require_once __DIR__ . '/src/Api/functions.php';
+
 		\MhmCurrencySwitcher\Plugin::bootstrap();
 	}
 );

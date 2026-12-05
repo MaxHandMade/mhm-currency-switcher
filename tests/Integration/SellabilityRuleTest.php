@@ -102,4 +102,19 @@ class SellabilityRuleTest extends MhmcsIntegrationTestCase {
 			);
 		}
 	}
+
+	/**
+	 * The public API honours the same absolute table.
+	 *
+	 * @return void
+	 */
+	public function test_can_convert_follows_the_absolute_sellability_table(): void {
+		foreach ( $this->seed() as $code => $sellable ) {
+			$this->assertSame(
+				$sellable,
+				mhmcs_can_convert( $code ),
+				$code . ( $sellable ? ' is sellable, mhmcs_can_convert must say so.' : ' is not sellable, mhmcs_can_convert must refuse it.' )
+			);
+		}
+	}
 }

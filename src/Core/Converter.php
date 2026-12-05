@@ -12,6 +12,8 @@ declare(strict_types=1);
 
 namespace MhmCurrencySwitcher\Core;
 
+use MhmCurrencySwitcher\Api\ConversionUnavailable;
+
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -125,10 +127,13 @@ final class Converter {
 	 * The base currency is always sellable. The code is not normalised here;
 	 * the caller does that.
 	 *
+	 * The reasons are the ConversionUnavailable constants, because the public
+	 * API hands them to consumers as get_reason() verbatim.
+	 *
 	 * @since 2.4.0
 	 *
 	 * @param string $code Normalised currency code.
-	 * @return string|null 'unknown_currency', 'disabled', 'no_usable_rate' or null.
+	 * @return string|null A ConversionUnavailable reason constant, or null.
 	 */
 	public function unsellable_reason( string $code ): ?string {
 		if ( $code === $this->store->get_base_currency() ) {
@@ -138,15 +143,15 @@ final class Converter {
 		$currency = $this->store->get_currency( $code );
 
 		if ( null === $currency ) {
-			return 'unknown_currency';
+			return ConversionUnavailable::UNKNOWN_CURRENCY;
 		}
 
 		if ( empty( $currency['enabled'] ) ) {
-			return 'disabled';
+			return ConversionUnavailable::DISABLED;
 		}
 
 		if ( ! $this->has_usable_rate( $code ) ) {
-			return 'no_usable_rate';
+			return ConversionUnavailable::NO_USABLE_RATE;
 		}
 
 		return null;
