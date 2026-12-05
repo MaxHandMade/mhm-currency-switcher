@@ -1,6 +1,6 @@
 {
     "name": "mhm-currency-switcher",
-    "version": "2.3.2",
+    "version": "2.4.0",
     "private": true,
     "scripts": {
         "build": "wp-scripts build admin-app/src/index.js --output-path=admin-app/build",
