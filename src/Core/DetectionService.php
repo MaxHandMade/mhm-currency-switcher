@@ -680,14 +680,10 @@ final class DetectionService {
 			return $code;
 		}
 
-		// Check if it is an enabled currency in the store.
-		$currency = $this->store->get_currency( $code );
-
-		if ( null === $currency || empty( $currency['enabled'] ) ) {
-			return null;
-		}
-
 		/*
+		 * Row exists, is enabled, and has a usable rate: the shared rule
+		 * (Converter::is_sellable), so detection and the public API agree.
+		 *
 		 * Enabled is not the same as usable, and this half was missing. A
 		 * currency added in the panel starts at rate 0 and stays there until
 		 * the first sync, and a fee can cancel a rate out afterwards. Accepting
@@ -709,7 +705,7 @@ final class DetectionService {
 		 * argument through Plugin and both Elementor widgets would change four
 		 * call sites to gain nothing.
 		 */
-		if ( ! $this->converter()->has_usable_rate( $code ) ) {
+		if ( ! $this->converter()->is_sellable( $code ) ) {
 			return null;
 		}
 

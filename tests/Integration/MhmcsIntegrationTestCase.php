@@ -309,6 +309,18 @@ abstract class MhmcsIntegrationTestCase extends WP_UnitTestCase {
 	 * @return void
 	 */
 	protected function configure_currency( array $currency, string $base = 'USD' ): void {
+		$this->configure_currencies( array( $currency ), $base );
+	}
+
+	/**
+	 * Configure several currency rows in one save, through the same REST route
+	 * as configure_currency(). The list REPLACES whatever was configured.
+	 *
+	 * @param array<int, array<string, mixed>> $currencies Currency rows.
+	 * @param string                            $base       Base currency code.
+	 * @return void
+	 */
+	protected function configure_currencies( array $currencies, string $base = 'USD' ): void {
 		wp_set_current_user( self::$admin_id );
 
 		$request = new WP_REST_Request( 'POST', '/mhmcs/v1/currencies' );
@@ -317,7 +329,7 @@ abstract class MhmcsIntegrationTestCase extends WP_UnitTestCase {
 			(string) wp_json_encode(
 				array(
 					'base_currency' => $base,
-					'currencies'    => array( $currency ),
+					'currencies'    => array_values( $currencies ),
 				)
 			)
 		);

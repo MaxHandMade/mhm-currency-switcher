@@ -258,6 +258,116 @@ class ConverterTest extends TestCase {
 	}
 
 	/**
+	 * Build a converter over a single GBP row with the given enabled flag.
+	 *
+	 * @param bool   $enabled  Whether the row is enabled.
+	 * @param float  $rate     Raw rate value.
+	 * @param string $fee_type Fee type.
+	 * @param float  $fee      Fee value.
+	 * @return Converter Converter over a TRY-based store.
+	 */
+	private function converter_for_gbp_row( bool $enabled, float $rate, string $fee_type = 'none', float $fee = 0.0 ): Converter {
+		$store = new CurrencyStore();
+		$store->set_data(
+			'TRY',
+			array(
+				array(
+					'code'    => 'GBP',
+					'enabled' => $enabled,
+					'rate'    => array(
+						'type'  => 'manual',
+						'value' => $rate,
+					),
+					'fee'     => array(
+						'type'  => $fee_type,
+						'value' => $fee,
+					),
+				),
+			)
+		);
+
+		return new Converter( $store );
+	}
+
+	/**
+	 * The base currency is sellable even with no row.
+	 *
+	 * @return void
+	 */
+	public function test_is_sellable_true_for_base_even_without_a_row(): void {
+		$store = new CurrencyStore();
+		$store->set_data( 'TRY', array() );
+
+		$this->assertTrue( ( new Converter( $store ) )->is_sellable( 'TRY' ) );
+	}
+
+	/**
+	 * An unknown code is not sellable.
+	 *
+	 * @return void
+	 */
+	public function test_is_sellable_false_for_unknown_code(): void {
+		$this->assertFalse( $this->converter->is_sellable( 'XYZ' ) );
+	}
+
+	/**
+	 * A disabled row with a good rate is not sellable.
+	 *
+	 * @return void
+	 */
+	public function test_is_sellable_false_for_disabled_row_with_good_rate(): void {
+		$this->assertFalse( $this->converter_for_gbp_row( false, 1.5 )->is_sellable( 'GBP' ) );
+	}
+
+	/**
+	 * A zero raw rate is not sellable.
+	 *
+	 * @return void
+	 */
+	public function test_is_sellable_false_for_zero_raw_rate(): void {
+		$this->assertFalse( $this->converter_for_gbp_row( true, 0.0 )->is_sellable( 'GBP' ) );
+	}
+
+	/**
+	 * A -100 percent fee destroys the rate.
+	 *
+	 * @return void
+	 */
+	public function test_is_sellable_false_for_minus_100_percent_fee(): void {
+		$this->assertFalse( $this->converter_for_gbp_row( true, 1.0, 'percentage', -100.0 )->is_sellable( 'GBP' ) );
+	}
+
+	/**
+	 * A fixed fee cannot manufacture a rate.
+	 *
+	 * @return void
+	 */
+	public function test_is_sellable_false_for_zero_raw_rate_plus_fixed_fee(): void {
+		$this->assertFalse( $this->converter_for_gbp_row( true, 0.0, 'fixed', 2.0 )->is_sellable( 'GBP' ) );
+	}
+
+	/**
+	 * An enabled row with a positive rate is sellable.
+	 *
+	 * @return void
+	 */
+	public function test_is_sellable_true_for_enabled_row_with_positive_rate(): void {
+		$this->assertTrue( $this->converter_for_gbp_row( true, 0.02 )->is_sellable( 'GBP' ) );
+	}
+
+	/**
+	 * Each cause has its own reason.
+	 *
+	 * @return void
+	 */
+	public function test_unsellable_reason_names_each_cause(): void {
+		$this->assertNull( $this->converter->unsellable_reason( 'TRY' ) );
+		$this->assertSame( 'unknown_currency', $this->converter->unsellable_reason( 'XYZ' ) );
+		$this->assertSame( 'disabled', $this->converter_for_gbp_row( false, 1.5 )->unsellable_reason( 'GBP' ) );
+		$this->assertSame( 'no_usable_rate', $this->converter_for_gbp_row( true, 0.0 )->unsellable_reason( 'GBP' ) );
+	}
+
+	/**
 	 * A currency with no rate is not usable.
 	 *
 	 * @return void

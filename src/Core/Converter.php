@@ -12,6 +12,8 @@ declare(strict_types=1);
 
 namespace MhmCurrencySwitcher\Core;
 
+use MhmCurrencySwitcher\Api\ConversionUnavailable;
+
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -115,6 +117,56 @@ final class Converter {
 		// page looked entirely normal. The amounts are not display-only: they
 		// reach the cart and the charge.
 		return $this->get_rate( $code ) > 0.0;
+	}
+
+	/**
+	 * Why a currency cannot be sold in, or null when it can.
+	 *
+	 * The one definition of "sellable" shared by detection and the public
+	 * conversion API: the row exists, it is enabled, and it has a usable rate.
+	 * The base currency is always sellable. The code is not normalised here;
+	 * the caller does that.
+	 *
+	 * The reasons are the ConversionUnavailable constants, because the public
+	 * API hands them to consumers as get_reason() verbatim.
+	 *
+	 * @since 2.4.0
+	 *
+	 * @param string $code Normalised currency code.
+	 * @return string|null A ConversionUnavailable reason constant, or null.
+	 */
+	public function unsellable_reason( string $code ): ?string {
+		if ( $code === $this->store->get_base_currency() ) {
+			return null;
+		}
+
+		$currency = $this->store->get_currency( $code );
+
+		if ( null === $currency ) {
+			return ConversionUnavailable::UNKNOWN_CURRENCY;
+		}
+
+		if ( empty( $currency['enabled'] ) ) {
+			return ConversionUnavailable::DISABLED;
+		}
+
+		if ( ! $this->has_usable_rate( $code ) ) {
+			return ConversionUnavailable::NO_USABLE_RATE;
+		}
+
+		return null;
+	}
+
+	/**
+	 * Whether prices can be sold in this currency.
+	 *
+	 * @since 2.4.0
+	 *
+	 * @param string $code Normalised currency code.
+	 * @return bool True when sellable.
+	 */
+	public function is_sellable( string $code ): bool {
+		return null === $this->unsellable_reason( $code );
 	}
 
 	/**

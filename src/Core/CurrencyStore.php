@@ -263,6 +263,33 @@ final class CurrencyStore {
 	}
 
 	/**
+	 * The number of decimals a currency's own row prints with.
+	 *
+	 * The one place that reads `format.decimals`. Returns the stored value,
+	 * 0 included (a yen-style row), or null when the row, its `format` block or
+	 * the `decimals` key is missing. There is deliberately no default chain
+	 * here: each caller decides what "no own decimals" falls back to.
+	 *
+	 * @since 2.4.0
+	 *
+	 * @param string $code ISO 4217 currency code, as stored.
+	 * @return int|null Decimals, or null when the row holds none.
+	 */
+	public function own_decimals( string $code ): ?int {
+		$currency = $this->get_currency( $code );
+
+		if ( null === $currency || ! isset( $currency['format'] ) || ! is_array( $currency['format'] ) ) {
+			return null;
+		}
+
+		if ( ! isset( $currency['format']['decimals'] ) ) {
+			return null;
+		}
+
+		return (int) $currency['format']['decimals'];
+	}
+
+	/**
 	 * Persist current state to the wp_option as JSON.
 	 *
 	 * @return bool True on success, false on failure.
