@@ -70,40 +70,52 @@ class SyncTimestampParityTest extends TestCase {
 	}
 
 	/**
+	 * 🔴 Since 2.5.0 the sync paths no longer apply rates themselves: they fetch,
+	 * then hand the rates to `commit_sync()`, which re-reads the store, applies,
+	 * saves and stamps in that order. A path that calls `apply_rates()` or
+	 * `set_visible_data()` again would apply to a list read BEFORE the fetch.
+	 *
 	 * @return void
 	 */
-	public function test_every_apply_rates_caller_also_commits_the_sync(): void {
+	public function test_every_sync_path_goes_through_commit_sync_only(): void {
 		$callers = 0;
 
 		foreach ( self::SYNC_PATHS as $relative ) {
-			// One chunk per function or closure body.
-			$chunks = preg_split( '/\bfunction\b/', $this->code( $relative ) );
+			$code = $this->code( $relative );
 
-			foreach ( (array) $chunks as $chunk ) {
-				if ( false === strpos( (string) $chunk, 'apply_rates(' ) ) {
+			$this->assertStringNotContainsString( 'apply_rates(', $code, "{$relative} must not apply rates itself." );
+
+			foreach ( (array) preg_split( '/\bfunction\b/', $code ) as $chunk ) {
+				if ( false === strpos( (string) $chunk, 'commit_sync(' ) ) {
 					continue;
 				}
 
 				++$callers;
 
-				$this->assertStringContainsString(
-					'commit_sync(',
+				$this->assertStringNotContainsString( 'set_visible_data(', (string) $chunk, "{$relative}: a sync path must not write the list itself." );
+				$this->assertMatchesRegularExpression(
+					'/commit_sync\(\s*\$[^,]+,\s*\$base,\s*\$rates\s*\)/',
 					(string) $chunk,
-					"A sync path in {$relative} applies fetched rates without committing the sync. "
-						. 'The freshness pill would then report a time that belongs to a different '
-						. 'sync, or none at all, while looking authoritative — or worse, a time for '
-						. 'rates that were never stored.'
+					"{$relative} must pass the fetched rates to commit_sync()."
 				);
 			}
 		}
 
-		// 🔴 The anti-blindness control. Without it, a call site that MOVES to a
-		// file outside SYNC_PATHS makes this test green by scanning nothing.
-		$this->assertSame(
-			3,
-			$callers,
-			'Expected exactly three apply_rates() call sites across the three sync paths. '
-				. 'If a path moved, move this list with it — do not delete the pin.'
-		);
+		// The anti-blindness control: a call site that moves out of SYNC_PATHS
+		// would otherwise leave this green by scanning nothing.
+		$this->assertSame( 3, $callers, 'Expected exactly three commit_sync() call sites.' );
+	}
+
+	/**
+	 * `wp mhmcs rates-get` names the stale stamp. The CLI cannot run in the
+	 * unit suite, so this reads the shape.
+	 *
+	 * @return void
+	 */
+	public function test_rates_get_reports_a_stale_base(): void {
+		$code = $this->code( 'src/CLI/Commands.php' );
+
+		$this->assertStringContainsString( 'is_stale_base(', $code );
+		$this->assertStringContainsString( 'stale ({$stamp}≠{$base})', $code );
 	}
 }

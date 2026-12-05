@@ -182,18 +182,27 @@ final class RateProvider {
 	 * whether THIS row's number came from a sync at all.
 	 *
 	 * @param array<int, array<string, mixed>> $currencies Stored currency configs.
+	 * 🔴 Base stamps. Every row this call rewrites gets `rate.base` = the base the
+	 * rates were fetched against, at the same moment as `updated_at`; its
+	 * `rate.missed` mark is dropped. An automatic row the provider did NOT return
+	 * gets `rate.missed` = that base and keeps its value, `updated_at` and base
+	 * stamp, so a sync never certifies a number it did not produce. Manual rows
+	 * are not touched at all. Only `commit_sync()` calls this.
+	 *
 	 * @param array<string, float|int|string>  $rates      Fetched rates, keyed by code.
+	 * @param string                           $base       Base currency the rates were fetched against.
 	 * @return array{currencies: array<int, array<string, mixed>>, updated: int}
 	 *         The list with automatic rates refreshed, and how many changed.
 	 */
-	public static function apply_rates( array $currencies, array $rates ): array {
+	public static function apply_rates( array $currencies, array $rates, string $base ): array {
 		$updated = 0;
 		$now     = time();
+		$base    = strtoupper( $base );
 
 		foreach ( $currencies as $index => $currency ) {
 			$code = $currency['code'] ?? '';
 
-			if ( ! is_string( $code ) || '' === $code || ! isset( $rates[ $code ] ) ) {
+			if ( ! is_string( $code ) || '' === $code ) {
 				continue;
 			}
 
@@ -203,8 +212,16 @@ final class RateProvider {
 				continue;
 			}
 
-			$rate['value']                = (float) $rates[ $code ];
-			$rate['updated_at']           = $now;
+			if ( ! isset( $rates[ $code ] ) ) {
+				$rate['missed']               = $base;
+				$currencies[ $index ]['rate'] = $rate;
+				continue;
+			}
+
+			$rate['value']      = (float) $rates[ $code ];
+			$rate['updated_at'] = $now;
+			$rate['base']       = $base;
+			unset( $rate['missed'] );
 			$currencies[ $index ]['rate'] = $rate;
 			++$updated;
 		}
@@ -216,34 +233,54 @@ final class RateProvider {
 	}
 
 	/**
-	 * Store the applied rates and, only if that worked, stamp the sync.
+	 * Apply fetched rates to a FRESHLY LOADED list, store it, and only then stamp the sync.
 	 *
-	 * 🔴 The one below centralised the WRITE. It did not centralise the
-	 * ORDERING, and the ordering is where the defect lived: three callers each
-	 * remembered to save first, and none of them checked whether the save had
-	 * worked before moving the clock. Its own docblock predicted this —
-	 * "two get fixed and the third quietly keeps the old behaviour" — one level
-	 * too low. So the rule moves up here: a caller can no longer stamp a sync
-	 * it did not persist, because it cannot reach the stamp without going
-	 * through the save.
+	 * 🔴 The ordering lives here so no caller can get it wrong: a caller cannot
+	 * stamp a sync it did not persist, because it cannot reach the stamp without
+	 * going through the save. The list is re-read after the (slow) fetch and
+	 * right before the write, so a base-change hook that stamped manual rows
+	 * during the fetch is not overwritten by a list read before it.
 	 *
-	 * The busiest caller is the one that is easiest to forget: the panel button
-	 * is pressed by hand, the cron runs every hour.
+	 * Order: `load()`, `apply_rates()` on the visible list, `set_visible_data()`,
+	 * `save()` (which materialises missing stamps), and `record_sync()` only if
+	 * the save worked.
 	 *
 	 * @since 1.3.1
 	 *
-	 * @param CurrencyStore $store Store holding the applied rates.
-	 * @param string        $base  Base currency the rates were fetched against.
-	 * @return bool True when the rates were stored and the sync recorded.
+	 * @param CurrencyStore                   $store Store to update.
+	 * @param string                          $base  Base currency the rates were fetched against.
+	 * @param array<string, float|int|string> $rates Fetched rates, keyed by code.
+	 * @return array{ok: bool, updated: int, missed: array<int, string>}
 	 */
-	public static function commit_sync( CurrencyStore $store, string $base ): bool {
+	public static function commit_sync( CurrencyStore $store, string $base, array $rates ): array {
+		$store->load();
+
+		$applied = self::apply_rates( $store->get_currencies(), $rates, $base );
+
+		$missed = array();
+		foreach ( $applied['currencies'] as $row ) {
+			if ( isset( $row['rate']['missed'] ) && is_string( $row['code'] ?? null ) && strtoupper( $base ) === $row['rate']['missed'] ) {
+				$missed[] = $row['code'];
+			}
+		}
+
+		$store->set_visible_data( $base, $applied['currencies'] );
+
 		if ( ! $store->save() ) {
-			return false;
+			return array(
+				'ok'      => false,
+				'updated' => $applied['updated'],
+				'missed'  => $missed,
+			);
 		}
 
 		self::record_sync( $base );
 
-		return true;
+		return array(
+			'ok'      => true,
+			'updated' => $applied['updated'],
+			'missed'  => $missed,
+		);
 	}
 
 	/**

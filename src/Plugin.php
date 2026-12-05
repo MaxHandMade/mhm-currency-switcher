@@ -441,15 +441,12 @@ final class Plugin {
 			return false;
 		}
 
-		// Automatic rates only — a manual rate is the shop owner's number and
-		// the cron must not quietly replace it.
-		$applied = RateProvider::apply_rates( $store->get_currencies(), $rates );
-
-		$store->set_visible_data( $base, $applied['currencies'] );
-
-		// Stores first, stamps second, and only if the store worked. Nothing
+		// Automatic rows only (a manual rate is the shop owner's number);
+		// stores first, stamps second, and only if the store worked. Nothing
 		// reads this return today; it exists so a test can, because the value
 		// of this method is that its failure is now observable at all.
-		return RateProvider::commit_sync( $store, $base );
+		$result = RateProvider::commit_sync( $store, $base, $rates );
+
+		return $result['ok'];
 	}
 }

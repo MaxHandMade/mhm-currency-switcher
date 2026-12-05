@@ -449,7 +449,7 @@ class RateProviderTest extends TestCase {
 			),
 		);
 
-		$result = RateProvider::apply_rates( $currencies, array( 'EUR' => 0.92 ) );
+		$result = RateProvider::apply_rates( $currencies, array( 'EUR' => 0.92 ), 'USD' );
 
 		$this->assertEqualsWithDelta( 0.80, $result['currencies'][0]['rate']['value'], 0.0001 );
 		$this->assertSame( 0, $result['updated'] );
@@ -471,7 +471,7 @@ class RateProviderTest extends TestCase {
 			),
 		);
 
-		$result = RateProvider::apply_rates( $currencies, array( 'EUR' => 0.92 ) );
+		$result = RateProvider::apply_rates( $currencies, array( 'EUR' => 0.92 ), 'USD' );
 
 		$this->assertEqualsWithDelta( 0.92, $result['currencies'][0]['rate']['value'], 0.0001 );
 		$this->assertSame( 1, $result['updated'] );
@@ -500,7 +500,7 @@ class RateProviderTest extends TestCase {
 			),
 		);
 
-		$result = RateProvider::apply_rates( $currencies, array( 'EUR' => 0.92 ) );
+		$result = RateProvider::apply_rates( $currencies, array( 'EUR' => 0.92 ), 'USD' );
 		$after  = time();
 
 		$stamp = $result['currencies'][0]['rate']['updated_at'];
@@ -529,7 +529,7 @@ class RateProviderTest extends TestCase {
 			),
 		);
 
-		$result = RateProvider::apply_rates( $currencies, array( 'EUR' => 0.92 ) );
+		$result = RateProvider::apply_rates( $currencies, array( 'EUR' => 0.92 ), 'USD' );
 
 		$this->assertArrayNotHasKey( 'updated_at', $result['currencies'][0]['rate'] );
 	}
@@ -551,7 +551,7 @@ class RateProviderTest extends TestCase {
 			),
 		);
 
-		$result = RateProvider::apply_rates( $currencies, array( 'TRY' => 34.5 ) );
+		$result = RateProvider::apply_rates( $currencies, array( 'TRY' => 34.5 ), 'USD' );
 
 		$this->assertEqualsWithDelta( 34.5, $result['currencies'][0]['rate']['value'], 0.0001 );
 		$this->assertSame( 1, $result['updated'] );
@@ -593,7 +593,8 @@ class RateProviderTest extends TestCase {
 			array(
 				'EUR' => 0.92,
 				'GBP' => 0.79,
-			)
+			),
+			'USD'
 		);
 
 		$this->assertSame( 'EUR', $result['currencies'][0]['code'] );
@@ -608,6 +609,82 @@ class RateProviderTest extends TestCase {
 	}
 
 	/**
+	 * A row the sync updates carries the sync's base and loses any `missed` mark.
+	 *
+	 * @return void
+	 */
+	public function test_apply_rates_stamps_base_and_clears_missed(): void {
+		$currencies = array(
+			array(
+				'code' => 'EUR',
+				'rate' => array(
+					'type'   => 'auto',
+					'value'  => 0.80,
+					'base'   => 'TRY',
+					'missed' => 'TRY',
+				),
+			),
+		);
+
+		$result = RateProvider::apply_rates( $currencies, array( 'EUR' => 0.92 ), 'usd' );
+
+		$this->assertSame( 'USD', $result['currencies'][0]['rate']['base'] );
+		$this->assertArrayNotHasKey( 'missed', $result['currencies'][0]['rate'] );
+		$this->assertSame( 1, $result['updated'] );
+	}
+
+	/**
+	 * An automatic row the provider did not return is marked missed and keeps
+	 * its value, its `updated_at` and its old base stamp.
+	 *
+	 * @return void
+	 */
+	public function test_apply_rates_marks_missing_auto_row_missed(): void {
+		$currencies = array(
+			array(
+				'code' => 'JPY',
+				'rate' => array(
+					'type'       => 'auto',
+					'value'      => 150.0,
+					'base'       => 'EUR',
+					'updated_at' => 1234,
+				),
+			),
+		);
+
+		$result = RateProvider::apply_rates( $currencies, array( 'GBP' => 0.79 ), 'USD' );
+		$rate   = $result['currencies'][0]['rate'];
+
+		$this->assertSame( 'USD', $rate['missed'] );
+		$this->assertSame( 'EUR', $rate['base'] );
+		$this->assertSame( 1234, $rate['updated_at'] );
+		$this->assertEqualsWithDelta( 150.0, $rate['value'], 0.0001 );
+		$this->assertSame( 0, $result['updated'] );
+	}
+
+	/**
+	 * A manual row is untouched entirely: no base, no missed, whether or not the
+	 * provider answered for it.
+	 *
+	 * @return void
+	 */
+	public function test_apply_rates_leaves_manual_row_untouched(): void {
+		$row = array(
+			'code' => 'EUR',
+			'rate' => array(
+				'type'  => 'manual',
+				'value' => 0.80,
+			),
+		);
+
+		$answered = RateProvider::apply_rates( array( $row ), array( 'EUR' => 0.92 ), 'USD' );
+		$silent   = RateProvider::apply_rates( array( $row ), array( 'GBP' => 0.79 ), 'USD' );
+
+		$this->assertSame( array( $row ), $answered['currencies'] );
+		$this->assertSame( array( $row ), $silent['currencies'] );
+	}
+
+	/**
 	 * A currency without a code is left alone rather than dropped.
 	 *
 	 * @return void
@@ -617,7 +694,7 @@ class RateProviderTest extends TestCase {
 			array( 'rate' => array( 'value' => 1.0 ) ),
 		);
 
-		$result = RateProvider::apply_rates( $currencies, array( 'EUR' => 0.92 ) );
+		$result = RateProvider::apply_rates( $currencies, array( 'EUR' => 0.92 ), 'USD' );
 
 		$this->assertCount( 1, $result['currencies'] );
 		$this->assertSame( 0, $result['updated'] );

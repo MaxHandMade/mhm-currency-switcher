@@ -648,21 +648,16 @@ final class RestAPI {
 			);
 		}
 
-		// Refresh the automatic rates only; a manual rate belongs to the shop
-		// owner. See RateProvider::apply_rates().
-		$applied = RateProvider::apply_rates( $this->store->get_currencies(), $rates );
-
-		$this->store->set_visible_data( $base, $applied['currencies'] );
-
 		/*
-		 * Order matters here more than in save_currencies(). record_sync()
-		 * used to run unconditionally on the next line, so a sync whose rates
-		 * never reached the database still advanced the "last successful sync"
-		 * stamp the panel reads — and the panel then told the shop owner the
-		 * rates were synced moments ago while it went on serving the old ones.
-		 * The stamp may only move once the rates it describes are stored.
+		 * The list is re-read, applied (automatic rows only; see
+		 * RateProvider::apply_rates()) and saved inside commit_sync(), and the
+		 * "last successful sync" stamp moves only if the save worked: a sync
+		 * whose rates never reached the database must not tell the panel they
+		 * did.
 		 */
-		if ( ! RateProvider::commit_sync( $this->store, $base ) ) {
+		$result = RateProvider::commit_sync( $this->store, $base, $rates );
+
+		if ( ! $result['ok'] ) {
 			return new WP_REST_Response(
 				array( 'message' => __( 'Fetched the rates but could not store them. Please try again.', 'mhm-currency-switcher' ) ),
 				500
@@ -673,6 +668,7 @@ final class RestAPI {
 			array(
 				'success' => true,
 				'rates'   => $rates,
+				'missed'  => $result['missed'],
 			),
 			200
 		);

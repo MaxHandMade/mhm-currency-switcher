@@ -91,25 +91,26 @@ final class Commands {
 			return;
 		}
 
-		// Automatic rates only; see RateProvider::apply_rates(). The count
-		// reported below is now what actually changed rather than what the API
-		// happened to answer for, so a shop with manual rates is told the
-		// truth.
-		$applied = RateProvider::apply_rates( $this->store->get_currencies(), $rates );
-		$updated = $applied['updated'];
-
-		$this->store->set_visible_data( $base, $applied['currencies'] );
-
 		// A command that prints "success" over a write that did not land is
 		// worse than one that fails: the operator moves on, and the only
 		// record that anything was lost is the rates they will read later.
-		if ( ! RateProvider::commit_sync( $this->store, $base ) ) {
+		// commit_sync() applies the automatic rows only and stores before it
+		// stamps; the count is what actually changed.
+		$result = RateProvider::commit_sync( $this->store, $base, $rates );
+
+		if ( ! $result['ok'] ) {
 			WP_CLI::error( 'Fetched the rates but could not store them.' );
 
 			return;
 		}
 
+		$updated = $result['updated'];
+
 		WP_CLI::success( "Synced {$updated} exchange rates successfully." );
+
+		if ( array() !== $result['missed'] ) {
+			WP_CLI::warning( 'The provider returned no rate for: ' . implode( ', ', $result['missed'] ) );
+		}
 	}
 
 	/**
@@ -150,6 +151,14 @@ final class Commands {
 		WP_CLI::line( "Currency:       {$code}" );
 		WP_CLI::line( "Raw rate:       {$raw_rate}" );
 		WP_CLI::line( "Effective rate: {$effective_rate}" );
+
+		if ( $this->converter->is_stale_base( $code ) ) {
+			$row   = $this->store->get_currency( $code );
+			$stamp = null === $row ? '' : (string) $this->store->effective_rate_base( $row );
+			$base  = strtoupper( $this->store->get_base_currency() );
+
+			WP_CLI::line( "Stale:          stale ({$stamp}≠{$base})" );
+		}
 
 		WP_CLI::success( "Rate retrieved for {$code}." );
 	}
