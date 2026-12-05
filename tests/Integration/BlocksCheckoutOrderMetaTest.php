@@ -189,6 +189,28 @@ class BlocksCheckoutOrderMetaTest extends MhmcsIntegrationTestCase {
 	}
 
 	/**
+	 * The commonest real case: an order made in wp-admin, in the base currency,
+	 * paid from a session in another currency. The base is not a row in the
+	 * currency list, so get_rate() answers 0 for it; only the explicit base
+	 * branch records it -- at 1, in the base -- instead of silently skipping it.
+	 *
+	 * @return void
+	 */
+	public function test_paying_a_base_currency_order_from_a_foreign_session_records_the_base(): void {
+		$order = $this->order_from_a_blocks_visitor();
+		$order->set_currency( self::BASE );
+		$order->save();
+
+		do_action( 'woocommerce_store_api_checkout_order_processed', $order );
+
+		$meta = $this->persisted_meta( $order->get_id() );
+
+		$this->assertSame( self::BASE, $meta['code'], 'A base-currency order paid from a EUR session was not recorded in the base.' );
+		$this->assertEqualsWithDelta( 1.0, (float) $meta['rate'], 0.0001 );
+		$this->assertSame( self::BASE, $meta['base'] );
+	}
+
+	/**
 	 * An order in a currency this plugin has no rate for gets no record at all,
 	 * rather than a rate of 0 that every later reconstruction would divide by.
 	 *

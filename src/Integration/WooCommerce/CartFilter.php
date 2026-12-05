@@ -371,6 +371,9 @@ final class CartFilter {
 	 * is recorded in ITS OWN currency. If we have no rate for that currency,
 	 * nothing is written: a rate of 0 is worse than no record, because every
 	 * reconstruction reads the rate as the truth (see save_order_meta()).
+	 * The rate written there is the one current at payment, not at creation:
+	 * nothing of ours recorded the earlier one, and the order's totals were set
+	 * by whoever created it.
 	 *
 	 * @param \WC_Order $order Order being checked out.
 	 * @return void
@@ -385,12 +388,9 @@ final class CartFilter {
 		}
 
 		$base = $this->store->get_base_currency();
+		// Never empty here: CheckoutOrder loads a saved order, and both order
+		// data stores fill an empty currency on create.
 		$code = (string) $order->get_currency();
-
-		if ( '' === $code ) {
-			$code = $base;
-		}
-
 		$rate = $code === $base ? 1.0 : $this->converter->get_rate( $code );
 
 		if ( $rate <= 0 ) {
