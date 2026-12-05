@@ -363,17 +363,51 @@ final class ProductPricing {
 	/**
 	 * Get the fixed price for a specific currency.
 	 *
+	 * The one place every reader of fixed prices goes through — the price
+	 * filters, the wc/v3 REST filter and the product widget — so the opt-out
+	 * below holds on all of them at once rather than on whichever one a
+	 * second check was remembered in.
+	 *
 	 * @param int    $product_id Product or variation ID.
 	 * @param string $currency   Currency code.
-	 * @return float|null Fixed price, or null when not set.
+	 * @return float|null Fixed price, or null when not set (or opted out).
 	 */
 	public static function get_fixed_price( int $product_id, string $currency ): ?float {
 		$prices = self::get_fixed_prices( $product_id );
 
-		if ( isset( $prices[ $currency ] ) && '' !== $prices[ $currency ] ) {
-			return (float) $prices[ $currency ];
+		if ( ! isset( $prices[ $currency ] ) || '' === $prices[ $currency ] ) {
+			return null;
 		}
 
-		return null;
+		$price = (float) $prices[ $currency ];
+
+		/**
+		 * Filters whether a product's fixed price for a currency is used.
+		 *
+		 * Return false to ignore the fixed price, so the product's base price
+		 * is converted at the exchange rate instead. Meant for plugins that
+		 * set the price on each cart line themselves (a booking whose amount
+		 * differs per booking) and need it converted, not replaced. Only
+		 * asked when a fixed price exists. Keep the answer stable for a
+		 * product: WooCommerce caches a variable product's price range per
+		 * currency, and a changed answer shows there only once that cache
+		 * is rebuilt. Do not call `$product->get_price()` from a callback:
+		 * it runs this filter again.
+		 *
+		 * Only a strict `false` opts out. A callback that forgets to return
+		 * (null) must not switch off every fixed price in the shop.
+		 *
+		 * @since 2.4.0
+		 *
+		 * @param bool   $use        Whether to use the fixed price. Default true.
+		 * @param int    $product_id Product or variation ID.
+		 * @param string $currency   ISO 4217 code of the currency being priced.
+		 * @param float  $price      The fixed price that would be used.
+		 */
+		if ( false === apply_filters( 'mhmcs_use_fixed_price', true, $product_id, $currency, $price ) ) {
+			return null;
+		}
+
+		return $price;
 	}
 }
