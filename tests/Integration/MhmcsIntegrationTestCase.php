@@ -95,6 +95,18 @@ abstract class MhmcsIntegrationTestCase extends WP_UnitTestCase {
 		$this->reset_conversion_context();
 		$this->reset_detection_service();
 
+		/*
+		 * The shared store also carries per-request state: the base the stored
+		 * option had when it was loaded (the "witness" that stamps unstamped
+		 * rows). The database is rolled back between tests but this instance
+		 * is not, so a previous test's witness would stamp this test's rows
+		 * with a base that no longer exists. A new request starts from an
+		 * empty store reading the rolled-back option.
+		 */
+		$shared_store = Plugin::currency_store();
+		$shared_store->set_data( 'USD', array() );
+		$shared_store->load();
+
 		update_option( 'woocommerce_currency', 'USD' );
 
 		$this->clear_visitor_currency();

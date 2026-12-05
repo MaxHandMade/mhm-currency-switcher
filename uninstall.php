@@ -102,6 +102,7 @@ delete_option( 'mhmcs_legacy_option_migration' );
 
 // Scheduled events.
 wp_clear_scheduled_hook( 'mhmcs_update_rates' );
+wp_clear_scheduled_hook( 'mhmcs_resync_after_base_change' );
 
 /*
  * Rate-cache and rate-limit transients.

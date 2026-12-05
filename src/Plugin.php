@@ -17,6 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 use MhmCurrencySwitcher\Admin\RestAPI;
 use MhmCurrencySwitcher\Admin\Settings;
 use MhmCurrencySwitcher\CLI\Commands;
+use MhmCurrencySwitcher\Core\BaseChangeWatcher;
 use MhmCurrencySwitcher\Core\CacheCompatDiagnostic;
 use MhmCurrencySwitcher\Core\ConversionContext;
 use MhmCurrencySwitcher\Core\Converter;
@@ -150,6 +151,10 @@ final class Plugin {
 		// there is none), and I18n\LanguagePackPreference (registered in the
 		// main plugin file) fills the strings a pack lacks from languages/.
 		add_action( 'init', array( $this, 'initialize_services' ), 2 );
+
+		// At plugins_loaded, not init: a base change made before init:2 must
+		// still be seen.
+		( new BaseChangeWatcher() )->register();
 	}
 
 	/**
