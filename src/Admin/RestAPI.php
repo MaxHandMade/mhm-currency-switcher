@@ -17,6 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use MhmCurrencySwitcher\Admin\PreviewRenderer;
+use MhmCurrencySwitcher\Core\BaseChangeStatus;
 use MhmCurrencySwitcher\Core\CacheCompatDiagnostic;
 use MhmCurrencySwitcher\Core\Converter;
 use MhmCurrencySwitcher\Core\CurrencyStore;
@@ -202,6 +203,17 @@ final class RestAPI {
 					'callback'            => array( $this, 'save_currencies' ),
 					'permission_callback' => array( $this, 'check_admin_permission' ),
 				),
+			)
+		);
+
+		// POST /currencies/confirm-rate.
+		register_rest_route(
+			self::NAMESPACE_V1,
+			'/currencies/confirm-rate',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'confirm_rate' ),
+				'permission_callback' => array( $this, 'check_admin_permission' ),
 			)
 		);
 
@@ -461,12 +473,15 @@ final class RestAPI {
 		return new WP_REST_Response(
 			array(
 				'base_currency' => $this->store->get_base_currency(),
-				'currencies'    => $this->store->get_currencies(),
+				// Each row carries the server's own verdict (stale_base,
+				// rate_base, missed): the panel never re-derives the rule.
+				'currencies'    => BaseChangeStatus::decorate_rows( $this->store->get_currencies(), $this->store ),
 				// Null, not an empty array: absence is a state the panel renders
 				// differently from "never synchronised", and an empty array
 				// would blur the two.
 				'last_sync'     => is_array( $last_sync ) ? $last_sync : null,
 				'next_sync'     => self::next_sync_payload(),
+				'base_change'   => BaseChangeStatus::from_store( $this->store, $this->converter ),
 			),
 			200
 		);
@@ -572,15 +587,17 @@ final class RestAPI {
 		$currencies = $params['currencies'];
 
 		/*
-		 * Held to the same shape as every currency code in the list below.
-		 * Without this the base code reached the saved option, and from there
-		 * the rate-provider URL, unvalidated — the one entry point of this
-		 * class that trusted its input because it is not an array member.
+		 * The base is the server's, never the body's. A body that names a
+		 * different base comes from a tab opened before WooCommerce's currency
+		 * changed: its rows, and the rates in them, belong to the old base, so
+		 * the save is refused rather than stamped against the new one (R3, the
+		 * twin of preview_rates()'s 400). A body with no base at all is an
+		 * older client; it is accepted and stamped with the server's base.
 		 */
-		$base = $params['base_currency'] ?? $this->store->get_base_currency();
+		$base = $this->store->get_base_currency();
 
-		if ( ! is_string( $base ) || 1 !== preg_match( '/^[A-Z]{3}$/', $base ) ) {
-			$base = $this->store->get_base_currency();
+		if ( isset( $params['base_currency'] ) && ! self::is_same_base( $params['base_currency'], $base ) ) {
+			return self::base_changed_response();
 		}
 
 		// Validate currency codes and exclude base currency.
@@ -597,6 +614,18 @@ final class RestAPI {
 
 		// Fill missing format data from WooCommerce defaults.
 		$currencies = array_map( array( $this, 'ensure_currency_format' ), $currencies );
+
+		/*
+		 * A1: the stored list gets its derived stamps written in FIRST, so the
+		 * stamp a row keeps is derived from the STORED row's own type. Derived
+		 * from the client's type instead, an unstamped stale auto row flipped
+		 * to manual would fall back to the witness (the new base) and a rate
+		 * taken against the old base would be laundered as current.
+		 */
+		$this->store->get_currencies_raw();
+		$this->store->materialize_rate_bases();
+
+		$currencies = $this->apply_server_stamps( $currencies, $base );
 
 		// Visible-only write: the panel never shows the row whose code matches
 		// the base, so saving must not delete it. See CurrencyStore::set_visible_data().
@@ -619,11 +648,211 @@ final class RestAPI {
 			);
 		}
 
+		/*
+		 * The answer is the store's state after the write, not the sanitised
+		 * echo: save() materialised every stamp and the panel must see them
+		 * (G4). Read from the saved instance rather than re-decoded from the
+		 * option, so numbers keep the types the sanitiser gave them (JSON
+		 * turns 2.0 into 2).
+		 */
+
 		return new WP_REST_Response(
 			array(
 				'success'     => true,
-				'currencies'  => $currencies,
+				'currencies'  => BaseChangeStatus::decorate_rows( $this->store->get_currencies(), $this->store ),
 				'adjustments' => $this->adjustments,
+				'base_change' => BaseChangeStatus::from_store( $this->store, $this->converter ),
+			),
+			200
+		);
+	}
+
+	/**
+	 * Whether a submitted base names the shop's current base.
+	 *
+	 * @param mixed  $given Submitted base.
+	 * @param string $base  Shop base.
+	 * @return bool
+	 */
+	private static function is_same_base( $given, string $base ): bool {
+		return is_string( $given ) && strtoupper( trim( $given ) ) === strtoupper( trim( $base ) );
+	}
+
+	/**
+	 * The 409 a tab opened before the base changed receives.
+	 *
+	 * @return WP_REST_Response
+	 */
+	private static function base_changed_response(): WP_REST_Response {
+		return new WP_REST_Response(
+			array( 'message' => __( 'The base currency changed after this page was opened. Reload the page.', 'mhm-currency-switcher' ) ),
+			409
+		);
+	}
+
+	/**
+	 * Re-attach the server-owned `rate.base` and `rate.missed` to client rows.
+	 *
+	 * The sanitiser has already dropped whatever the client sent for them.
+	 * Per row, matched to the stored row by code (spec §5.1):
+	 * - not stored yet: stamped with the current base;
+	 * - manual and its value differs from the stored one (both as float,
+	 *   strictly): stamped with the current base — saving a changed number
+	 *   is entering it against this base;
+	 * - anything else: the STORED row's effective stamp is carried (none is
+	 *   written when it has none). A type flip does not refresh a stamp, and
+	 *   only a sync stamps an automatic row.
+	 * `rate.missed` always comes from the stored row.
+	 *
+	 * Reads the store, never writes it, so the preview can share it.
+	 *
+	 * @param array<int, array<string, mixed>> $rows Sanitised client rows.
+	 * @param string                           $base Current shop base.
+	 * @return array<int, array<string, mixed>>
+	 */
+	private function apply_server_stamps( array $rows, string $base ): array {
+		$base   = strtoupper( trim( $base ) );
+		$stored = array();
+
+		foreach ( $this->store->get_currencies_raw() as $row ) {
+			if ( is_array( $row ) && isset( $row['code'] ) && is_string( $row['code'] ) ) {
+				$stored[ $row['code'] ] = $row;
+			}
+		}
+
+		foreach ( $rows as $key => $row ) {
+			if ( ! isset( $row['rate'] ) || ! is_array( $row['rate'] ) ) {
+				continue;
+			}
+
+			$old = $stored[ (string) $row['code'] ] ?? null;
+
+			if ( null === $old ) {
+				$row['rate']['base'] = $base;
+				$rows[ $key ]        = $row;
+				continue;
+			}
+
+			$old_rate = isset( $old['rate'] ) && is_array( $old['rate'] ) ? $old['rate'] : array();
+
+			if ( isset( $old_rate['missed'] ) && is_string( $old_rate['missed'] ) ) {
+				$row['rate']['missed'] = $old_rate['missed'];
+			}
+
+			$changed_manual = 'manual' === ( $row['rate']['type'] ?? 'auto' )
+				&& (float) ( $row['rate']['value'] ?? 0 ) !== (float) ( $old_rate['value'] ?? 0 );
+
+			if ( $changed_manual ) {
+				$row['rate']['base'] = $base;
+			} else {
+				$stamp = $this->store->effective_rate_base( $old );
+
+				if ( null !== $stamp ) {
+					$row['rate']['base'] = $stamp;
+				}
+			}
+
+			$rows[ $key ] = $row;
+		}
+
+		return $rows;
+	}
+
+	/**
+	 * POST /currencies/confirm-rate — "this manual rate is right for the new base".
+	 *
+	 * Writes one thing: `rate.base` of that row, set to the base the request
+	 * validated (S4). Refuses when the tab's base is old, when the row is
+	 * automatic, has no rate, or when the number the owner looked at is not
+	 * the stored one (G3) — a confirm must never stamp a number nobody saw.
+	 * Answers with that row alone, so unsaved edits in other rows survive.
+	 *
+	 * @param WP_REST_Request $request REST request object.
+	 * @return WP_REST_Response `{row, base_change}`, or an error.
+	 */
+	public function confirm_rate( WP_REST_Request $request ): WP_REST_Response {
+		$base       = $this->store->get_base_currency();
+		$given_base = $request->get_param( 'base' );
+
+		if ( ! self::is_same_base( $given_base, $base ) ) {
+			return self::base_changed_response();
+		}
+
+		$code = $request->get_param( 'code' );
+		$code = is_string( $code ) ? strtoupper( trim( $code ) ) : '';
+		$row  = null;
+
+		if ( 1 === preg_match( '/^[A-Z]{3}$/', $code ) ) {
+			foreach ( $this->store->get_currencies() as $candidate ) {
+				if ( ( $candidate['code'] ?? '' ) === $code ) {
+					$row = $candidate;
+					break;
+				}
+			}
+		}
+
+		if ( null === $row ) {
+			return new WP_REST_Response(
+				array( 'message' => __( 'This currency is not configured.', 'mhm-currency-switcher' ) ),
+				404
+			);
+		}
+
+		$rate = isset( $row['rate'] ) && is_array( $row['rate'] ) ? $row['rate'] : array();
+
+		if ( 'manual' !== ( $rate['type'] ?? 'auto' ) ) {
+			return new WP_REST_Response(
+				array( 'message' => __( 'Automatic rates are updated by syncing.', 'mhm-currency-switcher' ) ),
+				409
+			);
+		}
+
+		$stored_value = (float) ( $rate['value'] ?? 0 );
+
+		if ( $stored_value <= 0.0 ) {
+			return new WP_REST_Response(
+				array( 'message' => __( 'This currency has no rate yet.', 'mhm-currency-switcher' ) ),
+				409
+			);
+		}
+
+		$value = $request->get_param( 'value' );
+
+		if ( ! is_numeric( $value ) || (float) $value !== $stored_value ) {
+			return new WP_REST_Response(
+				array( 'message' => __( 'This rate has not been saved, or someone else changed it. Save first.', 'mhm-currency-switcher' ) ),
+				409
+			);
+		}
+
+		$stamp = strtoupper( trim( (string) $given_base ) );
+		$rows  = array();
+
+		foreach ( $this->store->get_currencies_raw() as $key => $candidate ) {
+			if ( is_array( $candidate ) && ( $candidate['code'] ?? '' ) === $code
+				&& isset( $candidate['rate'] ) && is_array( $candidate['rate'] ) ) {
+				$candidate['rate']['base'] = $stamp;
+			}
+
+			$rows[ $key ] = $candidate;
+		}
+
+		$this->store->set_data( $base, $rows );
+
+		if ( ! $this->store->save() ) {
+			return new WP_REST_Response(
+				array( 'message' => __( 'Could not save the currencies. Please try again.', 'mhm-currency-switcher' ) ),
+				500
+			);
+		}
+
+		$fresh     = $this->store->get_currency( $code ) ?? $row;
+		$decorated = BaseChangeStatus::decorate_rows( array( $fresh ), $this->store );
+
+		return new WP_REST_Response(
+			array(
+				'row'         => $decorated[0],
+				'base_change' => BaseChangeStatus::from_store( $this->store, $this->converter ),
 			),
 			200
 		);
@@ -666,9 +895,12 @@ final class RestAPI {
 
 		return new WP_REST_Response(
 			array(
-				'success' => true,
-				'rates'   => $rates,
-				'missed'  => $result['missed'],
+				'success'     => true,
+				'rates'       => $rates,
+				'missed'      => $result['missed'],
+				// commit_sync() re-read the store; this is the stored state.
+				'currencies'  => BaseChangeStatus::decorate_rows( $this->store->get_currencies(), $this->store ),
+				'base_change' => BaseChangeStatus::from_store( $this->store, $this->converter ),
 			),
 			200
 		);
@@ -800,6 +1032,10 @@ final class RestAPI {
 
 		$this->adjustments = array();
 		$currencies        = array_map( array( $this, 'ensure_currency_format' ), $currencies );
+
+		// Stamps come from storage, by the same rule the save applies (§5.4):
+		// the preview answers what the shop would show once this is saved.
+		$currencies = $this->apply_server_stamps( $currencies, $base );
 
 		$scratch = new CurrencyStore();
 		$scratch->set_data( $base, $currencies );
@@ -1357,7 +1593,16 @@ final class RestAPI {
 			if ( isset( $currency['rate']['updated_at'] ) ) {
 				$currency['rate']['updated_at'] = absint( $currency['rate']['updated_at'] );
 			}
+
+			// Server-owned (spec §2): the base a rate was taken against and
+			// the sync that missed it. There is no key whitelist here, so an
+			// echoed stamp would otherwise be stored as sent — and could be
+			// forged. The save re-attaches both from the stored row.
+			unset( $currency['rate']['base'], $currency['rate']['missed'] );
 		}
+
+		// The panel's read-only flags (§5.3); computed, never stored.
+		unset( $currency['stale_base'], $currency['rate_base'], $currency['missed'] );
 
 		// The per-currency gateway restriction feature never existed (no
 		// consumer ever read this field); drop it so stale client payloads

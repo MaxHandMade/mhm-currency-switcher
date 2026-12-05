@@ -15,6 +15,8 @@ declare(strict_types=1);
 namespace MhmCurrencySwitcher\Tests\Integration;
 
 use MhmCurrencySwitcher\Api\ConversionUnavailable;
+use MhmCurrencySwitcher\Core\CurrencyStore;
+use MhmCurrencySwitcher\Plugin;
 use WP_REST_Request;
 
 /**
@@ -43,7 +45,6 @@ class BaseChangeStorefrontTest extends MhmcsIntegrationTestCase {
 				'rate'     => array(
 					'type'  => 'manual',
 					'value' => self::TARGET_RATE,
-					'base'  => $stamp,
 				),
 				'fee'      => array(
 					'type'  => 'none',
@@ -63,6 +64,20 @@ class BaseChangeStorefrontTest extends MhmcsIntegrationTestCase {
 				),
 			)
 		);
+
+		/*
+		 * The panel save cannot set a stamp: `rate.base` is server-owned and
+		 * the sanitiser drops a client value. Written into storage directly,
+		 * the way a rate taken before a base change sits there.
+		 */
+		$data = json_decode( (string) get_option( CurrencyStore::OPTION_KEY ), true );
+		foreach ( $data['currencies'] as $key => $row ) {
+			if ( self::TARGET_CURRENCY === $row['code'] ) {
+				$data['currencies'][ $key ]['rate']['base'] = $stamp;
+			}
+		}
+		update_option( CurrencyStore::OPTION_KEY, (string) wp_json_encode( $data ) );
+		Plugin::currency_store()->load();
 
 		$this->reset_detection_service();
 		$this->reset_conversion_context();
