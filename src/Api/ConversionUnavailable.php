@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Deliberately not final, so consumers can mock or subclass it in tests.
  *
  * The message is English, untranslated, meant for developers, and already
- * passed through esc_html(); it never contains the caller's raw input.
+ * passed through esc_html(); it contains only a normalised three-letter code, never arbitrary caller input.
  *
  * @since 2.4.0
  */

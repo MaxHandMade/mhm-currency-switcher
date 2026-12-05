@@ -205,13 +205,14 @@ class PublicApiLoadTimeTest extends MhmcsIntegrationTestCase {
 
 	/**
 	 * T6 (behavioural): the API exists at plugins_loaded:11 and converts
-	 * before `init` has fired — the store loads on that first call.
+	 * before `init` has fired. Asking about an unlisted code (ZZZ) forces the
+	 * currency list to load and answers false.
 	 *
 	 * @return void
 	 */
 	public function test_api_works_before_init(): void {
 		$this->assertArrayHasKey( 'mhmcs_probe_early', $GLOBALS, 'The plugins_loaded:11 probe in bootstrap-integration.php did not run.' );
-		$this->assertSame( array( true, 0, 10.0 ), $GLOBALS['mhmcs_probe_early'] );
+		$this->assertSame( array( true, 0, 10.0, false ), $GLOBALS['mhmcs_probe_early'] );
 	}
 
 	/**

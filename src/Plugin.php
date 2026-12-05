@@ -125,6 +125,8 @@ final class Plugin {
 	/**
 	 * The request's one CurrencyStore, built on first use.
 	 *
+	 * @since 2.4.0
+	 *
 	 * @return CurrencyStore
 	 */
 	public static function currency_store(): CurrencyStore {

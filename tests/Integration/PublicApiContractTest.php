@@ -372,6 +372,27 @@ class PublicApiContractTest extends MhmcsIntegrationTestCase {
 	}
 
 	/**
+	 * The base answers true before the code shape is looked at, like the other
+	 * three functions: a base option that is not three letters still converts
+	 * to itself.
+	 *
+	 * @return void
+	 */
+	public function test_can_convert_checks_the_base_before_the_code_shape(): void {
+		$filter = static function () {
+			return 'BTC1';
+		};
+		add_filter( 'option_woocommerce_currency', $filter );
+
+		try {
+			$this->assertSame( 'BTC1', Plugin::currency_store()->get_base_currency(), 'Fixture: the base must be filtered to a non-ISO shape.' );
+			$this->assertTrue( mhmcs_can_convert( 'btc1' ) );
+		} finally {
+			remove_filter( 'option_woocommerce_currency', $filter );
+		}
+	}
+
+	/**
 	 * Base rate is 1.0; a target's rate is the effective rate, fee included.
 	 *
 	 * @return void
@@ -381,6 +402,41 @@ class PublicApiContractTest extends MhmcsIntegrationTestCase {
 
 		$this->assertSame( 1.0, mhmcs_get_rate( 'USD' ) );
 		$this->assertSame( 2.2, mhmcs_get_rate( 'EUR' ) );
+	}
+
+	/**
+	 * Spec §8 T4: mhmcs_get_rate() is the rate the order records.
+	 *
+	 * A fee-bearing EUR row, an EUR visitor, the classic checkout action: the
+	 * stored `_mhmcs_exchange_rate` must be exactly what the API reports. The
+	 * base-currency visitor records 1.0, and so does the API.
+	 *
+	 * @return void
+	 */
+	public function test_get_rate_equals_the_rate_the_order_records(): void {
+		$this->configure_eur( 2.0, 'percentage', 10.0 );
+		$this->set_visitor_currency( 'EUR' );
+		$this->reset_detection_service();
+		$this->reset_conversion_context();
+
+		$order = new \WC_Order();
+		do_action( 'woocommerce_checkout_create_order', $order, array() );
+
+		$this->assertSame( 'EUR', $order->get_meta( '_mhmcs_currency_code' ), 'Fixture: the order must be recorded in EUR.' );
+		$this->assertSame( 2.2, (float) $order->get_meta( '_mhmcs_exchange_rate' ), 'Fixture: the fee must be in the recorded rate.' );
+		$this->assertSame( (float) $order->get_meta( '_mhmcs_exchange_rate' ), mhmcs_get_rate( 'EUR' ) );
+
+		// Base arm: a visitor in the shop's own currency.
+		$this->set_visitor_currency( 'USD' );
+		$this->reset_detection_service();
+		$this->reset_conversion_context();
+
+		$base_order = new \WC_Order();
+		do_action( 'woocommerce_checkout_create_order', $base_order, array() );
+
+		$this->assertSame( 'USD', $base_order->get_meta( '_mhmcs_currency_code' ), 'Fixture: the order must be recorded in the base.' );
+		$this->assertSame( 1.0, (float) $base_order->get_meta( '_mhmcs_exchange_rate' ) );
+		$this->assertSame( 1.0, mhmcs_get_rate( 'USD' ) );
 	}
 
 	/**

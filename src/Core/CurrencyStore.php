@@ -270,6 +270,8 @@ final class CurrencyStore {
 	 * the `decimals` key is missing. There is deliberately no default chain
 	 * here: each caller decides what "no own decimals" falls back to.
 	 *
+	 * @since 2.4.0
+	 *
 	 * @param string $code ISO 4217 currency code, as stored.
 	 * @return int|null Decimals, or null when the row holds none.
 	 */

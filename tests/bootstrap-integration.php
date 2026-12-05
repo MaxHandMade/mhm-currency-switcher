@@ -147,7 +147,8 @@ tests_add_filter(
  * The base currency is asked of the store rather than written as 'USD':
  * WooCommerce is not installed yet at this point (WC_Install runs on
  * setup_theme), so `woocommerce_currency` may not hold USD. Converting to
- * the base still makes the store load early, which is what the probe tests.
+ * the base only short-circuits on the base; mhmcs_can_convert( 'ZZZ' ) is
+ * what forces the currency list to load, and must answer false.
  * A Throwable is recorded by class name instead of breaking the bootstrap,
  * so the test can say what went wrong.
  */
@@ -156,15 +157,18 @@ tests_add_filter(
 	static function (): void {
 		$defined = function_exists( 'mhmcs_convert' );
 		$init    = did_action( 'init' );
+		$listed  = null;
 
 		try {
 			$base   = \MhmCurrencySwitcher\Plugin::currency_store()->get_base_currency();
 			$result = mhmcs_convert( 10.0, $base );
+			// An unlisted code forces the currency list itself to load.
+			$listed = mhmcs_can_convert( 'ZZZ' );
 		} catch ( \Throwable $e ) {
 			$result = get_class( $e );
 		}
 
-		$GLOBALS['mhmcs_probe_early'] = array( $defined, $init, $result );
+		$GLOBALS['mhmcs_probe_early'] = array( $defined, $init, $result, $listed );
 	},
 	11
 );

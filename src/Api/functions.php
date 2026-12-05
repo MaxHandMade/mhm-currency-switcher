@@ -44,13 +44,18 @@ if ( ! function_exists( 'mhmcs_can_convert' ) ) {
 	 *              may still reject the amount.
 	 */
 	function mhmcs_can_convert( string $to ): bool {
-		$code = strtoupper( trim( $to ) );
+		$store = Plugin::currency_store();
+		$code  = strtoupper( trim( $to ) );
+
+		if ( $code === $store->get_base_currency() ) {
+			return true;
+		}
 
 		if ( 1 !== preg_match( '/^[A-Z]{3}$/', $code ) ) {
 			return false;
 		}
 
-		$converter = new Converter( Plugin::currency_store() );
+		$converter = new Converter( $store );
 
 		return $converter->is_sellable( $code );
 	}
@@ -60,10 +65,11 @@ if ( ! function_exists( 'mhmcs_convert' ) ) {
 	/**
 	 * Convert an amount from the shop's base currency to another currency.
 	 *
-	 * The result is exactly what the storefront would show for a cart line of
-	 * that base amount: effective rate (fee included) and the currency's
+	 * The result uses the same rate, fee and rounding rule the storefront
+	 * applies to a cart line: effective rate (fee included) and the currency's
 	 * rounding rule. It is NOT rounded to the currency's decimals; use
-	 * mhmcs_get_decimals() for that.
+	 * mhmcs_get_decimals() for that. Per-product fixed prices are not
+	 * involved: this converts an amount, not a product.
 	 *
 	 * The base currency returns the amount unchanged. Zero returns 0.0.
 	 *

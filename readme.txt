@@ -240,7 +240,7 @@ served on. If you cache at the edge, confirm it varies on the login cookie.
 
 Since 2.4.0 the plugin offers four global functions for other plugins that need to convert an amount from the shop's base currency, and one filter for plugins that price products themselves. They exist only while WooCommerce is active.
 
-The promise is this: `mhmcs_convert()` uses the same rate, fee and rounding rule as the storefront does for a cart line. It does not promise bit-identical floating-point results, and quantity, tax and WooCommerce's own total rounding stay in your own formula.
+The promise is this: `mhmcs_convert()` uses the same rate, fee and rounding rule as the storefront does for a cart line. It does not promise bit-identical floating-point results, and quantity, tax and WooCommerce's own total rounding stay in your own formula. The API converts an amount; it knows nothing about a product's per-product fixed price.
 
 = The four functions =
 
@@ -265,7 +265,7 @@ Currency codes are trimmed and upper-cased. A code that is not three letters is 
 * `no_usable_rate` — the rate is zero or below, or the fee brings the effective rate there.
 * `not_finite` — the converted amount is infinite or not a number.
 
-The set of reasons is open. A later version may add reasons, so treat a reason you do not know as a plain "cannot convert". The message is English, meant for developers, and never contains the raw input.
+The set of reasons is open. A later version may add reasons, so treat a reason you do not know as a plain "cannot convert". The message is English, meant for developers, and contains only a normalised three-letter code, never arbitrary caller input.
 
 `mhmcs_convert()` also throws `InvalidArgumentException` when the amount is negative, `NAN` or `INF`. `mhmcs_get_decimals()` throws `unknown_currency` for a currency that has been removed from the list, so catch it if you ask about the decimals of an old order's currency.
 
@@ -305,14 +305,14 @@ They answer different questions. `mhmcs_can_convert( 'EUR' )` asks "can this sho
 
 * Multisite: calling the API after `switch_to_blog()` is not supported. The plugin loads the currency list once per request, so it keeps describing the site the request started on.
 * If the shop's base currency is changed in WooCommerce, the API follows the storefront's current rule for the new base. It adds no protection of its own.
-* The base is the raw `woocommerce_currency` option. `get_woocommerce_currency()` is the currency being displayed, which on a cacheable page is the base even when the visitor chose another currency.
+* The base is the `woocommerce_currency` option read with `get_option()`, so an `option_woocommerce_currency` filter applies. `get_woocommerce_currency()` is the currency being displayed, which on a cacheable page is the base even when the visitor chose another currency.
 
 = The `mhmcs_use_fixed_price` filter =
 
 A per-product fixed price replaces the converted price. A plugin that sets the price on each cart line itself, such as a booking product whose amount differs per booking, can opt a product out so its base price is converted at the exchange rate instead:
 
     add_filter( 'mhmcs_use_fixed_price', function ( $use, $product_id, $currency, $price ) {
-        return my_plugin_prices_this_product( $product_id ) ? false : $use;
+        return my_plugin_owns_product( $product_id ) ? false : $use;
     }, 10, 4 );
 
 Arguments: `bool $use` (default `true`), `int $product_id` (product or variation), `string $currency` (the currency being priced) and `float $price` (the fixed price that would be used). Only a strict `false` opts out. The filter is asked only when a fixed price exists, and it applies wherever the plugin reads a fixed price: shop prices, variations, the `wc/v3` REST API and the product widget.
