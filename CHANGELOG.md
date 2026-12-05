@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`mhmcs_use_fixed_price` filter: another plugin can opt a product out of its fixed price.** Return `false` (arguments: `$use`, `$product_id`, `$currency`, `$price`) and that product's base price is converted at the exchange rate instead of being replaced by the fixed price. Meant for plugins that set the price on each cart line themselves, such as a booking product whose amount differs per booking. The default is `true`, so nothing changes unless a plugin uses the filter. It is applied where every fixed-price reader looks (storefront prices, variations, the wc/v3 REST API and the product widget), and is only asked when a fixed price exists.
+
 ### Fixed
 
 - **Paying for an existing order through the block checkout keeps the currency it was placed in.** When an order that already exists is paid via the Store API (`CheckoutOrder`, e.g. the block "pay for order" route), the plugin rewrote the order's `_mhmcs_currency_code` and `_mhmcs_exchange_rate` from the paying visitor's session currency. A customer whose session differed from the order (a pay link opened on another device, or an order another plugin created in a set currency) left an order whose recorded currency and rate no longer matched its totals. That route now leaves an existing record alone; an order with no record yet is recorded in its own currency, and nothing is written for a currency the plugin has no rate for. The ordinary block checkout is unchanged: its reused draft order still follows the cart's currency on every attempt.
