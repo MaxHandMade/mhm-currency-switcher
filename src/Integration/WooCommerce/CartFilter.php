@@ -369,9 +369,12 @@ final class CartFilter {
 	 *
 	 * An order with no record of ours (made in wp-admin, or by another plugin)
 	 * is recorded in ITS OWN currency. If that currency has no usable rate (the
-	 * same gate the storefront sells by, Converter::has_usable_rate(): a row with
-	 * a raw rate of 0 and a fixed fee is not usable even though get_rate() then
-	 * answers the fee), nothing is written: a wrong rate is worse than no
+	 * rate half of the storefront's gate, Converter::has_usable_rate(): a row
+	 * with a raw rate of 0 and a fixed fee is not usable even though get_rate()
+	 * then answers the fee), nothing is written. Whether the currency is still
+	 * enabled is deliberately not asked: the order is already in it, and a
+	 * currency switched off later still has a true rate (locked by
+	 * BlocksCheckoutOrderMetaTest). A wrong rate is worse than no
 	 * record, because every reconstruction reads the rate as the truth (see
 	 * save_order_meta()).
 	 * The rate written there is the one current at payment, not at creation:

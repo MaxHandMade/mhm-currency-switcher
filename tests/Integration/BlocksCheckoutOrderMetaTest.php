@@ -280,6 +280,56 @@ class BlocksCheckoutOrderMetaTest extends MhmcsIntegrationTestCase {
 	}
 
 	/**
+	 * The record asks only the RATE half of the storefront's gate, not whether
+	 * the currency is enabled: the order is already in that currency, and a
+	 * currency switched off after the order was placed still has a true rate.
+	 * Recording it keeps the order's audit trail; refusing would leave an order
+	 * in a known currency with no record at all.
+	 *
+	 * @return void
+	 */
+	public function test_paying_an_order_in_a_disabled_currency_with_a_rate_records_it(): void {
+		$this->configure_currency(
+			array(
+				'code'     => 'SEK',
+				'enabled'  => false,
+				'rate'     => array(
+					'type'  => 'manual',
+					'value' => 10.5,
+				),
+				'fee'      => array(
+					'type'  => 'none',
+					'value' => 0,
+				),
+				'rounding' => array(
+					'type'     => 'disabled',
+					'value'    => 0,
+					'subtract' => 0,
+				),
+				'format'   => array(
+					'symbol'       => 'kr',
+					'decimals'     => 2,
+					'decimal_sep'  => '.',
+					'thousand_sep' => ',',
+					'position'     => 'left',
+				),
+			)
+		);
+
+		$order = $this->order_from_a_blocks_visitor();
+		$order->set_currency( 'SEK' );
+		$order->save();
+
+		do_action( 'woocommerce_store_api_checkout_order_processed', $order );
+
+		$meta = $this->persisted_meta( $order->get_id() );
+
+		$this->assertSame( 'SEK', $meta['code'], 'An order in a disabled currency that still has a rate was left without a record.' );
+		$this->assertEqualsWithDelta( 10.5, (float) $meta['rate'], 0.0001 );
+		$this->assertSame( self::BASE, $meta['base'] );
+	}
+
+	/**
 	 * Lock on the other half of the rule: the Checkout route's draft order is
 	 * REUSED across attempts and rebuilt from the cart each time, so on
 	 * `update_order_meta` an existing record must NOT win. A visitor who
