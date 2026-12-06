@@ -209,6 +209,11 @@ final class RateProvider {
 			$rate = isset( $currency['rate'] ) && is_array( $currency['rate'] ) ? $currency['rate'] : array();
 
 			if ( 'manual' === ( $rate['type'] ?? 'auto' ) ) {
+				// `missed` means "the sync did not return this AUTOMATIC row".
+				if ( isset( $rate['missed'] ) ) {
+					unset( $rate['missed'] );
+					$currencies[ $index ]['rate'] = $rate;
+				}
 				continue;
 			}
 
@@ -259,7 +264,7 @@ final class RateProvider {
 
 		$missed = array();
 		foreach ( $applied['currencies'] as $row ) {
-			if ( isset( $row['rate']['missed'] ) && is_string( $row['code'] ?? null ) && strtoupper( $base ) === $row['rate']['missed'] ) {
+			if ( 'manual' !== ( $row['rate']['type'] ?? 'auto' ) && isset( $row['rate']['missed'] ) && is_string( $row['code'] ?? null ) && strtoupper( $base ) === $row['rate']['missed'] ) {
 				$missed[] = $row['code'];
 			}
 		}

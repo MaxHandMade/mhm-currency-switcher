@@ -146,7 +146,7 @@ class BaseChangeNoticeTest extends MhmcsIntegrationTestCase {
 	public function test_hidden_on_cs_panel_screen(): void {
 		$this->seed( 'EUR', 'USD' );
 
-		$this->assertSame( '', $this->output( self::$admin_id, BaseChangeNotice::PANEL_SCREEN ) );
+		$this->assertSame( '', $this->output( self::$admin_id, 'woocommerce_page_mhmcs-settings' ) );
 		$this->assertNotSame( '', $this->output( self::$admin_id, 'dashboard' ) );
 	}
 
@@ -172,7 +172,7 @@ class BaseChangeNoticeTest extends MhmcsIntegrationTestCase {
 		$menu    = $saved_menu;
 		$submenu = $saved_submenu;
 
-		$this->assertSame( BaseChangeNotice::PANEL_SCREEN, $suffix );
+		$this->assertStringEndsWith( BaseChangeNotice::PANEL_SCREEN_SUFFIX, $suffix );
 	}
 
 	/**
@@ -262,7 +262,11 @@ class BaseChangeNoticeTest extends MhmcsIntegrationTestCase {
 		$this->assertTrue( BaseChangeNotice::should_render( true, 'dashboard', $stale ) );
 		$this->assertTrue( BaseChangeNotice::should_render( true, null, $stale ) );
 		$this->assertFalse( BaseChangeNotice::should_render( false, 'dashboard', $stale ) );
-		$this->assertFalse( BaseChangeNotice::should_render( true, BaseChangeNotice::PANEL_SCREEN, $stale ) );
+		$this->assertFalse( BaseChangeNotice::should_render( true, 'woocommerce_page_mhmcs-settings', $stale ) );
+		// A translated parent menu title changes the prefix WordPress derives.
+		$this->assertFalse( BaseChangeNotice::should_render( true, 'woocommerce-tr_page_mhmcs-settings', $stale ) );
+		$this->assertFalse( BaseChangeNotice::should_render( true, 'woo-commerce_page_mhmcs-settings', $stale ) );
+		$this->assertTrue( BaseChangeNotice::should_render( true, 'woocommerce_page_wc-settings', $stale ) );
 		$this->assertFalse( BaseChangeNotice::should_render( true, 'dashboard', array( 'stale' => array() ) ) );
 	}
 }

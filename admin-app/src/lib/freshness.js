@@ -751,16 +751,19 @@ export const baseChangeBanner = ( baseChange, currencies ) => {
  * The note under the table when the old base is no longer a listed currency.
  *
  * Only when the old base is known: with mixed stamps there is no one code
- * to suggest adding back.
+ * to suggest adding back. It belongs to the resolved state: while stale rows
+ * are left it stays silent.
  *
  * @param {?string} oldBase    The previous base currency code, or null.
  * @param {string}  base       Live base currency code.
  * @param {Array}   currencies Rows on screen.
+ * @param {?Array}  stale      Codes still stale (`base_change.stale`).
  * @return {?string} Note, or null.
  */
-export const oldBaseNote = ( oldBase, base, currencies ) => {
+export const oldBaseNote = ( oldBase, base, currencies, stale ) => {
 	if (
 		! oldBase ||
+		( stale || [] ).length > 0 ||
 		oldBase === base ||
 		( currencies || [] ).some( ( c ) => c.code === oldBase )
 	) {

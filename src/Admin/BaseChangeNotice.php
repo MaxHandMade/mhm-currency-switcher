@@ -32,11 +32,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class BaseChangeNotice {
 
 	/**
-	 * Hook suffix WordPress gives the plugin's panel (a WooCommerce submenu).
+	 * Tail of the screen id of the plugin's panel. WordPress derives the part
+	 * before it from the sanitised, translated parent menu title, so only the
+	 * `_page_<slug>` tail is stable across locales.
 	 *
 	 * @var string
 	 */
-	const PANEL_SCREEN = 'woocommerce_page_mhmcs-settings';
+	const PANEL_SCREEN_SUFFIX = '_page_mhmcs-settings';
 
 	/**
 	 * Currency store.
@@ -83,11 +85,27 @@ final class BaseChangeNotice {
 	 * @return bool
 	 */
 	public static function should_render( bool $can, ?string $screen_id, array $status ): bool {
-		if ( ! $can || self::PANEL_SCREEN === $screen_id ) {
+		if ( ! $can || self::is_panel_screen( $screen_id ) ) {
 			return false;
 		}
 
 		return ! empty( $status['stale'] );
+	}
+
+	/**
+	 * Whether the screen id is the plugin's panel, whatever the locale's prefix.
+	 *
+	 * @param string|null $screen_id Current screen id.
+	 * @return bool
+	 */
+	private static function is_panel_screen( ?string $screen_id ): bool {
+		if ( null === $screen_id ) {
+			return false;
+		}
+
+		$tail = self::PANEL_SCREEN_SUFFIX;
+
+		return strlen( $screen_id ) >= strlen( $tail ) && substr( $screen_id, -strlen( $tail ) ) === $tail;
 	}
 
 	/**
@@ -101,7 +119,7 @@ final class BaseChangeNotice {
 		$screen_id = ( null !== $screen ) ? (string) $screen->id : null;
 
 		// Cheap checks first: the status walks every row.
-		if ( ! $can || self::PANEL_SCREEN === $screen_id ) {
+		if ( ! $can || self::is_panel_screen( $screen_id ) ) {
 			return;
 		}
 

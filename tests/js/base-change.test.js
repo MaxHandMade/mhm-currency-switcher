@@ -441,4 +441,16 @@ describe( 'oldBaseNote()', () => {
 	it( 'silent when the old base is unknown', () => {
 		expect( oldBaseNote( null, BASE, [ auto() ] ) ).toBe( null );
 	} );
+
+	it( 'silent while stale rows are still left (not resolved yet)', () => {
+		expect( oldBaseNote( 'USD', BASE, [ auto() ], [ 'GBP' ] ) ).toBe(
+			null
+		);
+	} );
+
+	it( 'shows once no stale rows are left', () => {
+		expect( oldBaseNote( 'USD', BASE, [ auto() ], [] ) ).toBe(
+			'USD is no longer in the list. To keep selling in it, add it with + New Currency.'
+		);
+	} );
 } );

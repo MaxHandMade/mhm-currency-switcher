@@ -321,6 +321,24 @@ class BaseChangeRestTest extends MhmcsIntegrationTestCase {
 	}
 
 	/**
+	 * Flipping a row that carries a `missed` mark to Manual must not carry the
+	 * mark onto the now-manual row.
+	 *
+	 * @return void
+	 */
+	public function test_flip_to_manual_drops_the_missed_mark(): void {
+		$stored                   = $this->row( 'GBP', 'auto', 0.8, 'EUR' );
+		$stored['rate']['missed'] = 'EUR';
+		$this->seed( 'EUR', 'EUR', array( $stored ) );
+
+		$this->save( array( $this->row( 'GBP', 'manual', 0.8, null ) ), 'EUR' );
+
+		$row = $this->stored_rows()['GBP'];
+		$this->assertSame( 'manual', $row['rate']['type'] );
+		$this->assertArrayNotHasKey( 'missed', $row['rate'] );
+	}
+
+	/**
 	 * Recursively key-sort an array.
 	 *
 	 * @param array<string, mixed> $value Array.

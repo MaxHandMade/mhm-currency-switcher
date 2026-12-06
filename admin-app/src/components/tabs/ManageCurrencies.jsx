@@ -1101,9 +1101,19 @@ const ManageCurrencies = ( {
 				} ) }
 			</div>
 
-			{ oldBaseNote( oldBase, baseCurrency, currencies ) && (
+			{ oldBaseNote(
+				oldBase,
+				baseCurrency,
+				currencies,
+				baseChange?.stale
+			) && (
 				<p className="mhmcs-old-base-note">
-					{ oldBaseNote( oldBase, baseCurrency, currencies ) }
+					{ oldBaseNote(
+						oldBase,
+						baseCurrency,
+						currencies,
+						baseChange?.stale
+					) }
 				</p>
 			) }
 		</div>

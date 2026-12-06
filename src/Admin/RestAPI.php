@@ -735,7 +735,7 @@ final class RestAPI {
 
 			$old_rate = isset( $old['rate'] ) && is_array( $old['rate'] ) ? $old['rate'] : array();
 
-			if ( isset( $old_rate['missed'] ) && is_string( $old_rate['missed'] ) ) {
+			if ( 'manual' !== ( $row['rate']['type'] ?? 'auto' ) && isset( $old_rate['missed'] ) && is_string( $old_rate['missed'] ) ) {
 				$row['rate']['missed'] = $old_rate['missed'];
 			}
 

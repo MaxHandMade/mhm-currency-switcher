@@ -685,6 +685,28 @@ class RateProviderTest extends TestCase {
 	}
 
 	/**
+	 * A row flipped to manual after a sync missed it must not keep the stale
+	 * `missed` mark: the mark means "the sync did not return this AUTOMATIC row".
+	 *
+	 * @return void
+	 */
+	public function test_apply_rates_clears_a_stale_missed_mark_on_a_manual_row(): void {
+		$row = array(
+			'code' => 'EUR',
+			'rate' => array(
+				'type'   => 'manual',
+				'value'  => 0.80,
+				'missed' => 'USD',
+			),
+		);
+
+		$result = RateProvider::apply_rates( array( $row ), array( 'GBP' => 0.79 ), 'USD' );
+
+		$this->assertArrayNotHasKey( 'missed', $result['currencies'][0]['rate'] );
+		$this->assertSame( 'manual', $result['currencies'][0]['rate']['type'] );
+	}
+
+	/**
 	 * A currency without a code is left alone rather than dropped.
 	 *
 	 * @return void
