@@ -7,7 +7,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-06T09:35:19+00:00\n"
+"POT-Creation-Date: 2026-12-06T09:46:48+00:00\n"
 "PO-Revision-Date: 2026-09-18T12:00:00+00:00\n"
 "Language: tr_TR\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -137,7 +137,7 @@ msgstr "İşlemler"
 
 #: admin-app/src/components/tabs/ManageCurrencies.jsx:418
 msgid "No currencies configured. Click \"+ New Currency\" to add one."
-msgstr "Yapılandırılmış para birimi yok. Eklemek için \"+ Yeni Para Birimi\" düğmesine tıklayın."
+msgstr "Yapılandırılmış para birimi yok. Eklemek için \"+ Yeni para birimi\" düğmesine tıklayın."
 
 #: admin-app/src/components/tabs/ManageCurrencies.jsx:538
 msgid "Manual"
@@ -1083,28 +1083,28 @@ msgid "English, Turkish, German and Spanish."
 msgstr "İngilizce, Türkçe, Almanca ve İspanyolca."
 
 #. translators: 1: the previous base currency code, 2: the new base currency code.
-#: src/Admin/BaseChangeNotice.php:125
+#: src/Admin/BaseChangeNotice.php:143
 #, php-format
 msgid "MHM Currency Switcher: the store's base currency changed: %1$s → %2$s"
 msgstr "MHM Currency Switcher: mağazanın ana para birimi değişti: %1$s → %2$s"
 
 #. translators: %s: the new base currency code.
-#: src/Admin/BaseChangeNotice.php:134
+#: src/Admin/BaseChangeNotice.php:152
 #, php-format
 msgid "MHM Currency Switcher: the store's base currency changed to %s"
 msgstr "MHM Currency Switcher: mağazanın yeni ana para birimi: %s"
 
 #. translators: 1: the previous base currency code, or a phrase meaning "the previous base currency" when the code is not known, 2: the new base currency code.
-#: src/Admin/BaseChangeNotice.php:147
+#: src/Admin/BaseChangeNotice.php:165
 #, php-format
 msgid "Your rates are still based on %1$s. To avoid showing wrong prices, the other currencies are not shown in the store until their rates are based on %2$s. Visitors see prices in %2$s."
 msgstr "Kurlarınız hâlâ %1$s baz alınarak hesaplanmış. Yanlış fiyat göstermemek için diğer para birimleri, kurları %2$s baz alınarak güncellenene kadar mağazada gösterilmez. Ziyaretçiler fiyatları %2$s cinsinden görür."
 
-#: src/Admin/BaseChangeNotice.php:148
+#: src/Admin/BaseChangeNotice.php:166
 msgid "the previous base currency"
 msgstr "önceki ana para birimi"
 
-#: src/Admin/BaseChangeNotice.php:156
+#: src/Admin/BaseChangeNotice.php:174
 msgid "Go to currencies"
 msgstr "Para birimlerine git"
 
@@ -1247,7 +1247,7 @@ msgstr[0] "Manuel girilen %1$d kur (%2$s) eşitlemeyle güncellenmez. Aşağıda
 msgstr[1] "Manuel girilen %1$d kur (%2$s) eşitlemeyle güncellenmez. Aşağıda %3$s baz alınarak girin."
 
 #. translators: %s: the old base currency code, for example USD.
-#: admin-app/src/lib/freshness.js:772
+#: admin-app/src/lib/freshness.js:775
 #, js-format
 msgid "%s is no longer in the list. To keep selling in it, add it with + New Currency."
-msgstr "%s artık listede değil. Bu para biriminde satışa devam etmek için \"+ Yeni Para Birimi\" ile ekleyin."
+msgstr "%s artık listede değil. Bu para biriminde satışa devam etmek için \"+ Yeni para birimi\" ile ekleyin."

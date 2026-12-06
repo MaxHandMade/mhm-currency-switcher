@@ -7,7 +7,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-06T09:35:19+00:00\n"
+"POT-Creation-Date: 2026-12-06T09:46:48+00:00\n"
 "PO-Revision-Date: 2026-12-06 09:34+0000\n"
 "Language: es_ES\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -45,28 +45,28 @@ msgid "https://wpalemi.com"
 msgstr "https://wpalemi.com"
 
 #. translators: 1: the previous base currency code, 2: the new base currency code.
-#: src/Admin/BaseChangeNotice.php:125
+#: src/Admin/BaseChangeNotice.php:143
 #, php-format
 msgid "MHM Currency Switcher: the store's base currency changed: %1$s → %2$s"
 msgstr "MHM Currency Switcher: la moneda base de la tienda ha cambiado: %1$s → %2$s"
 
 #. translators: %s: the new base currency code.
-#: src/Admin/BaseChangeNotice.php:134
+#: src/Admin/BaseChangeNotice.php:152
 #, php-format
 msgid "MHM Currency Switcher: the store's base currency changed to %s"
 msgstr "MHM Currency Switcher: la moneda base de la tienda ha cambiado a %s"
 
 #. translators: 1: the previous base currency code, or a phrase meaning "the previous base currency" when the code is not known, 2: the new base currency code.
-#: src/Admin/BaseChangeNotice.php:147
+#: src/Admin/BaseChangeNotice.php:165
 #, php-format
 msgid "Your rates are still based on %1$s. To avoid showing wrong prices, the other currencies are not shown in the store until their rates are based on %2$s. Visitors see prices in %2$s."
 msgstr "Tus tipos de cambio siguen basados en %1$s. Para evitar mostrar precios incorrectos, las demás monedas no se muestran en la tienda hasta que sus tipos de cambio se basen en %2$s. Los visitantes ven los precios en %2$s."
 
-#: src/Admin/BaseChangeNotice.php:148
+#: src/Admin/BaseChangeNotice.php:166
 msgid "the previous base currency"
 msgstr "la moneda base anterior"
 
-#: src/Admin/BaseChangeNotice.php:156
+#: src/Admin/BaseChangeNotice.php:174
 msgid "Go to currencies"
 msgstr "Ir a monedas"
 
@@ -1247,7 +1247,7 @@ msgstr[0] "%1$d tipo de cambio introducido manualmente (%2$s) no se actualiza al
 msgstr[1] "%1$d tipos de cambio introducidos manualmente (%2$s) no se actualizan al sincronizar. Introdúcelos respecto a %3$s más abajo."
 
 #. translators: %s: the old base currency code, for example USD.
-#: admin-app/src/lib/freshness.js:772
+#: admin-app/src/lib/freshness.js:775
 #, js-format
 msgid "%s is no longer in the list. To keep selling in it, add it with + New Currency."
 msgstr "%s ya no está en la lista. Para seguir vendiendo en esta moneda, añádela con + Nueva moneda."

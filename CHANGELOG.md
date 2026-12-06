@@ -27,7 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A store whose data already says `last_sync.base` equals the current base looks exactly as before.
 - A store whose base currency changed before the update and has not synced since will **hide its automatic currencies immediately after updating**. Those prices were already wrong; they come back at the next sync (the admin notice and the panel banner say so at once, and "Sync rates now" brings them back without waiting).
-- **Manual rates (A2):** if you changed the base currency while running 2.4.0 and a sync has run since, your manual rates cannot be recognised as based on the old base and look current. Check them. There is no migration routine in this version.
+- **Manual rates:** if you changed the base currency while running 2.4.0 and a sync has run since, your manual rates cannot be recognised as based on the old base and look current. Check them. There is no migration routine in this version.
 - Two cases remain that the plugin cannot see: a base change made with no currency list ever saved, and a change made while the plugin was inactive or through a database import before any stamp existed. Both are listed under "Known limits" in `readme.txt`.
 
 ## [2.4.0] - 2026-12-05
