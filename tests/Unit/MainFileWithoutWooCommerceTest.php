@@ -58,6 +58,10 @@ function add_action( $hook, $callback, $priority = 10, $accepted_args = 1 ) {
 	return true;
 }
 
+function get_current_blog_id() {
+	return 1;
+}
+
 function add_filter( $hook, $callback, $priority = 10, $accepted_args = 1 ) {
 	return add_action( $hook, $callback, $priority, $accepted_args );
 }

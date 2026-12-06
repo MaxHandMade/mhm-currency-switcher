@@ -35,6 +35,12 @@ namespace {
 		}
 	}
 
+	if ( ! function_exists( 'get_current_blog_id' ) ) {
+		function get_current_blog_id(): int {
+			return 1;
+		}
+	}
+
 	if ( ! function_exists( 'add_action' ) ) {
 		function add_action( ...$args ): void {}
 	}

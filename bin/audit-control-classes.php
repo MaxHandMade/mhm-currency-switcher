@@ -100,7 +100,7 @@ $mhmcs_inherited = array(
 $mhmcs_mutates_re = '/(?:\b(?:update_option|add_option|delete_option|update_post_meta|add_post_meta'
 	. '|delete_post_meta|update_user_meta|delete_user_meta|wp_insert_post|wp_update_post'
 	. '|wp_delete_post|wp_insert_user|wp_create_user|wp_update_user|wp_delete_user'
-	. '|set_transient|delete_transient|setcookie|wp_schedule_event|wp_clear_scheduled_hook'
+	. '|set_transient|delete_transient|setcookie|wp_schedule_event|wp_schedule_single_event|wp_clear_scheduled_hook'
 	. '|update_meta_data|add_meta_data|delete_meta_data)\b'
 	. '|\$wpdb->(?:insert|update|delete|replace|query)\b'
 	. '|->save\()/';

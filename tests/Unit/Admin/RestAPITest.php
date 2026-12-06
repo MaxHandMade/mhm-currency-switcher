@@ -298,7 +298,9 @@ class RestAPITest extends TestCase {
 		// What a third-party currency plugin's filter does to every code.
 		$GLOBALS['__mhmcs_test_symbol_filter'] = "\u{20BA}";
 
-		$api = $this->create_api();
+		// The shop base is TRY too: a body whose base differs from the shop's
+		// is refused (409) since 2.4.1.
+		$api = $this->create_api( array(), 'TRY' );
 
 		$request = new \WP_REST_Request();
 		$request->set_json_params(
@@ -630,6 +632,37 @@ class RestAPITest extends TestCase {
 		$data = $api->save_currencies( $request )->get_data();
 
 		$this->assertArrayNotHasKey( 'payment_methods', $data['currencies'][0] );
+	}
+
+	/**
+	 * The rate's base stamp, the missed mark and the panel flags belong to the
+	 * server. A client echo of them is dropped by the sanitiser, or a stale tab
+	 * (or a hand-built request) could forge a "fresh" stamp.
+	 *
+	 * @return void
+	 */
+	public function test_sanitizer_strips_server_owned_fields(): void {
+		$api = $this->create_api();
+
+		$row                       = $this->make_currency( 'EUR', 0.85 );
+		$row['rate']['base']       = 'USD';
+		$row['rate']['missed']     = 'USD';
+		$row['stale_base']         = false;
+		$row['rate_base']          = 'USD';
+		$row['missed']             = 'USD';
+		$row['rate']['updated_at'] = 1700000000;
+
+		$method = new \ReflectionMethod( RestAPI::class, 'ensure_currency_format' );
+		$method->setAccessible( true );
+		$clean = $method->invoke( $api, $row );
+
+		$this->assertArrayNotHasKey( 'base', $clean['rate'] );
+		$this->assertArrayNotHasKey( 'missed', $clean['rate'] );
+		$this->assertArrayNotHasKey( 'stale_base', $clean );
+		$this->assertArrayNotHasKey( 'rate_base', $clean );
+		$this->assertArrayNotHasKey( 'missed', $clean );
+		$this->assertSame( 1700000000, $clean['rate']['updated_at'], 'Only the server-owned keys go; the rest is kept.' );
+		$this->assertSame( 'auto', $clean['rate']['type'] );
 	}
 
 	/**

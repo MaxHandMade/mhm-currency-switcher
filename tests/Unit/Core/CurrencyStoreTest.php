@@ -409,4 +409,104 @@ class CurrencyStoreTest extends TestCase {
 
 		$this->assertNull( $store->own_decimals( 'XXX' ) );
 	}
+
+	/**
+	 * Reset option stubs touched by the rate-base tests.
+	 *
+	 * @return void
+	 */
+	protected function tearDown(): void {
+		unset( $GLOBALS['__mhmcs_test_options'] );
+		parent::tearDown();
+	}
+
+	/**
+	 * Cases for effective_rate_base().
+	 *
+	 * @return array<string, array<int, mixed>>
+	 */
+	public function rate_base_cases(): array {
+		return array(
+			'stamped wins'               => array( array( 'type' => 'auto', 'base' => 'GBP' ), 'USD', 'EUR', true, 'GBP' ),
+			'auto from last sync'        => array( array( 'type' => 'auto' ), 'USD', 'EUR', true, 'USD' ),
+			'auto witness no sync'       => array( array( 'type' => 'auto' ), null, 'EUR', true, 'EUR' ),
+			'manual takes witness'       => array( array( 'type' => 'manual' ), 'USD', 'EUR', true, 'EUR' ),
+			'manual no witness key'      => array( array( 'type' => 'manual' ), null, null, false, null ),
+			'lowercase stamp'            => array( array( 'type' => 'manual', 'base' => 'eur' ), null, null, false, 'EUR' ),
+			'malformed stamp derives'    => array( array( 'type' => 'auto', 'base' => 'E1' ), 'USD', 'EUR', true, 'USD' ),
+		);
+	}
+
+	/**
+	 * Etkin damga table.
+	 *
+	 * @dataProvider rate_base_cases
+	 *
+	 * @param array<string, mixed> $rate      Rate array.
+	 * @param string|null          $last_sync Last-sync base or null.
+	 * @param string|null          $witness   Stored base_currency or null.
+	 * @param bool                 $has_key   Whether the option has a base_currency key.
+	 * @param string|null          $expected  Expected stamp.
+	 * @return void
+	 */
+	public function test_effective_rate_base_table( array $rate, ?string $last_sync, ?string $witness, bool $has_key, ?string $expected ): void {
+		$option = array( 'currencies' => array() );
+		if ( $has_key ) {
+			$option['base_currency'] = $witness;
+		}
+		$GLOBALS['__mhmcs_test_options'] = array( CurrencyStore::OPTION_KEY => wp_json_encode( $option ) );
+		if ( null !== $last_sync ) {
+			$GLOBALS['__mhmcs_test_options']['mhmcs_rates_last_sync'] = array(
+				'time' => 1,
+				'base' => $last_sync,
+			);
+		}
+
+		$store = new CurrencyStore();
+		$store->load();
+
+		$this->assertSame( $expected, $store->effective_rate_base( array( 'code' => 'EUR', 'rate' => $rate ) ) );
+	}
+
+	/**
+	 * The hidden base row is stamped too.
+	 *
+	 * @return void
+	 */
+	public function test_materialize_stamps_hidden_base_row(): void {
+		$GLOBALS['__mhmcs_test_options'] = array(
+			CurrencyStore::OPTION_KEY => wp_json_encode( array( 'base_currency' => 'EUR', 'currencies' => array() ) ),
+		);
+		$store = new CurrencyStore();
+		$store->load();
+		$store->set_data( 'EUR', array( $this->make_currency( 'USD' ), $this->make_currency( 'EUR' ) ) );
+
+		$store->materialize_rate_bases();
+		$rows = $store->get_currencies_raw();
+
+		$this->assertSame( 'EUR', $rows[0]['rate']['base'] );
+		$this->assertSame( 'EUR', $rows[1]['rate']['base'] );
+		$this->assertSame( 'USD', $rows[0]['code'] );
+		$this->assertSame( 'EUR', $store->get_currencies_raw()[1]['code'] );
+	}
+
+	/**
+	 * Null derivation writes nothing.
+	 *
+	 * @return void
+	 */
+	public function test_materialize_skips_null_derivation(): void {
+		$GLOBALS['__mhmcs_test_options'] = array(
+			CurrencyStore::OPTION_KEY => wp_json_encode( array( 'currencies' => array() ) ),
+		);
+		$row           = $this->make_currency( 'EUR' );
+		$row['rate']['type'] = 'manual';
+		$store         = new CurrencyStore();
+		$store->load();
+		$store->set_data( 'USD', array( $row ) );
+
+		$store->materialize_rate_bases();
+
+		$this->assertArrayNotHasKey( 'base', $store->get_currencies_raw()[0]['rate'] );
+	}
 }

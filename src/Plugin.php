@@ -14,9 +14,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use MhmCurrencySwitcher\Admin\BaseChangeNotice;
 use MhmCurrencySwitcher\Admin\RestAPI;
 use MhmCurrencySwitcher\Admin\Settings;
 use MhmCurrencySwitcher\CLI\Commands;
+use MhmCurrencySwitcher\Core\BaseChangeWatcher;
 use MhmCurrencySwitcher\Core\CacheCompatDiagnostic;
 use MhmCurrencySwitcher\Core\ConversionContext;
 use MhmCurrencySwitcher\Core\Converter;
@@ -150,6 +152,10 @@ final class Plugin {
 		// there is none), and I18n\LanguagePackPreference (registered in the
 		// main plugin file) fills the strings a pack lacks from languages/.
 		add_action( 'init', array( $this, 'initialize_services' ), 2 );
+
+		// At plugins_loaded, not init: a base change made before init:2 must
+		// still be seen.
+		( new BaseChangeWatcher() )->register();
 	}
 
 	/**
@@ -335,6 +341,9 @@ final class Plugin {
 		if ( is_admin() ) {
 			$admin_settings = new Settings();
 			$admin_settings->init();
+
+			// Says so when the stored rates belong to an old base currency.
+			( new BaseChangeNotice( $store, $converter ) )->init();
 		}
 
 		// ─── Phase 7: Elementor (lazy-load if active) ────────────────
@@ -441,15 +450,12 @@ final class Plugin {
 			return false;
 		}
 
-		// Automatic rates only — a manual rate is the shop owner's number and
-		// the cron must not quietly replace it.
-		$applied = RateProvider::apply_rates( $store->get_currencies(), $rates );
-
-		$store->set_visible_data( $base, $applied['currencies'] );
-
-		// Stores first, stamps second, and only if the store worked. Nothing
+		// Automatic rows only (a manual rate is the shop owner's number);
+		// stores first, stamps second, and only if the store worked. Nothing
 		// reads this return today; it exists so a test can, because the value
 		// of this method is that its failure is now observable at all.
-		return RateProvider::commit_sync( $store, $base );
+		$result = RateProvider::commit_sync( $store, $base, $rates );
+
+		return $result['ok'];
 	}
 }

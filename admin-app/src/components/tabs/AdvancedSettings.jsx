@@ -33,6 +33,9 @@ import {
  *                                                        a WordPress option, so rendering it here
  *                                                        would show the visitor's zone instead.
  * @param {string}                     props.baseCurrency WooCommerce base currency code.
+ * @param {?Object}                    props.baseChange   The server's `base_change` block, so this
+ *                                                        line and the Manage Currencies pill
+ *                                                        agree on STALE_ROWS (2.4.1).
  * @return {Element} AdvancedSettings tab.
  */
 const AdvancedSettings = ( {
@@ -42,6 +45,7 @@ const AdvancedSettings = ( {
 	lastSync,
 	nextSync,
 	baseCurrency,
+	baseChange,
 } ) => {
 	const update = ( key, value ) => {
 		onChange( { ...settings, [ key ]: value } );
@@ -67,14 +71,15 @@ const AdvancedSettings = ( {
 		lastSync,
 		baseCurrency,
 		interval,
-		nowSeconds
+		nowSeconds,
+		baseChange
 	);
 
 	// MANUAL_ONLY has no entry here on purpose, mirroring ManageCurrencies:
 	// a shop with no automatic currency has nothing for a sync signal to
 	// say, and freshnessMessage() resolves to undefined for it. Guarded
 	// with `{ syncLine && ( … ) }`.
-	const syncLine = freshnessMessage( syncState, humanAge );
+	const syncLine = freshnessMessage( syncState, humanAge, baseChange );
 
 	// The other end of the same question: syncLine says when rates last moved,
 	// this says when they move next. Null on the manual interval, where the

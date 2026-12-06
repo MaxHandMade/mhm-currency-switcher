@@ -15,6 +15,7 @@ import {
 	getCurrencies,
 	saveCurrencies,
 	syncRates,
+	confirmRate,
 } from './api/settings';
 import ManageCurrencies from './components/tabs/ManageCurrencies';
 import DisplayOptions from './components/tabs/DisplayOptions';
@@ -28,6 +29,29 @@ import About from './components/tabs/About';
  * @type {Object}
  */
 const config = window.mhmCsAdmin || {};
+
+/**
+ * The stored rate of each row, by code, as the server answered it.
+ *
+ * The confirm button is offered only for a row whose rate on screen is this
+ * stored one (spec §5.2); the panel-wide "unsaved changes" flag cannot tell
+ * which row was edited.
+ *
+ * @param {Array} list Rows from the server.
+ * @return {Object} code => { type, value }.
+ */
+const snapshotRates = ( list ) => {
+	const byCode = {};
+	( list || [] ).forEach( ( row ) => {
+		if ( row?.code ) {
+			byCode[ row.code ] = {
+				type: row.rate?.type || 'auto',
+				value: row.rate?.value,
+			};
+		}
+	} );
+	return byCode;
+};
 
 /**
  * Human-readable text for a server-side clamp.
@@ -228,6 +252,35 @@ const App = () => {
 	const [ syncing, setSyncing ] = useState( false );
 	const [ notice, setNotice ] = useState( null );
 	const [ dirty, setDirty ] = useState( false );
+	// 2.4.1 base-change protection. `baseChange` is the server's block,
+	// re-seated from every response that carries it; `savedRates` is what the
+	// server stores per row; `confirmedCodes` are the manual rows confirmed in
+	// this session (their row line says so until the page reloads);
+	// `oldBase` remembers the last old base the server named, because the
+	// server stops naming it once nothing is stale any more, and the
+	// "no longer in the list" note belongs to exactly that resolved state.
+	const [ baseChange, setBaseChange ] = useState( null );
+	const [ savedRates, setSavedRates ] = useState( {} );
+	const [ confirmedCodes, setConfirmedCodes ] = useState( [] );
+	const [ confirming, setConfirming ] = useState( null );
+	const [ oldBase, setOldBase ] = useState( null );
+
+	/**
+	 * Seat the server's list and base-change block together.
+	 *
+	 * @param {Array}   list  Rows as stored and decorated by the server.
+	 * @param {?Object} block The response's `base_change`, if it has one.
+	 */
+	const setCurrenciesFromServer = useCallback( ( list, block ) => {
+		setCurrencies( list || [] );
+		setSavedRates( snapshotRates( list ) );
+		if ( block ) {
+			setBaseChange( block );
+			if ( block.from ) {
+				setOldBase( block.from );
+			}
+		}
+	}, [] );
 
 	/**
 	 * Load settings and currencies on mount.
@@ -241,7 +294,10 @@ const App = () => {
 				] );
 
 				setSettings( settingsData || {} );
-				setCurrencies( currenciesData?.currencies || [] );
+				setCurrenciesFromServer(
+					currenciesData?.currencies,
+					currenciesData?.base_change
+				);
 				setBaseCurrency(
 					currenciesData?.base_currency ||
 						config.baseCurrency ||
@@ -264,7 +320,7 @@ const App = () => {
 		};
 
 		loadData();
-	}, [] );
+	}, [ setCurrenciesFromServer ] );
 
 	/**
 	 * Handle currencies change.
@@ -303,7 +359,10 @@ const App = () => {
 			// typed instead of what was stored is the "control that lies" class
 			// this panel has spent three rounds removing.
 			if ( currencyResult?.currencies ) {
-				setCurrencies( currencyResult.currencies );
+				setCurrenciesFromServer(
+					currencyResult.currencies,
+					currencyResult.base_change
+				);
 			}
 
 			/*
@@ -402,7 +461,10 @@ const App = () => {
 				// Safe to replace wholesale: the guard above guarantees there is
 				// nothing local that the server does not already have.
 				const currenciesData = await getCurrencies();
-				setCurrencies( currenciesData?.currencies || [] );
+				setCurrenciesFromServer(
+					currenciesData?.currencies,
+					currenciesData?.base_change
+				);
 				setLastSync( currenciesData?.last_sync || null );
 				setNextSync( currenciesData?.next_sync || null );
 			}
@@ -427,6 +489,79 @@ const App = () => {
 		}
 
 		setSyncing( false );
+	};
+
+	/**
+	 * "This rate is correct for {base}" on one saved manual row.
+	 *
+	 * Merges only that row's rate and flags back: the server answered with
+	 * this row alone, and the other rows may hold unsaved edits. The panel's
+	 * "unsaved changes" flag is left as it was — this write is already stored.
+	 *
+	 * @param {string} code Currency code.
+	 */
+	const handleConfirmRate = async ( code ) => {
+		const row = currencies.find( ( c ) => c.code === code );
+
+		if ( ! row ) {
+			return;
+		}
+
+		setConfirming( code );
+		setNotice( null );
+
+		try {
+			const response = await confirmRate( {
+				code,
+				value: row.rate?.value,
+				base: baseCurrency,
+			} );
+			const fresh = response?.row;
+
+			if ( fresh ) {
+				setCurrencies( ( list ) =>
+					list.map( ( c ) =>
+						c.code === code
+							? {
+									...c,
+									rate: fresh.rate,
+									stale_base: fresh.stale_base,
+									rate_base: fresh.rate_base,
+									missed: fresh.missed,
+								}
+							: c
+					)
+				);
+				setSavedRates( ( saved ) => ( {
+					...saved,
+					[ code ]: {
+						type: fresh.rate?.type || 'auto',
+						value: fresh.rate?.value,
+					},
+				} ) );
+				setConfirmedCodes( ( codes ) =>
+					codes.includes( code ) ? codes : [ ...codes, code ]
+				);
+			}
+
+			if ( response?.base_change ) {
+				setBaseChange( response.base_change );
+				if ( response.base_change.from ) {
+					setOldBase( response.base_change.from );
+				}
+			}
+		} catch ( error ) {
+			// The server's own sentence (409/404) says what to do next:
+			// reload, save first, or that the row is automatic.
+			setNotice( {
+				type: 'error',
+				message:
+					error.message ||
+					__( 'Failed to save settings.', 'mhm-currency-switcher' ),
+			} );
+		}
+
+		setConfirming( null );
 	};
 
 	if ( loading ) {
@@ -530,6 +665,12 @@ const App = () => {
 									onSyncRates={ handleSyncRates }
 									syncing={ syncing }
 									lastSync={ lastSync }
+									baseChange={ baseChange }
+									savedRates={ savedRates }
+									confirmedCodes={ confirmedCodes }
+									confirming={ confirming }
+									onConfirmRate={ handleConfirmRate }
+									oldBase={ oldBase }
 									rateUpdateInterval={
 										settings.rate_update_interval ||
 										'manual'
@@ -553,6 +694,7 @@ const App = () => {
 									lastSync={ lastSync }
 									nextSync={ nextSync }
 									baseCurrency={ baseCurrency }
+									baseChange={ baseChange }
 								/>
 							);
 						case 'help':

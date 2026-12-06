@@ -4,7 +4,7 @@
  * @package
  */
 
-import { Fragment, useEffect, useState } from '@wordpress/element';
+import { Fragment, useEffect, useRef, useState } from '@wordpress/element';
 import {
 	Button,
 	SelectControl,
@@ -14,12 +14,16 @@ import {
 } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
 import { previewRates } from '../../api/settings';
+import { previewDelay } from '../../lib/display-preview';
 import CurrencyPicker from '../shared/CurrencyPicker';
+import BaseChangeBanner from '../shared/BaseChangeBanner';
 import {
 	freshnessState,
 	freshnessMessage,
 	formatHumanAge,
-	formatRowUpdatedAgo,
+	rowStatus,
+	rowAction,
+	oldBaseNote,
 } from '../../lib/freshness';
 import { toFieldValue, parseFieldValue } from '../../utils/numeric-field';
 
@@ -50,6 +54,12 @@ const getFlagUrl = ( code ) => {
  *                                                                  ever been recorded.
  * @param {string}                         props.rateUpdateInterval Configured rate_update_interval
  *                                                                  ('manual' | 'hourly' | 'twicedaily' | 'daily').
+ * @param {?Object}                        props.baseChange         The server's `base_change` block (2.4.1).
+ * @param {Object}                         props.savedRates         code => { type, value } as stored.
+ * @param {string[]}                       props.confirmedCodes     Manual rows confirmed this session.
+ * @param {?string}                        props.confirming         Code whose confirm is in flight.
+ * @param {(code: string) => void}         props.onConfirmRate      "This rate is correct" handler.
+ * @param {?string}                        props.oldBase            Last old base the server named.
  * @return {Element} ManageCurrencies tab.
  */
 const ManageCurrencies = ( {
@@ -61,6 +71,12 @@ const ManageCurrencies = ( {
 	syncing,
 	lastSync,
 	rateUpdateInterval,
+	baseChange = null,
+	savedRates = {},
+	confirmedCodes = [],
+	confirming = null,
+	onConfirmRate,
+	oldBase = null,
 } ) => {
 	const [ showAddForm, setShowAddForm ] = useState( false );
 	const [ newCurrencyCode, setNewCurrencyCode ] = useState( '' );
@@ -70,6 +86,9 @@ const ManageCurrencies = ( {
 	// Keyed by currency code. Populated from the server's own preview
 	// response — never computed here.
 	const [ preview, setPreview ] = useState( {} );
+	// True from a change until the server's answer for it lands.
+	const [ previewPending, setPreviewPending ] = useState( false );
+	const lastConfirmedCount = useRef( confirmedCodes.length );
 
 	// 🔴 The samples are computed by the server and never in the browser.
 	// Re-implementing rate → fee → rounding → format in JS would create a
@@ -77,6 +96,12 @@ const ManageCurrencies = ( {
 	// right, and this repository has no React test runner to hold it honest.
 	useEffect( () => {
 		const controller = new AbortController();
+		const delay = previewDelay(
+			lastConfirmedCount.current,
+			confirmedCodes.length
+		);
+		lastConfirmedCount.current = confirmedCodes.length;
+		setPreviewPending( true );
 		const timer = setTimeout( () => {
 			previewRates(
 				{ base_currency: baseCurrency, currencies },
@@ -88,19 +113,27 @@ const ManageCurrencies = ( {
 						byCode[ row.code ] = row;
 					} );
 					setPreview( byCode );
+					setPreviewPending( false );
 				} )
-				.catch( () => {
-					// A superseded or failed preview is not an error the shop
+				.catch( ( error ) => {
+					// A superseded request was aborted by a newer one: that
+					// one will answer, so do not blank the strip meanwhile.
+					if ( error?.name === 'AbortError' ) {
+						return;
+					}
+					// A failed preview is not an error the shop
 					// owner needs to see: the strip simply shows nothing
 					// rather than a number that might be stale.
 					setPreview( {} );
+					setPreviewPending( false );
 				} );
-		}, 400 );
+		}, delay );
 
 		return () => {
 			clearTimeout( timer );
 			controller.abort();
 		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- confirmedCodes only sets the delay.
 	}, [ currencies, baseCurrency ] );
 
 	// Build available currencies for the "add" dropdown.
@@ -127,74 +160,14 @@ const ManageCurrencies = ( {
 		lastSync,
 		baseCurrency,
 		rateUpdateInterval,
-		nowSeconds
+		nowSeconds,
+		baseChange
 	);
 
 	// MANUAL_ONLY has no entry here on purpose: a shop with no automatic
 	// currency has nothing for a sync signal to say, and freshnessMessage()
 	// resolves to undefined for it. Guarded with `{ pill && ( … ) }`.
-	const pill = freshnessMessage( state, humanAge );
-
-	/**
-	 * The per-row freshness line, in the same first-match order as the pill.
-	 *
-	 * Reads `currency.rate.updated_at` — RateProvider::apply_rates()'s
-	 * per-row sync stamp — rather than the global `lastSync`/`humanAge` the
-	 * header pill uses. The global option can only describe the last BATCH;
-	 * it says nothing about whether THIS row's number came from it. A row
-	 * flipped from manual to auto keeps its hand-typed value until the next
-	 * real sync touches it, and dating that value with the batch's timestamp
-	 * would describe a sync that never produced it.
-	 *
-	 * @param {Object} currency One currency config row.
-	 * @return {{tone: string, text: string}} Tone and text to render.
-	 */
-	const rowStatus = ( currency ) => {
-		if ( ( currency.rate?.type || 'auto' ) === 'manual' ) {
-			return {
-				tone: 'warn',
-				text: __( 'entered manually', 'mhm-currency-switcher' ),
-			};
-		}
-
-		if ( ! ( currency.rate?.value > 0 ) ) {
-			// The currency is configured but invisible: has_usable_rate() is
-			// false, so Switcher.php and ProductWidget.php both leave it out.
-			// Nothing said so before this line existed.
-			return {
-				tone: 'warn',
-				text: __(
-					'No rate yet — this currency is not shown in the store',
-					'mhm-currency-switcher'
-				),
-			};
-		}
-
-		const updatedAt = currency.rate?.updated_at;
-
-		if ( ! updatedAt ) {
-			return {
-				tone: 'muted',
-				text: __(
-					'rate saved, no sync recorded',
-					'mhm-currency-switcher'
-				),
-			};
-		}
-
-		// The row's own timestamp is real — a sync produced this exact
-		// value — but the pill can still be warning that the BATCH it came
-		// from is against the wrong base, or old enough to call stale. A
-		// confident green row under an amber pill reads as disagreement, so
-		// tone defers to the pill whenever it is warning; the text is left
-		// alone, since the fact it states ("updated N ago") is still true.
-		const tone = pill && 'warn' === pill.tone ? 'warn' : 'ok';
-
-		return {
-			tone,
-			text: formatRowUpdatedAgo( Math.max( 0, nowSeconds - updatedAt ) ),
-		};
-	};
+	const pill = freshnessMessage( state, humanAge, baseChange );
 
 	const handleAdd = () => {
 		if ( ! newCurrencyCode ) {
@@ -358,6 +331,12 @@ const ManageCurrencies = ( {
 
 	return (
 		<div className="mhmcs-tab-content">
+			<BaseChangeBanner
+				baseChange={ baseChange }
+				currencies={ currencies }
+				onSync={ onSyncRates }
+				syncing={ syncing }
+			/>
 			<div className="mhmcs-currencies-header">
 				<div className="mhmcs-currencies-heading">
 					<h3>{ __( 'Currencies', 'mhm-currency-switcher' ) }</h3>
@@ -462,7 +441,18 @@ const ManageCurrencies = ( {
 				) }
 
 				{ currencies.map( ( currency, index ) => {
-					const status = rowStatus( currency );
+					// The row line lives in lib/freshness.js (tested there); its stale-base
+					// branch comes first and reads only the server's flags.
+					const status = rowStatus( currency, baseCurrency, {
+						pillTone: pill?.tone,
+						nowSeconds,
+						confirmed: confirmedCodes.includes( currency.code ),
+					} );
+					const fix = rowAction(
+						currency,
+						baseCurrency,
+						savedRates[ currency.code ]
+					);
 
 					const rowPreview = preview[ currency.code ];
 
@@ -606,6 +596,78 @@ const ManageCurrencies = ( {
 											__nextHasNoMarginBottom
 										/>
 									</div>
+									{ 'retry' === fix && (
+										<div className="mhmcs-row-fix">
+											<Button
+												variant="secondary"
+												size="compact"
+												icon={
+													syncing
+														? undefined
+														: 'update'
+												}
+												onClick={ onSyncRates }
+												disabled={ syncing }
+											>
+												{ __(
+													'Try again',
+													'mhm-currency-switcher'
+												) }
+											</Button>
+											<span className="mhmcs-row-fix__hint">
+												{ sprintf(
+													/* translators: %s: the store's base currency code, for example EUR. */
+													__(
+														'or set the type to Manual and enter it against %s',
+														'mhm-currency-switcher'
+													),
+													baseCurrency
+												) }
+											</span>
+										</div>
+									) }
+									{ 'confirm' === fix && (
+										<div className="mhmcs-row-fix">
+											<Button
+												variant="primary"
+												size="compact"
+												onClick={ () =>
+													onConfirmRate(
+														currency.code
+													)
+												}
+												disabled={ !! confirming }
+												isBusy={
+													confirming === currency.code
+												}
+											>
+												{ sprintf(
+													/* translators: %s: the store's base currency code, for example EUR. */
+													__(
+														'This rate is correct for %s',
+														'mhm-currency-switcher'
+													),
+													baseCurrency
+												) }
+											</Button>
+											<span className="mhmcs-row-fix__hint">
+												{ __(
+													'or type a new rate and save',
+													'mhm-currency-switcher'
+												) }
+											</span>
+										</div>
+									) }
+									{ 'save-first' === fix && (
+										<div className="mhmcs-row-fix">
+											<span className="mhmcs-status mhmcs-status--warn">
+												{ __(
+													'Save first',
+													'mhm-currency-switcher'
+												) }
+											</span>
+										</div>
+									) }
 								</div>
 								<div
 									className="mhmcs-cell"
@@ -863,15 +925,27 @@ const ManageCurrencies = ( {
 
 							<div className="mhmcs-preview-strip">
 								<span>
-									{ sprintf(
-										/* translators: 1: an amount in the store's currency, for example "100,00 $". 2: the same amount converted, for example "3.518,99 ₺". */
-										__(
-											'Customer sees: %1$s → %2$s',
-											'mhm-currency-switcher'
-										),
-										rowPreview?.sample_from || '—',
-										rowPreview?.sample_to || '—'
-									) }
+									{ currency.stale_base
+										? sprintf(
+												/* translators: %s: the store's base currency code, for example EUR. */
+												__(
+													'Customer sees: not shown — this currency is hidden until its rate is based on %s',
+													'mhm-currency-switcher'
+												),
+												baseCurrency
+											)
+										: sprintf(
+												/* translators: 1: an amount in the store's currency, for example "100,00 $". 2: the same amount converted, for example "3.518,99 ₺". */
+												__(
+													'Customer sees: %1$s → %2$s',
+													'mhm-currency-switcher'
+												),
+												rowPreview?.sample_from || '—',
+												rowPreview?.sample_to ||
+													( previewPending
+														? '…'
+														: '—' )
+											) }
 								</span>
 								<Button
 									variant="link"
@@ -1047,6 +1121,22 @@ const ManageCurrencies = ( {
 					);
 				} ) }
 			</div>
+
+			{ oldBaseNote(
+				oldBase,
+				baseCurrency,
+				currencies,
+				baseChange?.stale
+			) && (
+				<p className="mhmcs-old-base-note">
+					{ oldBaseNote(
+						oldBase,
+						baseCurrency,
+						currencies,
+						baseChange?.stale
+					) }
+				</p>
+			) }
 		</div>
 	);
 };

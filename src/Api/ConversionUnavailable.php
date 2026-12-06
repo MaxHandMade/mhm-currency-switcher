@@ -53,6 +53,15 @@ class ConversionUnavailable extends \RuntimeException {
 	const NO_USABLE_RATE = 'no_usable_rate';
 
 	/**
+	 * The stored rate was taken against a base currency other than the current one.
+	 *
+	 * @since 2.4.1
+	 *
+	 * @var string
+	 */
+	const STALE_BASE = 'stale_base';
+
+	/**
 	 * The converted amount is INF or NaN.
 	 *
 	 * @var string

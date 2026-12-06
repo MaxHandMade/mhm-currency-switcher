@@ -125,6 +125,13 @@ const MHMCS_EXEMPT = array(
 		. 'same reasoning as CacheCompatDiagnostic::render_notice() above: '
 		. 'admin_notices never fires outside wp-admin, and screen.php is '
 		. 'already loaded by the time it does.',
+
+	'src/Admin/BaseChangeNotice.php::render' =>
+		'Registered on admin_notices (see init()), and only from the '
+		. 'is_admin() branch of Plugin::register_hooks(): same hook and same '
+		. 'reasoning as CacheCompatDiagnostic::render_notice() above. It also '
+		. 'guards the call with function_exists(), so a direct call outside '
+		. 'wp-admin reads a null screen instead of fataling.',
 );
 
 /**

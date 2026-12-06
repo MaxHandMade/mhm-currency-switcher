@@ -50,3 +50,25 @@ export const buildPreviewRows = ( currencies, baseCurrency, baseSymbol ) => {
 
 	return rows;
 };
+
+/**
+ * Debounce, in ms, before the Manage Currencies tab asks the server for a
+ * fresh preview while the owner is typing.
+ */
+export const PREVIEW_DEBOUNCE_MS = 400;
+
+/**
+ * How long to wait before refreshing the preview after `currencies` changed.
+ *
+ * A confirm ("this rate is correct for EUR") is one click, not typing, and it
+ * flips the row from hidden to sellable: waiting out the typing debounce
+ * leaves the row's strip on "—" (the hidden row's empty sample) for no
+ * reason. A confirm adds a code to `confirmedCodes`, so growth of that list
+ * marks the change as one to refresh at once.
+ *
+ * @param {number} previousConfirmedCount Confirmed-code count at the last refresh.
+ * @param {number} confirmedCount         Confirmed-code count now.
+ * @return {number} Delay in ms.
+ */
+export const previewDelay = ( previousConfirmedCount, confirmedCount ) =>
+	confirmedCount > previousConfirmedCount ? 0 : PREVIEW_DEBOUNCE_MS;

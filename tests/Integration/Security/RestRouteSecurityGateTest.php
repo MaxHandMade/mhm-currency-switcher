@@ -60,6 +60,7 @@ class RestRouteSecurityGateTest extends MhmcsIntegrationTestCase {
 		'/mhmcs/v1/cache-notice/snooze-anomaly|POST'   => self::DIAGNOSTIC . '::check_snooze_permission',
 		'/mhmcs/v1/cache-notice/snooze-fragments|POST' => self::DIAGNOSTIC . '::check_snooze_permission',
 		'/mhmcs/v1/convert|POST'                       => '__return_true',
+		'/mhmcs/v1/currencies/confirm-rate|POST'       => self::REST_API . '::check_admin_permission',
 		'/mhmcs/v1/currencies|GET'                     => self::REST_API . '::check_admin_permission',
 		'/mhmcs/v1/currencies|POST'                    => self::REST_API . '::check_admin_permission',
 		'/mhmcs/v1/rates/preview|GET'                  => self::REST_API . '::check_admin_permission',

@@ -37,6 +37,9 @@
 	--mhmcs-ok: #00a32a;
 	--mhmcs-warn: #dba617;
 	--mhmcs-danger: #d63638;
+	/* Text in the danger tone: #d63638 itself is 4.53:1 on white, too close
+	 * to the floor for 11px status text; this one is 8.6:1. */
+	--mhmcs-danger-text: #8a2424;
 }
 
 .mhmcs-brandbar {
@@ -156,6 +159,14 @@
 .mhmcs-status--ok::before { background: var( --mhmcs-ok ); }
 .mhmcs-status--warn::before { background: var( --mhmcs-warn ); }
 .mhmcs-status--muted::before { background: var( --mhmcs-border-divider ); }
+/* 2.4.1: a rate based on an old base currency. The words carry the state;
+ * the red dot and weight only repeat it. */
+.mhmcs-status--bad::before { background: var( --mhmcs-danger ); }
+
+.mhmcs-status--bad {
+	color: var( --mhmcs-danger-text );
+	font-weight: 600;
+}
 
 /* ─── Layout ──────────────────────────────────────────────────── */
 .mhmcs-admin {
@@ -522,6 +533,69 @@
 .mhmcs-rounding-cell .components-text-control__input {
 	min-width: 90px;
 	width: 100%;
+}
+
+/* ─── Base currency changed (2.4.1) ───────────────────────────── */
+.mhmcs-base-change {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-bottom: 15px;
+	padding: 12px 16px;
+	background: var( --mhmcs-surface-card );
+	border: 1px solid var( --mhmcs-border-divider );
+	border-left: 4px solid var( --mhmcs-danger );
+}
+
+.mhmcs-base-change__title {
+	font-size: 14px;
+}
+
+.mhmcs-base-change__body {
+	max-width: 900px;
+	margin: 0;
+	line-height: 1.5;
+	color: var( --mhmcs-text );
+}
+
+.mhmcs-base-change__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.mhmcs-base-change__note {
+	color: var( --mhmcs-text-secondary );
+}
+
+/* The fix offered under a stale row's rate: a button and a one-line
+ * alternative, wrapping under each other when the track is narrow. */
+.mhmcs-row-fix {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 6px;
+}
+
+.mhmcs-row-fix .components-button.components-button {
+	/* Labels run long in some languages: wrap inside the rate column. */
+	white-space: normal;
+	height: auto;
+	max-width: 100%;
+	text-align: left;
+}
+
+.mhmcs-row-fix__hint {
+	font-size: 11px;
+	color: var( --mhmcs-text-secondary );
+}
+
+.mhmcs-old-base-note {
+	margin: 12px 0 0;
+	font-size: 12px;
+	color: var( --mhmcs-text-secondary );
 }
 
 /* ─── Preview strip and format drawer ─────────────────────────── */
@@ -1034,6 +1108,25 @@
 	 */
 	.mhmcs-cell--currency[data-label]::before {
 		content: none;
+	}
+}
+
+/*
+ * Phone width (spec §7, canvas "Mobil"): the warning box and the stacked row
+ * card already flow one under the other; their buttons become full-width
+ * 44px touch targets.
+ */
+@media (max-width: 782px) {
+	.mhmcs-base-change__actions,
+	.mhmcs-row-fix {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.mhmcs-base-change__actions .components-button,
+	.mhmcs-row-fix .components-button {
+		justify-content: center;
+		min-height: 44px;
 	}
 }
 

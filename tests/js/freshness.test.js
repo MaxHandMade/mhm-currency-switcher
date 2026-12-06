@@ -194,6 +194,48 @@ describe( 'freshnessState()', () => {
 	} );
 } );
 
+describe( 'freshnessState() — STALE_ROWS (2.4.1) is the first state', () => {
+	const STALE = {
+		from: 'USD',
+		to: 'EUR',
+		stale: [ 'TRY' ],
+		manual_stale: [],
+		pending_auto: [ 'TRY' ],
+	};
+
+	it( 'beats MANUAL_ONLY: a manual-only shop with a stale row is not silent', () => {
+		expect(
+			freshnessState( [ MANUAL ], null, 'EUR', 'manual', 1000, {
+				...STALE,
+				manual_stale: [ 'TRY' ],
+				pending_auto: [],
+			} )
+		).toBe( FRESHNESS.STALE_ROWS );
+	} );
+
+	it( 'beats FRESH: a fresh batch does not hide a stale row', () => {
+		expect(
+			freshnessState(
+				[ AUTO ],
+				{ time: 990, base: 'EUR' },
+				'EUR',
+				'daily',
+				1000,
+				STALE
+			)
+		).toBe( FRESHNESS.STALE_ROWS );
+	} );
+
+	it( 'an empty stale list falls through to the old order', () => {
+		expect(
+			freshnessState( [ AUTO ], { time: 990, base: 'EUR' }, 'EUR', 'daily', 1000, {
+				...STALE,
+				stale: [],
+			} )
+		).toBe( FRESHNESS.FRESH );
+	} );
+} );
+
 describe( 'freshnessState() — ordering is load-bearing (mutation drill)', () => {
 	it( 'documents the mutation that must turn the suite red', () => {
 		// This test intentionally asserts nothing about behaviour — it exists
