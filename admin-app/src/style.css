@@ -583,8 +583,9 @@
 	/* Labels run long in some languages: wrap inside the rate column. */
 	white-space: normal;
 	height: auto;
+	min-height: 32px;
 	max-width: 100%;
-	text-align: left;
+	text-align: start;
 }
 
 .mhmcs-row-fix__hint {
@@ -1124,7 +1125,8 @@
 	}
 
 	.mhmcs-base-change__actions .components-button,
-	.mhmcs-row-fix .components-button {
+	/* Same weight as the wrap rule above, which sets 32px: this one comes later and wins. */
+	.mhmcs-row-fix .components-button.components-button {
 		justify-content: center;
 		min-height: 44px;
 	}
