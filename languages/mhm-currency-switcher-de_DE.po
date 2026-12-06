@@ -7,7 +7,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-06T09:46:48+00:00\n"
+"POT-Creation-Date: 2026-12-06T09:59:41+00:00\n"
 "PO-Revision-Date: 2026-12-06 09:34+0000\n"
 "Language: de_DE\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -185,7 +185,7 @@ msgstr "Währungsumschalter"
 #: src/Frontend/NavMenu.php:119
 #: src/Frontend/Switcher.php:228
 #: admin-app/src/components/shared/CurrencyPicker.jsx:232
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:306
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:319
 msgid "Currency"
 msgstr "Währung"
 
@@ -206,7 +206,7 @@ msgid "Content"
 msgstr "Inhalt"
 
 #: src/Integration/Elementor/PriceDisplayWidget.php:84
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:324
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:337
 msgid "Currencies"
 msgstr "Währungen"
 
@@ -267,7 +267,7 @@ msgstr "Keine Währungen konfiguriert. Füge Währungen in den Einstellungen von
 
 #: src/Integration/WooCommerce/ProductPricing.php:167
 #: src/Integration/WooCommerce/ProductPricing.php:249
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:531
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:544
 msgid "Auto"
 msgstr "Automatisch"
 
@@ -445,7 +445,7 @@ msgid "Save Changes"
 msgstr "Änderungen speichern"
 
 #: admin-app/src/components/shared/BaseChangeBanner.jsx:51
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:343
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:356
 msgid "Syncing…"
 msgstr "Wird synchronisiert …"
 
@@ -825,240 +825,240 @@ msgstr "Block-Themes"
 msgid "This plugin does not provide its own block yet. Use the core Shortcode block and paste either shortcode into it. The Elementor widgets remain available if you use Elementor."
 msgstr "Dieses Plugin bietet noch keinen eigenen Block. Verwende den Core-Block „Shortcode“ und füge einen der beiden Shortcodes darin ein. Die Elementor-Widgets stehen weiterhin zur Verfügung, wenn du Elementor nutzt."
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:305
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:318
 msgid "Enabled"
 msgstr "Aktiviert"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:307
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:320
 msgid "Rate"
 msgstr "Kurs"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:308
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:321
 msgid "Fee"
 msgstr "Aufschlag"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:309
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:322
 msgid "Rounding"
 msgstr "Rundung"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:310
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:323
 msgid "Order"
 msgstr "Reihenfolge"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:311
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:324
 msgid "Actions"
 msgstr "Aktionen"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:346
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:359
 msgid "Sync Rates"
 msgstr "Kurse synchronisieren"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:353
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:366
 msgid "+ New Currency"
 msgstr "+ Neue Währung"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:367
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:380
 msgid "Add"
 msgstr "Hinzufügen"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:373
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:386
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:379
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:392
 msgid "Base currency:"
 msgstr "Basiswährung:"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:383
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:396
 msgid "Set in WooCommerce > Settings > General"
 msgstr "Festgelegt unter WooCommerce > Einstellungen > Allgemein"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:418
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:431
 msgid "No currencies configured. Click \"+ New Currency\" to add one."
 msgstr "Keine Währungen eingerichtet. Klicke auf „+ Neue Währung“, um eine hinzuzufügen."
 
 #. translators: %s: currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:459
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:472
 #, js-format
 msgid "Enable %s"
 msgstr "%s aktivieren"
 
 #. translators: %s: currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:519
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:532
 #, js-format
 msgid "Rate type for %s"
 msgstr "Kurstyp für %s"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:538
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:551
 msgid "Manual"
 msgstr "Manuell"
 
 #. translators: %s: currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:559
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:572
 #, js-format
 msgid "Exchange rate for %s"
 msgstr "Wechselkurs für %s"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:594
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:607
 msgid "Try again"
 msgstr "Erneut versuchen"
 
 #. translators: %s: the store's base currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:602
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:615
 #, js-format
 msgid "or set the type to Manual and enter it against %s"
 msgstr "oder setze den Typ auf „Manuell“ und gib ihn gegenüber %s ein"
 
 #. translators: %s: the store's base currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:628
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:641
 #, js-format
 msgid "This rate is correct for %s"
 msgstr "Dieser Kurs ist für %s korrekt"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:636
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:649
 msgid "or type a new rate and save"
 msgstr "oder gib einen neuen Kurs ein und speichere"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:646
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:659
 msgid "Save first"
 msgstr "Zuerst speichern"
 
 #. translators: %s: currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:664
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:677
 #, js-format
 msgid "Fee type for %s"
 msgstr "Aufschlagsart für %s"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:676
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:756
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:689
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:769
 msgid "None"
 msgstr "Keine"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:683
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:696
 msgid "Percent"
 msgstr "Prozent"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:690
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:703
 msgid "Fixed"
 msgstr "Festbetrag"
 
 #. translators: %s: currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:712
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:725
 #, js-format
 msgid "Fee amount for %s"
 msgstr "Aufschlagsbetrag für %s"
 
 #. translators: %s: currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:743
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:756
 #, js-format
 msgid "Rounding mode for %s"
 msgstr "Rundungsmodus für %s"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:763
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:776
 msgid "Nearest"
 msgstr "Nächster Wert"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:770
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:783
 msgid "Round up"
 msgstr "Aufrunden"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:777
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:790
 msgid "Round down"
 msgstr "Abrunden"
 
 #. translators: %s: currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:800
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:813
 #, js-format
 msgid "Rounding step for %s"
 msgstr "Rundungsschritt für %s"
 
 #. translators: %s: currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:827
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:840
 #, js-format
 msgid "Subtract for %s"
 msgstr "Abzug für %s"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:834
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:847
 msgid "Subtract"
 msgstr "Abzug"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:863
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:876
 msgid "Move up"
 msgstr "Nach oben verschieben"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:875
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:888
 msgid "Move down"
 msgstr "Nach unten verschieben"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:899
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:912
 msgid "Remove"
 msgstr "Entfernen"
 
 #. translators: %s: the store's base currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:913
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:926
 #, js-format
 msgid "Customer sees: not shown — this currency is hidden until its rate is based on %s"
 msgstr "Kunde sieht: nicht angezeigt — diese Währung ist ausgeblendet, bis ihr Kurs auf %s basiert"
 
 #. translators: 1: an amount in the store's currency, for example "100,00 $". 2: the same amount converted, for example "3.518,99 ₺".
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:921
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:934
 #, js-format
 msgid "Customer sees: %1$s → %2$s"
 msgstr "Kunden sehen: %1$s → %2$s"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:939
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:952
 msgid "Close"
 msgstr "Schließen"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:940
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:953
 msgid "Edit format"
 msgstr "Format bearbeiten"
 
 #. translators: %s: currency code, for example TRY.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:952
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:965
 #, js-format
 msgid "Number format for %s"
 msgstr "Zahlenformat für %s"
 
 #. translators: %s: the store's own base-currency amount, in the store's own format, for example "100,00 $".
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:962
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:975
 #, js-format
 msgid "Store setting: %s"
 msgstr "Shop-Einstellung: %s"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:973
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:986
 msgid "Symbol"
 msgstr "Symbol"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:991
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1004
 msgid "Position"
 msgstr "Position"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:1001
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1014
 msgid "Left"
 msgstr "Links"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:1008
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1021
 msgid "Right"
 msgstr "Rechts"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:1015
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1028
 msgid "Left, with space"
 msgstr "Links, mit Leerzeichen"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:1022
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1035
 msgid "Right, with space"
 msgstr "Rechts, mit Leerzeichen"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:1043
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1056
 msgid "Decimals"
 msgstr "Dezimalstellen"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:1062
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1075
 msgid "Decimal separator"
 msgstr "Dezimaltrennzeichen"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:1081
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1094
 msgid "Thousand separator"
 msgstr "Tausendertrennzeichen"
 

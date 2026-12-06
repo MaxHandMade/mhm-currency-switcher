@@ -4,7 +4,7 @@
  * @package
  */
 
-import { Fragment, useEffect, useState } from '@wordpress/element';
+import { Fragment, useEffect, useRef, useState } from '@wordpress/element';
 import {
 	Button,
 	SelectControl,
@@ -14,6 +14,7 @@ import {
 } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
 import { previewRates } from '../../api/settings';
+import { previewDelay } from '../../lib/display-preview';
 import CurrencyPicker from '../shared/CurrencyPicker';
 import BaseChangeBanner from '../shared/BaseChangeBanner';
 import {
@@ -85,6 +86,9 @@ const ManageCurrencies = ( {
 	// Keyed by currency code. Populated from the server's own preview
 	// response — never computed here.
 	const [ preview, setPreview ] = useState( {} );
+	// True from a change until the server's answer for it lands.
+	const [ previewPending, setPreviewPending ] = useState( false );
+	const lastConfirmedCount = useRef( confirmedCodes.length );
 
 	// 🔴 The samples are computed by the server and never in the browser.
 	// Re-implementing rate → fee → rounding → format in JS would create a
@@ -92,6 +96,12 @@ const ManageCurrencies = ( {
 	// right, and this repository has no React test runner to hold it honest.
 	useEffect( () => {
 		const controller = new AbortController();
+		const delay = previewDelay(
+			lastConfirmedCount.current,
+			confirmedCodes.length
+		);
+		lastConfirmedCount.current = confirmedCodes.length;
+		setPreviewPending( true );
 		const timer = setTimeout( () => {
 			previewRates(
 				{ base_currency: baseCurrency, currencies },
@@ -103,19 +113,27 @@ const ManageCurrencies = ( {
 						byCode[ row.code ] = row;
 					} );
 					setPreview( byCode );
+					setPreviewPending( false );
 				} )
-				.catch( () => {
-					// A superseded or failed preview is not an error the shop
+				.catch( ( error ) => {
+					// A superseded request was aborted by a newer one: that
+					// one will answer, so do not blank the strip meanwhile.
+					if ( error?.name === 'AbortError' ) {
+						return;
+					}
+					// A failed preview is not an error the shop
 					// owner needs to see: the strip simply shows nothing
 					// rather than a number that might be stale.
 					setPreview( {} );
+					setPreviewPending( false );
 				} );
-		}, 400 );
+		}, delay );
 
 		return () => {
 			clearTimeout( timer );
 			controller.abort();
 		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- confirmedCodes only sets the delay.
 	}, [ currencies, baseCurrency ] );
 
 	// Build available currencies for the "add" dropdown.
@@ -923,7 +941,10 @@ const ManageCurrencies = ( {
 													'mhm-currency-switcher'
 												),
 												rowPreview?.sample_from || '—',
-												rowPreview?.sample_to || '—'
+												rowPreview?.sample_to ||
+													( previewPending
+														? '…'
+														: '—' )
 											) }
 								</span>
 								<Button

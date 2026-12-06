@@ -579,6 +579,14 @@
 	margin-top: 6px;
 }
 
+.mhmcs-row-fix .components-button.components-button {
+	/* Labels run long in some languages: wrap inside the rate column. */
+	white-space: normal;
+	height: auto;
+	max-width: 100%;
+	text-align: left;
+}
+
 .mhmcs-row-fix__hint {
 	font-size: 11px;
 	color: var( --mhmcs-text-secondary );
