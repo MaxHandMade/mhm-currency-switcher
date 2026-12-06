@@ -28,12 +28,13 @@
  * that sandbox for a check that isn't about behaviour.
  *
  * 🔴 KNOWN BLIND SPOT — declared, not fixed: this guard extracts only the
- * `tone: '<x>'` object-literal form. ManageCurrencies.jsx:191 assigns a tone
- * through a ternary instead — `const tone = pill && 'warn' === pill.tone ?
- * 'warn' : 'ok';` — and neither branch's string is written as `tone: '…'`,
- * so this scan does not see it. It is covered TODAY only because 'warn' and
- * 'ok' both also appear as `tone:` literals elsewhere in freshness.js
- * (lines 134/138/145 and 153) — a coincidence of the current code, not a
+ * `tone: '<x>'` object-literal form. rowStatus()'s last branch (moved from
+ * ManageCurrencies.jsx into freshness.js in 2.4.1) assigns a tone through a
+ * ternary instead — `tone: 'warn' === pillTone ? 'warn' : 'ok'` — and
+ * neither branch's string directly follows `tone:`, so this scan does not
+ * see them there. It is covered TODAY only because 'warn' and 'ok' both
+ * also appear as `tone:` literals elsewhere in freshness.js — a
+ * coincidence of the current code, not a
  * property this guard enforces. A tone introduced solely through a ternary
  * or any other non-literal expression can still slip past this test.
  */
@@ -118,6 +119,14 @@ describe( 'status tone contract (style.css <-> tone emitters)', () => {
 
 	it( 'found at least one emitted tone: \'<x>\' literal (scan is not blind)', () => {
 		expect( emittedTones.size ).toBeGreaterThan( 0 );
+	} );
+
+	it( 'emits the 2.4.1 `bad` tone (stale base rows) and styles it', () => {
+		// Pinned by name: the generic check below passes vacuously if `bad`
+		// is never emitted, and the base-change row line and header badge are
+		// the only red status this panel has.
+		expect( emittedTones.has( 'bad' ) ).toBe( true );
+		expect( definedTones.has( 'bad' ) ).toBe( true );
 	} );
 
 	it( 'has a CSS rule for every tone the admin app can emit', () => {
