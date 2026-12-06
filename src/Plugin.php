@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use MhmCurrencySwitcher\Admin\BaseChangeNotice;
 use MhmCurrencySwitcher\Admin\RestAPI;
 use MhmCurrencySwitcher\Admin\Settings;
 use MhmCurrencySwitcher\CLI\Commands;
@@ -340,6 +341,9 @@ final class Plugin {
 		if ( is_admin() ) {
 			$admin_settings = new Settings();
 			$admin_settings->init();
+
+			// Says so when the stored rates belong to an old base currency.
+			( new BaseChangeNotice( $store, $converter ) )->init();
 		}
 
 		// ─── Phase 7: Elementor (lazy-load if active) ────────────────
