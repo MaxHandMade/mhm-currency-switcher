@@ -4,7 +4,7 @@ Tags: woocommerce, currency, multi-currency, currency switcher, exchange rate
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.4.0
+Stable tag: 2.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Requires Plugins: woocommerce
@@ -484,7 +484,8 @@ runtime.
 * The currency list now remembers which base currency each rate belongs to, and
   one rate sync runs on its own shortly after the base currency changes.
 * Stores whose base currency changed before a sync ran will see their
-  automatic currencies hidden after updating, until the next sync.
+  automatic currencies hidden after updating, until the next sync or until
+  you press "Sync rates now".
 
 = 2.4.0 =
 * New: a conversion API for other plugins. Four functions, `mhmcs_convert()`,
@@ -921,8 +922,8 @@ runtime.
 = 2.4.1 =
 Currencies whose rates are based on an earlier base currency are now hidden
 until synced or confirmed. If you changed your base currency recently, they
-disappear until the next sync. If you changed it while on 2.4.0, check your
-manually entered rates.
+disappear until the next sync, or until you press "Sync rates now". If you
+changed it while on 2.4.0, check your manually entered rates.
 
 = 2.4.0 =
 Adds a conversion API for other plugins and the `mhmcs_use_fixed_price` filter.
