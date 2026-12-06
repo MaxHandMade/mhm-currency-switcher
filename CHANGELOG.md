@@ -5,6 +5,31 @@ All notable changes to the MHM Currency Switcher plugin will be documented in th
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Base-currency change protection.** When the store's base currency changes (WooCommerce > Settings > General), every currency whose rate is still based on the old base is hidden from visitors until the rate is synced again or confirmed: the switcher does not list it, detection falls back to the base, the symbol stays on the base, and the conversion API reports it as unavailable with the new reason `stale_base` (`ConversionUnavailable::STALE_BASE`). A wrong price is never shown; the currency is simply missing until it is fixed. Existing orders are not affected.
+- **Rate stamps.** Each saved rate now records which base currency it was entered or synced against (`rate.base`), and each sync records the base it ran against. Stamps are written by the server only; a value sent by the browser is dropped. A rate row's effective stamp is derived from its own type, so an automatic row falls back to the last sync's base and a manual row without a stamp is trusted only up to the base the option was last saved with.
+- **One resync after a base change.** The `update_option_woocommerce_currency` hook stamps the old base on rows that have none, then schedules a single `mhmcs_resync_after_base_change` event. It uses its own hook name so the "manual interval" clean-up of `mhmcs_update_rates` cannot delete it, and runs the same path as the recurring sync (automatic rows only when the interval is manual). On multisite the handler reads and writes the blog the change happened on and writes nothing if the plugin has no saved option there. `uninstall.php` removes the new hook.
+- **Admin notice** for users who can `manage_woocommerce`, on every admin screen except the plugin's own panel: the base currency changed, from which code to which, and a "Go to currencies" link. It cannot be dismissed and disappears once nothing is stale. The title keeps the ISO codes as `%1$s → %2$s` so no Turkish suffix has to be attached to a code.
+- **Manage Currencies panel.** A banner at the top says how many currencies are hidden and why, with "Sync rates now" for the automatic rows and an instruction for the manual ones; a red badge in the header; a status line and actions on every stale row ("Try again" when the sync did not return the rate, "This rate is correct for EUR" to confirm a manual rate, "Save first" when the row has unsaved edits); and the preview strip reads "Customer sees: not shown". Once the old base is no longer in the list the panel says so.
+- **New REST route** `POST /mhmcs/v1/currencies/confirm-rate` (`{ code, base, value }`, `manage_woocommerce`): stamps one manual row with the current base. It answers 409 when the base moved, the row is automatic, or the value is not the saved one, and 404 for an unknown currency. `GET` and `POST /currencies`, and the sync routes, now return `stale_base`, `rate_base`, `missed` per row and a `base_change` summary; saving with an outdated base returns 409 "The base currency changed after this page was opened. Reload the page."
+- **Translations** (tr_TR, de_DE, es_ES) for the new strings.
+
+### Changed
+
+- **A currency's usability now includes its base.** `has_usable_rate` (storefront, cart, detection, REST `?currency=`, conversion API) treats a row whose effective base differs from the current one as unusable. Changing a rate's type from Automatic to Manual no longer renews its stamp; typing a different value does.
+- **`mhmcs_can_convert()` answers false and `mhmcs_convert()` / `mhmcs_get_rate()` throw `stale_base`** for such a currency. The reason set was already documented as open.
+- **Preview** uses the stamp of the saved row, never the one sent by the browser.
+
+### Upgrade effect
+
+- A store whose data already says `last_sync.base` equals the current base looks exactly as before.
+- A store whose base currency changed before the update and has not synced since will **hide its automatic currencies immediately after updating**. Those prices were already wrong; they come back at the next sync (the admin notice and the panel banner say so at once, and "Sync rates now" brings them back without waiting).
+- **Manual rates (A2):** if you changed the base currency while running 2.4.0 and a sync has run since, your manual rates cannot be recognised as based on the old base and look current. Check them. There is no migration routine in this version.
+- Two cases remain that the plugin cannot see: a base change made with no currency list ever saved, and a change made while the plugin was inactive or through a database import before any stamp existed. Both are listed under "Known limits" in `readme.txt`.
+
 ## [2.4.0] - 2026-12-05
 
 ### Added

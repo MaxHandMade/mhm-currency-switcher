@@ -154,6 +154,7 @@ Currency codes are trimmed and upper-cased. A code that is not three letters is 
 * `unknown_currency` — the code is not configured, or is not a three-letter code.
 * `disabled` — the currency is configured but not enabled.
 * `no_usable_rate` — the rate is zero or below, or the fee brings the effective rate there.
+* `stale_base` — the rate was entered, or last synced, against an earlier base currency. After the shop's base currency changes, such a rate is not used until it is synced again or confirmed against the new base, because it would give a wrong amount.
 * `not_finite` — the converted amount is infinite or not a number.
 
 The set of reasons is open. A later version may add reasons, so treat a reason you do not know as a plain "cannot convert". The message is English, meant for developers, and contains only a normalised three-letter code, never arbitrary caller input.
@@ -195,7 +196,7 @@ They answer different questions. `mhmcs_can_convert( 'EUR' )` asks "can this sho
 = For developers: what are the conversion API's limits? =
 
 * Multisite: calling the API after `switch_to_blog()` is not supported. The plugin loads the currency list once per request, so it keeps describing the site the request started on.
-* If the shop's base currency is changed in WooCommerce, the API follows the storefront's current rule for the new base. It adds no protection of its own.
+* If the shop's base currency is changed in WooCommerce, the API follows the storefront's current rule for the new base: a currency whose rate is still based on the earlier base is unavailable (`stale_base`) until its rate is synced or confirmed against the new one.
 * The base is the `woocommerce_currency` option read with `get_option()`, so an `option_woocommerce_currency` filter applies. `get_woocommerce_currency()` is the currency being displayed, which on a cacheable page is the base even when the visitor chose another currency.
 
 = For developers: how can another plugin opt a product out of its fixed price? =
@@ -315,6 +316,25 @@ cache does what nearly all of them do and never serves cached pages to logged-in
 users. An edge cache or CDN configured to cache without looking at cookies is the
 exception, and there a logged-in visitor's converted page can be stored and
 served on. If you cache at the edge, confirm it varies on the login cookie.
+
+= If the base currency was changed while the plugin could not notice =
+
+When the shop's base currency changes in WooCommerce, the plugin hides every
+currency whose rate is still based on the old base, until the rate is synced
+again or confirmed, and shows a notice in the admin. It learns of the change in
+two ways: by watching the setting itself, and by comparing each rate with the
+base it was entered or synced against. One case slips through both. If the base
+was changed while the plugin was inactive, or by a database import, and the
+plugin had never saved a currency list before, there is nothing to compare, and
+the rates are treated as current. Check your rates after such a change.
+
+= Manual rates entered before 2.4.1 may look current after a base change =
+
+A manually entered rate has no record of which base currency it was entered
+against unless the plugin saw the base change. If you changed your base currency
+while running 2.4.0 and a rate sync has run since, your manual rates still look
+up to date although they were entered against the old base. Open Manage
+Currencies and check them before relying on them.
 
 == Screenshots ==
 
@@ -452,6 +472,19 @@ minifier or bundler is involved, and no code is generated at install time or at
 runtime.
 
 == Changelog ==
+
+= 2.4.1 =
+* New: when the shop's base currency changes, every currency whose rate is
+  still based on the old base is hidden from visitors until its rate is synced
+  or confirmed, instead of showing wrong prices. A notice appears in the admin,
+  and Manage Currencies shows what is waiting. Manual rates are confirmed with
+  one click ("This rate is correct for ...").
+* New: the conversion API reports such a currency as unavailable, with the
+  reason `stale_base`.
+* The currency list now remembers which base currency each rate belongs to, and
+  one rate sync runs on its own shortly after the base currency changes.
+* Stores whose base currency changed before a sync ran will see their
+  automatic currencies hidden after updating, until the next sync.
 
 = 2.4.0 =
 * New: a conversion API for other plugins. Four functions, `mhmcs_convert()`,
@@ -884,6 +917,12 @@ runtime.
   development builds are not carried over.
 
 == Upgrade Notice ==
+
+= 2.4.1 =
+Currencies whose rates are based on an earlier base currency are now hidden
+until synced or confirmed. If you changed your base currency recently, they
+disappear until the next sync. If you changed it while on 2.4.0, check your
+manually entered rates.
 
 = 2.4.0 =
 Adds a conversion API for other plugins and the `mhmcs_use_fixed_price` filter.
