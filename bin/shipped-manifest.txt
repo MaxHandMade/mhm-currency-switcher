@@ -304,12 +304,15 @@ languages/mhm-currency-switcher-tr_TR.mo
 languages/mhm-currency-switcher.pot
 mhm-currency-switcher.php
 readme.txt
+src/Admin/BaseChangeNotice.php
 src/Admin/PreviewRenderer.php
 src/Admin/RestAPI.php
 src/Admin/Settings.php
 src/Api/ConversionUnavailable.php
 src/Api/functions.php
 src/CLI/Commands.php
+src/Core/BaseChangeStatus.php
+src/Core/BaseChangeWatcher.php
 src/Core/BasePriceResolver.php
 src/Core/CacheCompatDiagnostic.php
 src/Core/ConversionContext.php
