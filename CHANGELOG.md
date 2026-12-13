@@ -5,7 +5,7 @@ All notable changes to the MHM Currency Switcher plugin will be documented in th
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.4.1] - 2026-12-06
+## [2.4.1] - 2026-12-13
 
 ### Added
 
@@ -29,6 +29,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A store whose base currency changed before the update and has not synced since will **hide its automatic currencies immediately after updating**. Those prices were already wrong; they come back at the next sync (the admin notice and the panel banner say so at once, and "Sync rates now" brings them back without waiting).
 - **Manual rates:** if you changed the base currency while running 2.4.0 and a sync has run since, your manual rates cannot be recognised as based on the old base and look current. Check them. There is no migration routine in this version.
 - Two cases remain that the plugin cannot see: a base change made with no currency list ever saved, and a change made while the plugin was inactive or through a database import before any stamp existed. Both are listed under "Known limits" in `readme.txt`.
+
+### Compatibility
+
+- **Tested up to: WordPress 7.2.** The automated suite ran against WordPress 7.2.0 with WooCommerce 11.3.2 (PHP 8.2, with and without HPOS, and PHP 8.4) and passed, with the same test and assertion counts as on WordPress 7.1.5.
 
 ## [2.4.0] - 2026-12-05
 
