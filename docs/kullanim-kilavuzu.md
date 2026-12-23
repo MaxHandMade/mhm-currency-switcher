@@ -55,7 +55,7 @@ Eklenti ilk etkinleştirildiğinde:
 - Konum algılama **kapalı** olarak gelir (2.2.0'dan itibaren). Ziyaretçinin ülkesini IP'sinden çözmek bir veri işleme kararıdır; bu yüzden bilerek açmanız beklenir.
 - Dönüştürücü görünümü şu varsayılanlarla gelir: bayrak **açık**, simge **açık**, kod **açık**, para birimi adı **kapalı**, boyut **Orta**.
 
-> **Not:** Ana para biriminiz (base currency) her zaman WooCommerce ayarlarından okunur. Değiştirmek için **WooCommerce > Ayarlar > Genel > Para birimi seçenekleri** bölümüne gidin. Ana para birimini eklentinin para birimi listesine ekleyemezsiniz — o zaten çevirinin çıkış noktasıdır.
+> **Not:** Temel para biriminiz (base currency) her zaman WooCommerce ayarlarından okunur. Değiştirmek için **WooCommerce > Ayarlar > Genel > Para birimi seçenekleri** bölümüne gidin. Temel para birimini eklentinin para birimi listesine ekleyemezsiniz — o zaten çevirinin çıkış noktasıdır.
 
 ### Yönetim Sekmeleri
 
@@ -89,12 +89,12 @@ Mağazanızda kullanılacak para birimlerini burada yapılandırırsınız.
 | **Sıra** | Yukarı/aşağı okları ile listedeki sırayı değiştirir |
 | **İşlemler** | Para birimini listeden kaldırır |
 
-Sıralama, dönüştürücü açılır menüsündeki görüntülenme sırasını belirler. Ana para birimi her zaman listenin en başında yer alır.
+Sıralama, dönüştürücü açılır menüsündeki görüntülenme sırasını belirler. Temel para birimi her zaman listenin en başında yer alır.
 
 ### Yeni Para Birimi Ekleme
 
 1. **+ Yeni Para Birimi** düğmesine tıklayın
-2. Açılır listeden istediğiniz para birimini seçin (ana para birimi ve zaten ekli olanlar listede çıkmaz)
+2. Açılır listeden istediğiniz para birimini seçin (temel para birimi ve zaten ekli olanlar listede çıkmaz)
 3. **Ekle** düğmesine tıklayın
 4. Kur, komisyon ve yuvarlama ayarlarını yapın
 5. **Değişiklikleri Kaydet** düğmesine tıklayın
@@ -219,7 +219,7 @@ Bu sekmede iki ayar bulunur.
 1. **CloudFlare (birincil):** Siteniz CloudFlare arkasındaysa ülke kodu `CF-IPCountry` başlığından okunur. Ek yapılandırma gerektirmez ve çok hızlıdır. Bilinmeyen ülke ve Tor çıkış düğümü kodları yok sayılır.
 2. **Yerel MaxMind veritabanı:** CloudFlare başlığı yoksa WooCommerce'in **sunucunuzda duran** MaxMind GeoIP veritabanı dosyası sorgulanır. Bunun için **WooCommerce > Ayarlar > Entegrasyon > MaxMind Geolocation** bölümünden ücretsiz bir lisans anahtarı girilmiş olması gerekir.
 
-**İkisi de yoksa ne olur:** Algılama sonuç bulamaz ve ziyaretçi, kendisi bir seçim yapana kadar ana para birimini görür. Üçüncü bir yere sorulmaz.
+**İkisi de yoksa ne olur:** Algılama sonuç bulamaz ve ziyaretçi, kendisi bir seçim yapana kadar temel para birimini görür. Üçüncü bir yere sorulmaz.
 
 > 🔴 **2.2.0'da değişti.** Önceki sürümler WooCommerce'in `geolocate_ip()` çağrısını varsayılan argümanlarla yapıyordu; bu, MaxMind veritabanı olmayan mağazalarda WooCommerce'in **uzak bir servise** başvurmasına ve **her yeni ziyaretçinin IP adresinin dışarı gönderilmesine** yol açıyordu. 2.2.0 bu yedeği kapatır — WooCommerce çekirdeğinin vitrinde kendi yaptığı gibi. Eğer geriye dönük olarak sitenizde `_transient_geoip_*` kayıtları biriktiyse, bunlar bir günlük ömürleri dolunca kendiliğinden silinir ve yenisi yazılmaz.
 
@@ -229,7 +229,7 @@ Bu sekmede iki ayar bulunur.
 |--------|----------------|----------------------|-------|
 | CloudFlare başlığı | Yok | Site CloudFlare arkasında olmalı | En hızlı |
 | Yerel MaxMind veritabanı | Yok | Ücretsiz GeoLite2 lisans anahtarı | Hızlı |
-| İkisi de yoksa | Yok | — | Algılama çalışmaz, ana para birimi gösterilir |
+| İkisi de yoksa | Yok | — | Algılama çalışmaz, temel para birimi gösterilir |
 
 **MaxMind veritabanı nasıl kurulur (ücretsiz):**
 
@@ -240,13 +240,13 @@ Bu sekmede iki ayar bulunur.
 
 > **Not:** **WooCommerce > Ayarlar > Genel > Varsayılan müşteri konumu** ayarını değiştirmenize gerek yoktur. Bu eklenti `WC_Geolocation` API'sini doğrudan çağırır ve o ayardan bağımsız çalışır.
 
-**Kurulumun işe yaradığını nasıl doğrularsınız:** En basit yol, mağazayı farklı bir ülkeden (veya VPN ile) açıp para biriminin değişip değişmediğine bakmaktır. Veritabanı kurulu değilse algılama sessizce sonuç bulamaz — bir hata görmezsiniz, yalnızca ana para birimi gösterilir.
+**Kurulumun işe yaradığını nasıl doğrularsınız:** En basit yol, mağazayı farklı bir ülkeden (veya VPN ile) açıp para biriminin değişip değişmediğine bakmaktır. Veritabanı kurulu değilse algılama sessizce sonuç bulamaz — bir hata görmezsiniz, yalnızca temel para birimi gösterilir.
 
 **Nasıl çalışır:**
 
 1. Ziyaretçide henüz para birimi çerezi yoksa konum algılama devreye girer
 2. Bulunan ülke koduna karşılık gelen para birimi belirlenir
-3. Bu para birimi mağazanızda **etkin** değilse algılama sonuçsuz sayılır ve ana para birimi kullanılır
+3. Bu para birimi mağazanızda **etkin** değilse algılama sonuçsuz sayılır ve temel para birimi kullanılır
 4. Başarılı algılamada çerez yazılır — böylece sonraki sayfalarda tespit yeniden çalışmaz
 5. Ziyaretçi dönüştürücüden başka bir para birimi seçerse tercihi çereze kaydedilir ve konum algılamanın önüne geçer
 
@@ -321,7 +321,7 @@ Ziyaretçilerin para birimi seçmesini sağlayan açılır menü.
 **Nasıl çalışır:**
 
 1. Ziyaretçi açılır menüye tıklar
-2. Ana para birimi ve tüm etkin para birimleri listelenir
+2. Temel para birimi ve tüm etkin para birimleri listelenir
 3. Bir para birimi seçildiğinde 30 günlük çerez yazılır
 4. Sayfa yenilenir ve tüm fiyatlar seçilen para biriminde gösterilir
 
@@ -346,7 +346,7 @@ Bir fiyatı aynı anda birden fazla para biriminde gösterir.
 | `price` | `29.99` | Ürün yerine doğrudan bir tutar çevirir |
 | `show_flags` | `true` / `false` | Bayrak simgelerini açar/kapatır. Verilmezse ayarlardaki tercih geçerlidir. |
 
-Ana para birimi, `currencies` listesine yazılsa bile çıktıdan elenir — zaten sayfadaki asıl fiyat odur.
+Temel para birimi, `currencies` listesine yazılsa bile çıktıdan elenir — zaten sayfadaki asıl fiyat odur.
 
 **Kullanım örnekleri:**
 
@@ -464,7 +464,7 @@ Success: Rate retrieved for EUR.
 wp mhmcs cache-flush
 ```
 
-Ana para birimi için önbelleğe alınmış kurları siler. Sonraki senkronizasyon değerleri yeniden API'den çeker.
+Temel para birimi için önbelleğe alınmış kurları siler. Sonraki senkronizasyon değerleri yeniden API'den çeker.
 
 ### Para birimlerini listele
 
@@ -508,10 +508,10 @@ Eklenti, ziyaretçinin hangi para birimini göreceğini şu sırayla belirler:
 1. Çerez                 ← En yüksek öncelik
 2. URL parametresi
 3. Konum algılama        ← Yalnızca Gelişmiş sekmesinden açıksa
-4. Ana para birimi       ← Varsayılan
+4. Temel para birimi       ← Varsayılan
 ```
 
-Hangi adımdan gelirse gelsin, bulunan kod **ana para birimi** veya **etkin bir para birimi** değilse yok sayılır ve sıradaki adıma geçilir.
+Hangi adımdan gelirse gelsin, bulunan kod **temel para birimi** veya **etkin bir para birimi** değilse yok sayılır ve sıradaki adıma geçilir.
 
 ### 1. Çerez
 
@@ -541,9 +541,9 @@ Kampanya bağlantıları ve dış yönlendirmeler için kullanışlıdır. Bu pa
 
 **Gelişmiş** sekmesinden açıldıysa devreye girer. Ayrıntılar için [Gelişmiş Ayarlar](#4-gelişmiş-ayarlar) bölümüne bakın.
 
-### 4. Ana Para Birimi
+### 4. Temel Para Birimi
 
-Yukarıdakilerin hiçbiri sonuç vermezse WooCommerce'te tanımlı ana para birimi kullanılır.
+Yukarıdakilerin hiçbiri sonuç vermezse WooCommerce'te tanımlı temel para birimi kullanılır.
 
 ---
 
@@ -573,7 +573,7 @@ Yukarıdakilerin hiçbiri sonuç vermezse WooCommerce'te tanımlı ana para biri
 
 ### Pratik Örnek
 
-Ana para birimi TRY, ürün fiyatı 500 TRY:
+Temel para birimi TRY, ürün fiyatı 500 TRY:
 
 | Para Birimi | Ham Kur | Komisyon | Efektif Kur | Çevrilmiş Fiyat |
 |------------|---------|----------|-------------|-----------------|
@@ -608,7 +608,7 @@ Her para birimi kendi biçimlendirme ayarlarıyla gösterilir. Bu değerler para
 
 ## 12. Dönüştürülen Fiyatlar
 
-Ziyaretçi ana para birimi dışında bir para birimi seçtiğinde şunlar çevrilir:
+Ziyaretçi temel para birimi dışında bir para birimi seçtiğinde şunlar çevrilir:
 
 | Alan | Durum |
 |------|-------|
@@ -627,7 +627,7 @@ Ziyaretçi ana para birimi dışında bir para birimi seçtiğinde şunlar çevr
 
 ### Siparişler
 
-Sipariş oluşturulurken müşterinin kullandığı para birimi, o anki kur ve ana para birimi siparişe kaydedilir. Sipariş yönetiminde ve sipariş e-postalarında tutarlar müşterinin ödediği para birimiyle gösterilir. Eklenti daha önce oluşturulmuş siparişlerin kayıtlı tutarlarını değiştirmez; eklenti kurulmadan önce alınan siparişler olduğu gibi kalır.
+Sipariş oluşturulurken müşterinin kullandığı para birimi, o anki kur ve temel para birimi siparişe kaydedilir. Sipariş yönetiminde ve sipariş e-postalarında tutarlar müşterinin ödediği para birimiyle gösterilir. Eklenti daha önce oluşturulmuş siparişlerin kayıtlı tutarlarını değiştirmez; eklenti kurulmadan önce alınan siparişler olduğu gibi kalır.
 
 ---
 
@@ -748,7 +748,7 @@ Görünümü temanızın stil dosyasından veya **Görünüm > Özelleştir > Ek
 |--------|----------|----------|
 | GET | `/settings` | Eklenti ayarlarını getirir |
 | POST | `/settings` | Eklenti ayarlarını kaydeder |
-| GET | `/currencies` | Ana para birimini ve yapılandırılmış para birimlerini getirir |
+| GET | `/currencies` | Temel para birimini ve yapılandırılmış para birimlerini getirir |
 | POST | `/currencies` | Para birimlerini kaydeder |
 | POST | `/rates/sync` | Kurları kaynaktan çekip günceller |
 | GET | `/rates/preview` | Her para birimi için ham ve efektif kuru döndürür |
@@ -797,7 +797,7 @@ Evet. Ürün düzenleme ekranındaki **Para Birimi Fiyatları** sekmesini kullan
 
 ### Siparişler hangi para biriminde kaydedilir?
 
-Müşterinin sipariş sırasında kullandığı para biriminde. Siparişe para birimi kodu, uygulanan kur ve mağazanın ana para birimi birlikte kaydedilir.
+Müşterinin sipariş sırasında kullandığı para biriminde. Siparişe para birimi kodu, uygulanan kur ve mağazanın temel para birimi birlikte kaydedilir.
 
 ### WooCommerce HPOS ile uyumlu mu?
 
