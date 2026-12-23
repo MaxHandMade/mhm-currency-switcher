@@ -7,7 +7,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T21:49:59+00:00\n"
+"POT-Creation-Date: 2026-12-23T21:53:11+00:00\n"
 "PO-Revision-Date: 2026-09-18T12:00:00+00:00\n"
 "Language: tr_TR\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -109,7 +109,7 @@ msgstr "İptal"
 
 #: admin-app/src/components/tabs/ManageCurrencies.jsx:397
 msgid "Base currency:"
-msgstr "Ana para birimi:"
+msgstr "Temel para birimi:"
 
 #: admin-app/src/components/tabs/ManageCurrencies.jsx:401
 msgid "Set in WooCommerce > Settings > General"
@@ -427,21 +427,21 @@ msgstr "Ön Bellek Uyumluluğu"
 
 #: admin-app/src/components/tabs/AdvancedSettings.jsx:226
 msgid "Cache pages in the base currency"
-msgstr "Sayfaları ana para biriminde ön belleğe al"
+msgstr "Sayfaları temel para biriminde ön belleğe al"
 
 #: admin-app/src/components/tabs/AdvancedSettings.jsx:230
 msgid "Pages are cached in the store base currency and displayed prices are converted in the browser, so page caching plugins work without any configuration. Cart, checkout and order totals are always converted on the server. Turning this off makes the storefront convert prices on the server again, which caches badly. It does not restore the 1.0.0 behaviour exactly: the admin, REST API and scheduled-task fixes stay active either way."
-msgstr "Sayfalar mağazanın ana para biriminde ön belleğe alınır ve görünen fiyatlar tarayıcıda dönüştürülür; böylece sayfa ön bellekleme eklentileri hiçbir yapılandırma gerektirmeden çalışır. Sepet, ödeme ve sipariş toplamları her zaman sunucuda dönüştürülür. Bunu kapatırsanız mağaza vitrini fiyatları yeniden sunucuda dönüştürür; bu da ön bellekleme ile iyi çalışmaz. Bu, 1.0.0 davranışını birebir geri getirmez: yönetim paneli, REST API ve zamanlanmış görev düzeltmeleri her iki durumda da etkin kalır."
+msgstr "Sayfalar mağazanın temel para biriminde ön belleğe alınır ve görünen fiyatlar tarayıcıda dönüştürülür; böylece sayfa ön bellekleme eklentileri hiçbir yapılandırma gerektirmeden çalışır. Sepet, ödeme ve sipariş toplamları her zaman sunucuda dönüştürülür. Bunu kapatırsanız mağaza vitrini fiyatları yeniden sunucuda dönüştürür; bu da ön bellekleme ile iyi çalışmaz. Bu, 1.0.0 davranışını birebir geri getirmez: yönetim paneli, REST API ve zamanlanmış görev düzeltmeleri her iki durumda da etkin kalır."
 
 #: src/Core/CacheCompatDiagnostic.php:761
 msgid "MHM Currency Switcher: the mini-cart is stuck in your base currency."
-msgstr "MHM Currency Switcher: mini sepet ana para biriminde takılı kaldı."
+msgstr "MHM Currency Switcher: mini sepet temel para biriminde takılı kaldı."
 
 #. translators: 1: the request path where the problem was detected, 2: the script handle that is missing.
 #: src/Core/CacheCompatDiagnostic.php:767
 #, php-format
 msgid "On %1$s a mini-cart was rendered on a page that gets cached, but WooCommerce's %2$s script was not loaded. That script is what fetches the mini-cart again through the server, which is where the conversion happens — so without it the rest of the page converts and the mini-cart total stays in your base currency. Themes and optimisation plugins commonly remove this script for speed."
-msgstr "%1$s adresinde, ön belleğe alınan bir sayfada mini sepet işlendi ama WooCommerce'in %2$s betiği yüklenmedi. Mini sepeti sunucu üzerinden yeniden çeken betik odur ve dönüşüm de orada olur — o olmadan sayfanın geri kalanı dönüşür, mini sepet toplamı ana para biriminde kalır. Temalar ve hızlandırma eklentileri bu betiği sıklıkla kaldırır."
+msgstr "%1$s adresinde, ön belleğe alınan bir sayfada mini sepet işlendi ama WooCommerce'in %2$s betiği yüklenmedi. Mini sepeti sunucu üzerinden yeniden çeken betik odur ve dönüşüm de orada olur — o olmadan sayfanın geri kalanı dönüşür, mini sepet toplamı temel para biriminde kalır. Temalar ve hızlandırma eklentileri bu betiği sıklıkla kaldırır."
 
 #. translators: %s: currency code, for example EUR.
 #: admin-app/src/components/tabs/ManageCurrencies.jsx:477
@@ -851,7 +851,7 @@ msgstr "Henüz kayıtlı eşitleme yok"
 
 #: admin-app/src/lib/freshness.js:206
 msgid "The store's base currency changed since the last sync — rates need re-syncing."
-msgstr "Mağazanın ana para birimi son eşitlemeden bu yana değişti — kurların yeniden eşitlenmesi gerekiyor."
+msgstr "Mağazanın temel para birimi son eşitlemeden bu yana değişti — kurların yeniden eşitlenmesi gerekiyor."
 
 #. translators: %s: a human-readable interval, for example "3 days".
 #: admin-app/src/lib/freshness.js:215
@@ -936,7 +936,7 @@ msgstr "Geçersiz ön izleme verisi."
 
 #: src/Admin/RestAPI.php:1016
 msgid "The submitted base currency is not the shop base currency."
-msgstr "Gönderilen ana para birimi mağazanın ana para birimi değil."
+msgstr "Gönderilen temel para birimi mağazanın temel para birimi değil."
 
 #. translators: %s: currency code, for example TRY.
 #: admin-app/src/App.jsx:158
@@ -1068,7 +1068,7 @@ msgstr "Şu anda erteleyecek bir şey yok."
 
 #: admin-app/src/components/tabs/AdvancedSettings.jsx:131
 msgid "Needs either CloudFlare or a MaxMind database in WooCommerce. With neither, detection finds nothing and visitors keep the base currency. Visitor IP addresses never leave your server."
-msgstr "CloudFlare ya da WooCommerce'te kurulu bir MaxMind veritabanı gerekir. İkisi de yoksa algılama sonuç bulamaz ve ziyaretçiler ana para birimini görür. Ziyaretçi IP adresleri sunucunuzdan dışarı çıkmaz."
+msgstr "CloudFlare ya da WooCommerce'te kurulu bir MaxMind veritabanı gerekir. İkisi de yoksa algılama sonuç bulamaz ve ziyaretçiler temel para birimini görür. Ziyaretçi IP adresleri sunucunuzdan dışarı çıkmaz."
 
 #: src/Core/CacheCompatDiagnostic.php:774
 msgid "Either let that script load again, or remove the mini-cart from cached pages. This notice clears itself once that same page renders for a logged-out visitor without the problem, or when cache compatibility is switched off."
