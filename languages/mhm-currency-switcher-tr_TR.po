@@ -1,13 +1,13 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: MHM Currency Switcher 2.4.0\n"
+"Project-Id-Version: MHM Currency Switcher 2.4.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mhm-currency-switcher\n"
 "Last-Translator: MaxHandMade <info@maxhandmade.com>\n"
 "Language-Team: Turkish <info@maxhandmade.com>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-06T09:59:41+00:00\n"
+"POT-Creation-Date: 2026-12-23T21:49:59+00:00\n"
 "PO-Revision-Date: 2026-09-18T12:00:00+00:00\n"
 "Language: tr_TR\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -44,7 +44,7 @@ msgstr "Para birimi değiştirici"
 #: src/Frontend/NavMenu.php:119
 #: src/Frontend/Switcher.php:228
 #: admin-app/src/components/shared/CurrencyPicker.jsx:232
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:319
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:324
 msgid "Currency"
 msgstr "Para Birimi"
 
@@ -73,7 +73,7 @@ msgstr "Yapılandırılmış para birimi yok. MHM Currency Switcher ayarlarında
 
 #: src/Integration/WooCommerce/ProductPricing.php:167
 #: src/Integration/WooCommerce/ProductPricing.php:249
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:544
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:549
 msgid "Auto"
 msgstr "Otomatik"
 
@@ -82,89 +82,89 @@ msgid "Fixed Currency Prices"
 msgstr "Sabit Para Birimi Fiyatları"
 
 #: src/Integration/Elementor/PriceDisplayWidget.php:84
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:337
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:342
 msgid "Currencies"
 msgstr "Para Birimleri"
 
 #: admin-app/src/components/shared/BaseChangeBanner.jsx:51
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:356
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:361
 msgid "Syncing…"
 msgstr "Eşitleniyor…"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:359
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:364
 msgid "Sync Rates"
 msgstr "Kurları eşitle"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:366
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:371
 msgid "+ New Currency"
 msgstr "+ Yeni para birimi"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:380
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:385
 msgid "Add"
 msgstr "Ekle"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:386
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:391
 msgid "Cancel"
 msgstr "İptal"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:392
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:397
 msgid "Base currency:"
 msgstr "Ana para birimi:"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:396
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:401
 msgid "Set in WooCommerce > Settings > General"
 msgstr "WooCommerce > Ayarlar > Genel bölümünde ayarlanır"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:318
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:323
 msgid "Enabled"
 msgstr "Etkin"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:320
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:325
 msgid "Rate"
 msgstr "Kur"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:321
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:326
 msgid "Fee"
 msgstr "Komisyon"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:323
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:328
 msgid "Order"
 msgstr "Sıra"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:324
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:329
 msgid "Actions"
 msgstr "İşlemler"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:431
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:436
 msgid "No currencies configured. Click \"+ New Currency\" to add one."
 msgstr "Yapılandırılmış para birimi yok. Eklemek için \"+ Yeni para birimi\" düğmesine tıklayın."
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:551
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:556
 msgid "Manual"
 msgstr "Manuel"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:689
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:769
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:694
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:774
 msgid "None"
 msgstr "Yok"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:696
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:701
 msgid "Percent"
 msgstr "Yüzde"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:703
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:708
 msgid "Fixed"
 msgstr "Sabit"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:876
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:881
 msgid "Move up"
 msgstr "Yukarı taşı"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:888
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:893
 msgid "Move down"
 msgstr "Aşağı taşı"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:912
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:917
 msgid "Remove"
 msgstr "Kaldır"
 
@@ -367,23 +367,23 @@ msgstr "Stil"
 msgid "Text Color"
 msgstr "Metin Rengi"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:322
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:327
 msgid "Rounding"
 msgstr "Yuvarlama"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:776
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:781
 msgid "Nearest"
 msgstr "En yakına"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:783
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:788
 msgid "Round up"
 msgstr "Yukarı yuvarla"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:790
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:795
 msgid "Round down"
 msgstr "Aşağı yuvarla"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:847
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:852
 msgid "Subtract"
 msgstr "Çıkar"
 
@@ -444,43 +444,43 @@ msgid "On %1$s a mini-cart was rendered on a page that gets cached, but WooComme
 msgstr "%1$s adresinde, ön belleğe alınan bir sayfada mini sepet işlendi ama WooCommerce'in %2$s betiği yüklenmedi. Mini sepeti sunucu üzerinden yeniden çeken betik odur ve dönüşüm de orada olur — o olmadan sayfanın geri kalanı dönüşür, mini sepet toplamı ana para biriminde kalır. Temalar ve hızlandırma eklentileri bu betiği sıklıkla kaldırır."
 
 #. translators: %s: currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:472
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:477
 #, js-format
 msgid "Enable %s"
 msgstr "%s para birimini etkinleştir"
 
 #. translators: %s: currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:532
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:537
 #, js-format
 msgid "Rate type for %s"
 msgstr "%s için kur türü"
 
 #. translators: %s: currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:572
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:577
 #, js-format
 msgid "Exchange rate for %s"
 msgstr "%s için döviz kuru"
 
 #. translators: %s: currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:677
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:682
 #, js-format
 msgid "Fee type for %s"
 msgstr "%s için komisyon türü"
 
 #. translators: %s: currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:725
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:730
 #, js-format
 msgid "Fee amount for %s"
 msgstr "%s için komisyon tutarı"
 
 #. translators: %s: currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:756
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:761
 #, js-format
 msgid "Rounding mode for %s"
 msgstr "%s için yuvarlama kipi"
 
 #. translators: %s: currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:813
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:818
 #, js-format
 msgid "Rounding step for %s"
 msgstr "%s için yuvarlama adımı"
@@ -490,7 +490,7 @@ msgid "Search currencies"
 msgstr "Para birimlerinde ara"
 
 #. translators: %s: currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:840
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:845
 #, js-format
 msgid "Subtract for %s"
 msgstr "%s için çıkarılacak tutar"
@@ -784,64 +784,64 @@ msgid "rate saved, no sync recorded"
 msgstr "kur kaydedildi, eşitleme kaydı yok"
 
 #. translators: 1: an amount in the store's currency, for example "100,00 $". 2: the same amount converted, for example "3.518,99 ₺".
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:934
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:939
 #, js-format
 msgid "Customer sees: %1$s → %2$s"
 msgstr "Müşteri şunu görür: %1$s → %2$s"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:952
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:960
 msgid "Close"
 msgstr "Kapat"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:953
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:961
 msgid "Edit format"
 msgstr "Biçimi düzenle"
 
 #. translators: %s: currency code, for example TRY.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:965
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:973
 #, js-format
 msgid "Number format for %s"
 msgstr "%s için sayı biçimi"
 
 #. translators: %s: the store's own base-currency amount, in the store's own format, for example "100,00 $".
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:975
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:983
 #, js-format
 msgid "Store setting: %s"
 msgstr "Mağaza ayarı: %s"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:986
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:994
 msgid "Symbol"
 msgstr "Sembol"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:1004
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1012
 msgid "Position"
 msgstr "Konum"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:1014
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1022
 msgid "Left"
 msgstr "Sol"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:1021
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1029
 msgid "Right"
 msgstr "Sağ"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:1028
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1036
 msgid "Left, with space"
 msgstr "Sol, boşluklu"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:1035
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1043
 msgid "Right, with space"
 msgstr "Sağ, boşluklu"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:1056
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1064
 msgid "Decimals"
 msgstr "Ondalık basamak"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:1075
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1083
 msgid "Decimal separator"
 msgstr "Ondalık ayırıcı"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:1094
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1102
 msgid "Thousand separator"
 msgstr "Binlik ayırıcı"
 
@@ -1086,23 +1086,23 @@ msgstr "İngilizce, Türkçe, Almanca ve İspanyolca."
 #: src/Admin/BaseChangeNotice.php:143
 #, php-format
 msgid "MHM Currency Switcher: the store's base currency changed: %1$s → %2$s"
-msgstr "MHM Currency Switcher: mağazanın ana para birimi değişti: %1$s → %2$s"
+msgstr "MHM Currency Switcher: mağazanın temel para birimi değiştirildi: %1$s → %2$s"
 
 #. translators: %s: the new base currency code.
 #: src/Admin/BaseChangeNotice.php:152
 #, php-format
 msgid "MHM Currency Switcher: the store's base currency changed to %s"
-msgstr "MHM Currency Switcher: mağazanın yeni ana para birimi: %s"
+msgstr "MHM Currency Switcher: mağazanın temel para birimi %s olarak değiştirildi"
 
 #. translators: 1: the previous base currency code, or a phrase meaning "the previous base currency" when the code is not known, 2: the new base currency code.
 #: src/Admin/BaseChangeNotice.php:165
 #, php-format
 msgid "Your rates are still based on %1$s. To avoid showing wrong prices, the other currencies are not shown in the store until their rates are based on %2$s. Visitors see prices in %2$s."
-msgstr "Kurlarınız hâlâ %1$s baz alınarak hesaplanmış. Yanlış fiyat göstermemek için diğer para birimleri, kurları %2$s baz alınarak güncellenene kadar mağazada gösterilmez. Ziyaretçiler fiyatları %2$s cinsinden görür."
+msgstr "Kurlarınız hâlâ %1$s temel alınarak hesaplanıyor. Yanlış fiyatların gösterilmesini önlemek için diğer para birimleri, kurları %2$s temel alınarak hesaplanana kadar mağazada gösterilmez. Ziyaretçiler fiyatları %2$s cinsinden görür."
 
 #: src/Admin/BaseChangeNotice.php:166
 msgid "the previous base currency"
-msgstr "önceki ana para birimi"
+msgstr "önceki temel para birimi"
 
 #: src/Admin/BaseChangeNotice.php:174
 msgid "Go to currencies"
@@ -1110,7 +1110,7 @@ msgstr "Para birimlerine git"
 
 #: src/Admin/RestAPI.php:688
 msgid "The base currency changed after this page was opened. Reload the page."
-msgstr "Ana para birimi bu sayfa açıldıktan sonra değişti. Sayfayı yenileyin."
+msgstr "Bu sayfa açıldıktan sonra temel para birimi değişti. Sayfayı yeniden yükleyin."
 
 #: src/Admin/RestAPI.php:796
 msgid "This currency is not configured."
@@ -1118,7 +1118,7 @@ msgstr "Bu para birimi yapılandırılmamış."
 
 #: src/Admin/RestAPI.php:805
 msgid "Automatic rates are updated by syncing."
-msgstr "Otomatik kurlar eşitlemeyle güncellenir."
+msgstr "Otomatik kurlar eşitlenerek güncellenir."
 
 #: src/Admin/RestAPI.php:814
 msgid "This currency has no rate yet."
@@ -1126,95 +1126,95 @@ msgstr "Bu para biriminin henüz kuru yok."
 
 #: src/Admin/RestAPI.php:823
 msgid "This rate has not been saved, or someone else changed it. Save first."
-msgstr "Bu kur kaydedilmedi ya da başka biri değiştirdi. Önce kaydedin."
+msgstr "Bu kur kaydedilmedi veya başka biri değiştirdi. Önce kaydedin."
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:607
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:612
 msgid "Try again"
-msgstr "Yeniden dene"
+msgstr "Yeniden deneyin"
 
 #. translators: %s: the store's base currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:615
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:620
 #, js-format
 msgid "or set the type to Manual and enter it against %s"
-msgstr "ya da türü Manuel yapıp kuru %s baz alınarak girin"
+msgstr "veya türü Manuel olarak ayarlayıp %s karşılığında girin"
 
 #. translators: %s: the store's base currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:641
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:646
 #, js-format
 msgid "This rate is correct for %s"
-msgstr "Bu kur doğru (%s baz alınarak)"
+msgstr "Bu kur %s için doğrudur"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:649
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:654
 msgid "or type a new rate and save"
-msgstr "ya da yeni bir kur yazıp kaydedin"
+msgstr "veya yeni bir kur yazıp kaydedin"
 
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:659
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:664
 msgid "Save first"
 msgstr "Önce kaydedin"
 
 #. translators: %s: the store's base currency code, for example EUR.
-#: admin-app/src/components/tabs/ManageCurrencies.jsx:926
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:931
 #, js-format
 msgid "Customer sees: not shown — this currency is hidden until its rate is based on %s"
-msgstr "Müşteri şunu görür: gösterilmiyor — bu para birimi, kuru %s baz alınarak güncellenene kadar gizli"
+msgstr "Müşterinin gördüğü: gösterilmiyor — bu para birimi kuru %s temel alınana kadar gizlidir"
 
 #. translators: 1: number of currencies. 2: the old base currency code, for example USD.
 #: admin-app/src/lib/freshness.js:169
 #, js-format
 msgid "%1$d currency is based on the old base currency (%2$s) — hidden"
 msgid_plural "%1$d currencies are based on the old base currency (%2$s) — hidden"
-msgstr[0] "%1$d para birimi eski ana para birimine göre (%2$s) — gizli"
-msgstr[1] "%1$d para birimi eski ana para birimine göre (%2$s) — gizli"
+msgstr[0] "%1$d para birimi eski temel para birimini (%2$s) temel alıyor — gizli"
+msgstr[1] "%1$d para birimi eski temel para birimini (%2$s) temel alıyor — gizli"
 
 #. translators: %d: number of currencies.
 #: admin-app/src/lib/freshness.js:180
 #, js-format
 msgid "%d currency is based on an earlier base currency — hidden"
 msgid_plural "%d currencies are based on an earlier base currency — hidden"
-msgstr[0] "%d para birimi eski bir ana para birimine göre — gizli"
-msgstr[1] "%d para birimi eski bir ana para birimine göre — gizli"
+msgstr[0] "%d para birimi daha önceki bir temel para birimini temel alıyor — gizli"
+msgstr[1] "%d para birimi daha önceki bir temel para birimini temel alıyor — gizli"
 
 #. translators: %s: the base currency code the rate was entered against, for example USD.
 #: admin-app/src/lib/freshness.js:448
 #, js-format
 msgid "Entered manually · based on %s"
-msgstr "Manuel girildi · baz: %s"
+msgstr "Manuel girildi · %s temel alınarak"
 
 #. translators: %s: the base currency code the rate is based on, for example USD.
 #: admin-app/src/lib/freshness.js:465
 #, js-format
 msgid "Sync did not return this rate · based on %s"
-msgstr "Eşitleme bu kuru getirmedi · baz: %s"
+msgstr "Eşitleme bu kuru döndürmedi · %s temel alınarak"
 
 #. translators: %s: the base currency code the rate is based on, for example USD.
 #: admin-app/src/lib/freshness.js:481
 #, js-format
 msgid "Waiting for the next sync · based on %s"
-msgstr "Sonraki eşitleme bekleniyor · baz: %s"
+msgstr "Sonraki eşitleme bekleniyor · %s temel alınarak"
 
 #. translators: %s: the old base currency code, for example USD.
 #: admin-app/src/lib/freshness.js:494
 #, js-format
 msgid "Based on the old base currency (%s)"
-msgstr "Eski ana para birimine göre (%s)"
+msgstr "Eski temel para birimini (%s) temel alır"
 
 #. translators: %s: the store's base currency code, for example EUR.
 #: admin-app/src/lib/freshness.js:511
 #, js-format
 msgid "Entered manually · confirmed for %s"
-msgstr "Manuel girildi · onaylanan ana para birimi: %s"
+msgstr "Manuel girildi · %s için onaylandı"
 
 #. translators: 1: the old base currency code, for example USD. 2: the new base currency code, for example EUR.
 #: admin-app/src/lib/freshness.js:686
 #, js-format
 msgid "The store's base currency changed: %1$s → %2$s"
-msgstr "Mağazanın ana para birimi değişti: %1$s → %2$s"
+msgstr "Mağazanın temel para birimi değiştirildi: %1$s → %2$s"
 
 #. translators: %s: the new base currency code, for example EUR.
 #: admin-app/src/lib/freshness.js:695
 #, js-format
 msgid "The store's base currency changed to %s"
-msgstr "Mağazanın yeni ana para birimi: %s"
+msgstr "Mağazanın temel para birimi %s olarak değiştirildi"
 
 #. translators: %d: number of currencies.
 #: admin-app/src/lib/freshness.js:704
@@ -1229,8 +1229,8 @@ msgstr[1] "%d para birimi hâlâ bekliyor"
 #, js-format
 msgid "%1$d currency still has a rate based on %2$s. To avoid wrong prices it is not used in the store, the cart or the conversion API until its rate is based on %3$s. Visitors see prices in %3$s."
 msgid_plural "%1$d currencies still have rates based on %2$s. To avoid wrong prices they are not used in the store, the cart or the conversion API until their rates are based on %3$s. Visitors see prices in %3$s."
-msgstr[0] "%1$d para biriminin kuru hâlâ %2$s baz alınarak hesaplanmış. Yanlış fiyat çıkmasın diye bu para birimi, kuru %3$s baz alınarak güncellenene kadar mağazada, sepette ve dönüştürme API'sinde kullanılmaz. Ziyaretçiler fiyatları %3$s cinsinden görür."
-msgstr[1] "%1$d para biriminin kuru hâlâ %2$s baz alınarak hesaplanmış. Yanlış fiyat çıkmasın diye bu para birimleri, kurları %3$s baz alınarak güncellenene kadar mağazada, sepette ve dönüştürme API'sinde kullanılmaz. Ziyaretçiler fiyatları %3$s cinsinden görür."
+msgstr[0] "%1$d para biriminin kuru hâlâ %2$s temel alınarak belirleniyor. Yanlış fiyatları önlemek için kuru %3$s temel alınarak belirlenene kadar mağazada, sepette veya dönüşüm API'sinde kullanılmaz. Ziyaretçiler fiyatları %3$s cinsinden görür."
+msgstr[1] "%1$d para biriminin kurları hâlâ %2$s temel alınarak belirleniyor. Yanlış fiyatları önlemek için kurları %3$s temel alınarak belirlenene kadar mağazada, sepette veya dönüşüm API'sinde kullanılmazlar. Ziyaretçiler fiyatları %3$s cinsinden görür."
 
 #. translators: %s: comma-separated currency codes, for example "TRY, GBP".
 #: admin-app/src/lib/freshness.js:729
@@ -1243,11 +1243,11 @@ msgstr "Kurları şimdi eşitle (%s)"
 #, js-format
 msgid "%1$d manually entered rate (%2$s) is not updated by syncing. Enter it against %3$s below."
 msgid_plural "%1$d manually entered rates (%2$s) are not updated by syncing. Enter them against %3$s below."
-msgstr[0] "Manuel girilen %1$d kur (%2$s) eşitlemeyle güncellenmez. Aşağıda %3$s baz alınarak girin."
-msgstr[1] "Manuel girilen %1$d kur (%2$s) eşitlemeyle güncellenmez. Aşağıda %3$s baz alınarak girin."
+msgstr[0] "Elle girilen %1$d kur (%2$s) eşitleme ile güncellenmez. Aşağıda %3$s temel alınarak girin."
+msgstr[1] "Elle girilen %1$d kur (%2$s) eşitleme ile güncellenmez. Aşağıda %3$s temel alınarak girin."
 
 #. translators: %s: the old base currency code, for example USD.
 #: admin-app/src/lib/freshness.js:775
 #, js-format
 msgid "%s is no longer in the list. To keep selling in it, add it with + New Currency."
-msgstr "%s artık listede değil. Bu para biriminde satışa devam etmek için \"+ Yeni para birimi\" ile ekleyin."
+msgstr "%s artık listede değil. Bu para biriminde satış yapmaya devam etmek için + Yeni para birimi ile ekleyin."
