@@ -95,6 +95,11 @@ class LanguagePackPreferenceTest extends WP_UnitTestCase {
 		return translate( $text, self::DOMAIN ); // phpcs:ignore WordPress.WP.I18n.LowLevelTranslationFunction,WordPress.WP.I18n.NonSingularStringLiteralText,WordPress.WP.I18n.NonSingularStringLiteralDomain -- Dynamic by design.
 	}
 
+	/**
+	 * The fresh registry has no custom path for the domain, which is what a
+	 * network-activated plugin sees on WordPress 7.0 and 7.1: only the
+	 * `lang_dir_for_domain` filter leads to languages/ here.
+	 */
 	public function test_php_without_a_pack_uses_the_plugin_catalogue(): void {
 		$this->assertFileDoesNotExist( WP_LANG_DIR . '/plugins/' . self::DOMAIN . '-' . self::LOCALE . '.mo', 'Precondition: no pack installed.' );
 		$this->assertSame( 'Para Birimi', $this->tr( 'Currency' ) );

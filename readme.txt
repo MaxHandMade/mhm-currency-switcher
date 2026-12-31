@@ -473,6 +473,15 @@ runtime.
 
 == Changelog ==
 
+= 2.5.0 =
+* The minimum versions are now WordPress 7.0, WooCommerce 11.1 and PHP 8.2
+  (they were 6.6, 9.1 and 7.4). A site on an older WordPress or PHP keeps its
+  current version of the plugin. On an older WooCommerce, update WooCommerce
+  before updating this plugin.
+* French (fr_FR), Italian (it_IT), Brazilian Portuguese (pt_BR), Dutch (nl_NL)
+  and Polish (pl_PL) translations now ship with the plugin. They are machine
+  translations that a native speaker has not reviewed yet.
+
 = 2.4.1 =
 * New: when the shop's base currency changes, every currency whose rate is
   still based on the old base is hidden from visitors until its rate is synced
@@ -918,6 +927,10 @@ runtime.
   development builds are not carried over.
 
 == Upgrade Notice ==
+
+= 2.5.0 =
+Requires WordPress 7.0, WooCommerce 11.1 and PHP 8.2 or later. Update
+WooCommerce first. Adds five languages.
 
 = 2.4.1 =
 Currencies whose rates are based on an earlier base currency are now hidden

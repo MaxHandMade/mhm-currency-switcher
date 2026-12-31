@@ -69,7 +69,7 @@ jobs:
         # shipped with a green "WP 6.0" tick. Real WordPress coverage now
         # lives in the `integration` job below.
         # 8.4 added 2026-09-22: production runs 8.3, hosts are moving to 8.4.
-        # 8.2 is the declared floor; it is due to be dropped after 24 March 2027.
+        # 8.2 is the declared floor; it is due to be dropped after 31 March 2027.
         php: ['8.2', '8.3', '8.4', '8.5']
 
     steps:
@@ -123,7 +123,7 @@ jobs:
         # is what the admin bundle technically needs (`react-jsx-runtime`); the
         # 7.0 floor is the owner's support decision, above that.
         include:
-          # The floor. PHP 8.2 is due to be dropped after 24 March 2027.
+          # The floor. PHP 8.2 is due to be dropped after 31 March 2027.
           - php: '8.2'
             wp: '7.0'
             wc: '11.1.3'

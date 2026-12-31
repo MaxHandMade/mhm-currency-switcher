@@ -17,9 +17,10 @@ namespace MhmCurrencySwitcher\I18n;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Just-in-time loading reads ONE catalogue per text domain. Core registers each
- * active plugin's Domain Path (wp-settings.php), so a locale WITHOUT a language
- * pack already falls back to languages/. A locale WITH a pack reads only the
+ * Just-in-time loading reads ONE catalogue per text domain. For a plugin active
+ * on the site, core registers its Domain Path (wp-settings.php), so a locale
+ * WITHOUT a language pack already falls back to languages/ (a network-activated
+ * plugin gets that only from WordPress 7.2). A locale WITH a pack reads only the
  * pack, though, and a pack carries only the strings of its last GlotPress
  * import: anything added to the plugin since then shows in English even though
  * the bundled catalogue has it (measured on tr_TR, whose 2.3.0 pack lacks
@@ -27,9 +28,10 @@ defined( 'ABSPATH' ) || exit;
  * and lets the bundled catalogue answer the keys the pack lacks:
  *
  * - PHP: `lang_dir_for_domain` points the loader at languages/ when no pack
- *   exists (on WordPress 6.8+ core's Domain Path registration already does it;
- *   on 6.6–6.7 core does not read Domain Path for PHP strings, measured for
- *   2.2.1, so there this filter is the only way in); when a
+ *   exists. It is needed for a network-activated plugin on WordPress 7.0 and
+ *   7.1: their wp-settings.php registers the Domain Path in the site-active
+ *   loop only, and 7.2 added it to the network loop. Remove this filter when
+ *   the declared floor reaches 7.2. When a
  *   pack is loaded, `pre_load_textdomain` loads it first and the
  *   bundled file right after it (the translation controller searches loaded
  *   files in order, so the pack wins and the bundled file only answers keys the
