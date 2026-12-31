@@ -1,0 +1,1253 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: MHM Currency Switcher 2.4.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mhm-currency-switcher\n"
+"Last-Translator: machine translation (Claude), pending native review\n"
+"Language-Team: Dutch (Netherlands)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-31T00:14:50+00:00\n"
+"PO-Revision-Date: 2026-12-31 00:08+0000\n"
+"Language: nl_NL\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: mhm-currency-switcher\n"
+"X-Generator: po-cevir.py\n"
+
+#. Plugin Name of the plugin
+#: mhm-currency-switcher.php
+#: src/Admin/Settings.php:52
+#: src/Frontend/NavMenu.php:75
+#: src/Integration/Elementor/ElementorIntegration.php:101
+#: admin-app/src/App.jsx:618
+#: admin-app/src/components/tabs/About.jsx:44
+msgid "MHM Currency Switcher"
+msgstr "MHM Currency Switcher"
+
+#. Plugin URI of the plugin
+#: mhm-currency-switcher.php
+msgid "https://wpalemi.com/currency-switcher/"
+msgstr "https://wpalemi.com/currency-switcher/"
+
+#. Description of the plugin
+#: mhm-currency-switcher.php
+msgid "Multi-currency support for WooCommerce with real-time exchange rates and seamless checkout integration."
+msgstr "Ondersteuning voor meerdere valuta's in WooCommerce met realtime wisselkoersen en naadloze integratie met het afrekenen."
+
+#. Author of the plugin
+#: mhm-currency-switcher.php
+msgid "MaxHandMade"
+msgstr "MaxHandMade"
+
+#. Author URI of the plugin
+#: mhm-currency-switcher.php
+msgid "https://wpalemi.com"
+msgstr "https://wpalemi.com"
+
+#. translators: 1: the previous base currency code, 2: the new base currency code.
+#: src/Admin/BaseChangeNotice.php:143
+#, php-format
+msgid "MHM Currency Switcher: the store's base currency changed: %1$s → %2$s"
+msgstr "MHM Currency Switcher: de basisvaluta van de winkel is gewijzigd: %1$s → %2$s"
+
+#. translators: %s: the new base currency code.
+#: src/Admin/BaseChangeNotice.php:152
+#, php-format
+msgid "MHM Currency Switcher: the store's base currency changed to %s"
+msgstr "MHM Currency Switcher: de basisvaluta van de winkel is gewijzigd in %s"
+
+#. translators: 1: the previous base currency code, or a phrase meaning "the previous base currency" when the code is not known, 2: the new base currency code.
+#: src/Admin/BaseChangeNotice.php:165
+#, php-format
+msgid "Your rates are still based on %1$s. To avoid showing wrong prices, the other currencies are not shown in the store until their rates are based on %2$s. Visitors see prices in %2$s."
+msgstr "Je koersen zijn nog gebaseerd op %1$s. Om te voorkomen dat er verkeerde prijzen worden getoond, worden de andere valuta's niet in de winkel getoond totdat hun koersen op %2$s zijn gebaseerd. Bezoekers zien prijzen in %2$s."
+
+#: src/Admin/BaseChangeNotice.php:166
+msgid "the previous base currency"
+msgstr "de vorige basisvaluta"
+
+#: src/Admin/BaseChangeNotice.php:174
+msgid "Go to currencies"
+msgstr "Naar valuta's"
+
+#: src/Admin/RestAPI.php:305
+msgid "Invalid settings data."
+msgstr "Ongeldige instellingsgegevens."
+
+#: src/Admin/RestAPI.php:424
+msgid "Could not save the settings. Please try again."
+msgstr "Kan de instellingen niet opslaan. Probeer het opnieuw."
+
+#: src/Admin/RestAPI.php:578
+msgid "Invalid currencies data."
+msgstr "Ongeldige valutagegevens."
+
+#: src/Admin/RestAPI.php:584
+#: src/Admin/RestAPI.php:1002
+msgid "Too many currencies."
+msgstr "Te veel valuta's."
+
+#: src/Admin/RestAPI.php:646
+#: src/Admin/RestAPI.php:844
+msgid "Could not save the currencies. Please try again."
+msgstr "Kan de valuta's niet opslaan. Probeer het opnieuw."
+
+#: src/Admin/RestAPI.php:688
+msgid "The base currency changed after this page was opened. Reload the page."
+msgstr "De basisvaluta is gewijzigd nadat deze pagina werd geopend. Laad de pagina opnieuw."
+
+#: src/Admin/RestAPI.php:796
+msgid "This currency is not configured."
+msgstr "Deze valuta is niet geconfigureerd."
+
+#: src/Admin/RestAPI.php:805
+msgid "Automatic rates are updated by syncing."
+msgstr "Automatische koersen worden bijgewerkt door te synchroniseren."
+
+#: src/Admin/RestAPI.php:814
+msgid "This currency has no rate yet."
+msgstr "Deze valuta heeft nog geen koers."
+
+#: src/Admin/RestAPI.php:823
+msgid "This rate has not been saved, or someone else changed it. Save first."
+msgstr "Deze koers is niet opgeslagen of iemand anders heeft hem gewijzigd. Sla eerst op."
+
+#: src/Admin/RestAPI.php:875
+msgid "Failed to fetch exchange rates."
+msgstr "Ophalen van wisselkoersen mislukt."
+
+#: src/Admin/RestAPI.php:891
+msgid "Fetched the rates but could not store them. Please try again."
+msgstr "De koersen zijn opgehaald, maar konden niet worden opgeslagen. Probeer het opnieuw."
+
+#: src/Admin/RestAPI.php:998
+msgid "Invalid preview data."
+msgstr "Ongeldige voorbeeldgegevens."
+
+#: src/Admin/RestAPI.php:1016
+msgid "The submitted base currency is not the shop base currency."
+msgstr "De ingediende basisvaluta is niet de basisvaluta van de winkel."
+
+#: src/Admin/Settings.php:53
+#: src/Frontend/NavMenu.php:160
+msgid "MHM Currency"
+msgstr "MHM Currency"
+
+#: src/Core/CacheCompatDiagnostic.php:761
+msgid "MHM Currency Switcher: the mini-cart is stuck in your base currency."
+msgstr "MHM Currency Switcher: de mini-winkelwagen blijft hangen in je basisvaluta."
+
+#. translators: 1: the request path where the problem was detected, 2: the script handle that is missing.
+#: src/Core/CacheCompatDiagnostic.php:767
+#, php-format
+msgid "On %1$s a mini-cart was rendered on a page that gets cached, but WooCommerce's %2$s script was not loaded. That script is what fetches the mini-cart again through the server, which is where the conversion happens — so without it the rest of the page converts and the mini-cart total stays in your base currency. Themes and optimisation plugins commonly remove this script for speed."
+msgstr "Op %1$s werd een mini-winkelwagen weergegeven op een pagina die gecachet wordt, maar het script %2$s van WooCommerce werd niet geladen. Dat script haalt de mini-winkelwagen opnieuw op via de server, waar de omrekening plaatsvindt — zonder dat script wordt de rest van de pagina omgerekend en blijft het totaal van de mini-winkelwagen in je basisvaluta. Thema's en optimalisatieplugins verwijderen dit script vaak voor snelheid."
+
+#: src/Core/CacheCompatDiagnostic.php:774
+msgid "Either let that script load again, or remove the mini-cart from cached pages. This notice clears itself once that same page renders for a logged-out visitor without the problem, or when cache compatibility is switched off."
+msgstr "Laat dat script weer laden of verwijder de mini-winkelwagen van gecachete pagina's. Deze melding verdwijnt vanzelf zodra dezelfde pagina zonder het probleem wordt weergegeven voor een uitgelogde bezoeker, of wanneer cachecompatibiliteit wordt uitgeschakeld."
+
+#: src/Core/CacheCompatDiagnostic.php:778
+#: src/Core/CacheCompatDiagnostic.php:820
+msgid "Snooze until this changes"
+msgstr "Uitstellen tot dit verandert"
+
+#: src/Core/CacheCompatDiagnostic.php:804
+msgid "MHM Currency Switcher: cache compatibility is not being applied."
+msgstr "MHM Currency Switcher: cachecompatibiliteit wordt niet toegepast."
+
+#. translators: %s: the request path where the problem was detected.
+#: src/Core/CacheCompatDiagnostic.php:810
+#, php-format
+msgid "On %s the plugin was forced to convert prices on the server, which is what cache compatibility mode exists to avoid. The usual cause is a theme or plugin that defines the WooCommerce cart constant on every page — often to show a cart total in the header. While that is happening, a page cache can store one visitor's currency and serve it to everybody else."
+msgstr "Op %s moest de plugin prijzen op de server omrekenen, en dat is precies wat de cachecompatibiliteitsmodus moet voorkomen. De gebruikelijke oorzaak is een thema of plugin die de WooCommerce-winkelwagenconstante op elke pagina definieert — vaak om een winkelwagentotaal in de header te tonen. Zolang dat gebeurt, kan een paginacache de valuta van één bezoeker opslaan en die aan alle anderen tonen."
+
+#: src/Core/CacheCompatDiagnostic.php:816
+msgid "This notice clears itself once that same page renders normally again, or when cache compatibility is switched off."
+msgstr "Deze melding verdwijnt vanzelf zodra dezelfde pagina weer normaal wordt weergegeven, of wanneer cachecompatibiliteit wordt uitgeschakeld."
+
+#: src/Core/CacheCompatDiagnostic.php:957
+msgid "There is nothing to snooze right now."
+msgstr "Er is op dit moment niets om uit te stellen."
+
+#: src/Core/WooCommerceMissingNotice.php:92
+msgid "MHM Currency Switcher requires WooCommerce to be installed and activated."
+msgstr "MHM Currency Switcher vereist dat WooCommerce is geïnstalleerd en geactiveerd."
+
+#. translators: this is a UI element name that must stay identical everywhere it appears in the plugin.
+#: src/Frontend/NavMenu.php:107
+#: src/Integration/Elementor/SwitcherWidget.php:42
+#: admin-app/src/components/tabs/HowToUse.jsx:137
+#: admin-app/src/components/tabs/HowToUse.jsx:162
+msgid "Currency Switcher"
+msgstr "Valutawisselaar"
+
+#: src/Frontend/NavMenu.php:119
+#: src/Frontend/Switcher.php:228
+#: admin-app/src/components/shared/CurrencyPicker.jsx:232
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:324
+msgid "Currency"
+msgstr "Valuta"
+
+#: src/Frontend/NavMenu.php:141
+msgid "Add to Menu"
+msgstr "Aan menu toevoegen"
+
+#. translators: this is a UI element name that must stay identical everywhere it appears in the plugin.
+#: src/Integration/Elementor/PriceDisplayWidget.php:46
+#: src/Integration/WooCommerce/ProductPricing.php:78
+#: admin-app/src/components/tabs/HowToUse.jsx:215
+msgid "Currency Prices"
+msgstr "Valutaprijzen"
+
+#: src/Integration/Elementor/PriceDisplayWidget.php:76
+#: src/Integration/Elementor/SwitcherWidget.php:73
+msgid "Content"
+msgstr "Content"
+
+#: src/Integration/Elementor/PriceDisplayWidget.php:84
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:342
+msgid "Currencies"
+msgstr "Valuta's"
+
+#: src/Integration/Elementor/PriceDisplayWidget.php:88
+msgid "Comma-separated currency codes to display."
+msgstr "Door komma's gescheiden valutacodes om weer te geven."
+
+#: src/Integration/Elementor/PriceDisplayWidget.php:95
+msgid "Show Flags"
+msgstr "Vlaggen tonen"
+
+#: src/Integration/Elementor/PriceDisplayWidget.php:97
+msgid "Yes"
+msgstr "Ja"
+
+#: src/Integration/Elementor/PriceDisplayWidget.php:98
+msgid "No"
+msgstr "Nee"
+
+#: src/Integration/Elementor/SwitcherWidget.php:81
+msgid "Size"
+msgstr "Grootte"
+
+#: src/Integration/Elementor/SwitcherWidget.php:85
+#: admin-app/src/components/tabs/DisplayOptions.jsx:208
+msgid "Small"
+msgstr "Klein"
+
+#: src/Integration/Elementor/SwitcherWidget.php:86
+#: admin-app/src/components/tabs/DisplayOptions.jsx:212
+msgid "Medium"
+msgstr "Medium"
+
+#: src/Integration/Elementor/SwitcherWidget.php:87
+#: admin-app/src/components/tabs/DisplayOptions.jsx:216
+msgid "Large"
+msgstr "Groot"
+
+#: src/Integration/Elementor/SwitcherWidget.php:98
+msgid "Style"
+msgstr "Stijl"
+
+#: src/Integration/Elementor/SwitcherWidget.php:106
+msgid "Text Color"
+msgstr "Tekstkleur"
+
+#: src/Integration/WooCommerce/ProductPricing.php:138
+msgid "Fixed Price for Each Currency"
+msgstr "Vaste prijs per valuta"
+
+#: src/Integration/WooCommerce/ProductPricing.php:140
+msgid "Set a fixed price per currency. Leave empty to use automatic exchange rate conversion."
+msgstr "Stel een vaste prijs per valuta in. Laat leeg om automatische omrekening met de wisselkoers te gebruiken."
+
+#: src/Integration/WooCommerce/ProductPricing.php:146
+msgid "No currencies configured. Add currencies in MHM Currency Switcher settings."
+msgstr "Geen valuta's ingesteld. Voeg valuta's toe in de instellingen van MHM Currency Switcher."
+
+#: src/Integration/WooCommerce/ProductPricing.php:167
+#: src/Integration/WooCommerce/ProductPricing.php:249
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:549
+msgid "Auto"
+msgstr "Automatisch"
+
+#: src/Integration/WooCommerce/ProductPricing.php:233
+msgid "Fixed Currency Prices"
+msgstr "Vaste prijzen per valuta"
+
+#: src/Rest/ConvertController.php:239
+msgid "ISO 4217 currency code to price in. Omit it, or send null, to have the server detect the visitor currency."
+msgstr "ISO 4217-valutacode waarin de prijs wordt berekend. Laat deze weg of stuur null om de server de valuta van de bezoeker te laten detecteren."
+
+#: src/Rest/ConvertController.php:247
+msgid "Product or variation IDs to price."
+msgstr "Product- of variatie-ID's waarvoor de prijs wordt berekend."
+
+#: src/Rest/ConvertController.php:286
+msgid "The currency parameter must be a string or null."
+msgstr "De parameter currency moet een string of null zijn."
+
+#: src/Rest/ConvertController.php:339
+msgid "The product_ids parameter must be an array of IDs."
+msgstr "De parameter product_ids moet een array van ID's zijn."
+
+#: src/Rest/ConvertController.php:347
+msgid "Too many product IDs in a single request."
+msgstr "Te veel product-ID's in één aanvraag."
+
+#: src/Rest/ConvertController.php:579
+msgid "Too many currency conversion requests. Please try again shortly."
+msgstr "Te veel aanvragen voor valutaomrekening. Probeer het zo opnieuw."
+
+#. translators: 1: currency code, for example TRY. 2: the separator character that was stored, for example ",".
+#: admin-app/src/App.jsx:87
+#, js-format
+msgid "%1$s: a separator can only be one character, so \"%2$s\" was used."
+msgstr "%1$s: een scheidingsteken mag maar één teken zijn, dus \"%2$s\" is gebruikt."
+
+#. translators: %s: currency code, for example TRY.
+#: admin-app/src/App.jsx:97
+#, js-format
+msgid "%s: the separator had no usable character, so it was cleared."
+msgstr "%s: het scheidingsteken bevatte geen bruikbaar teken, dus het is gewist."
+
+#. translators: 1: currency code, for example TRY. 2: the number of decimals that was stored instead, a whole number from 0 to 4.
+#: admin-app/src/App.jsx:120
+#, js-format
+msgid "%1$s: the number of decimals must be a number, so %2$d was used."
+msgstr "%1$s: het aantal decimalen moet een getal zijn, dus %2$d is gebruikt."
+
+#. translators: 1: currency code, for example TRY. 2: the number of decimals that was stored instead, a whole number from 0 to 4.
+#: admin-app/src/App.jsx:130
+#, js-format
+msgid "%1$s: currencies use between 0 and 4 decimals, so the value was adjusted to %2$d."
+msgstr "%1$s: valuta's gebruiken 0 tot 4 decimalen, dus de waarde is aangepast naar %2$d."
+
+#. translators: %s: currency code, for example TRY.
+#: admin-app/src/App.jsx:140
+#, js-format
+msgid "%s: a decimal separator is required while decimals are shown, so the store setting was used."
+msgstr "%s: een decimaalteken is vereist zolang decimalen worden getoond, dus de winkelinstelling is gebruikt."
+
+#. translators: %s: currency code, for example TRY.
+#: admin-app/src/App.jsx:149
+#, js-format
+msgid "%s: the thousands and decimal separators cannot be the same, so the thousands separator was removed."
+msgstr "%s: het scheidingsteken voor duizendtallen en het decimaalteken mogen niet hetzelfde zijn, dus het scheidingsteken voor duizendtallen is verwijderd."
+
+#. translators: %s: currency code, for example TRY.
+#: admin-app/src/App.jsx:158
+#, js-format
+msgid "%s: that symbol position is not one this plugin offers, so the symbol was placed on the left."
+msgstr "%s: deze symboolpositie wordt niet door deze plugin aangeboden, dus het symbool is links geplaatst."
+
+#. translators: 1: currency code, for example TRY. 2: setting field name, for example rate.
+#: admin-app/src/App.jsx:172
+#, js-format
+msgid "%1$s: the value for %2$s has to be a number, so 0 was used."
+msgstr "%1$s: de waarde voor %2$s moet een getal zijn, dus 0 is gebruikt."
+
+#. translators: 1: currency code, for example TRY. 2: setting field name, for example rate.
+#: admin-app/src/App.jsx:182
+#, js-format
+msgid "%1$s: the value for %2$s was too large to store, so 0 was used."
+msgstr "%1$s: de waarde voor %2$s was te groot om op te slaan, dus 0 is gebruikt."
+
+#. translators: 1: currency code, for example TRY. 2: setting field name, for example rate.
+#: admin-app/src/App.jsx:192
+#, js-format
+msgid "%1$s: the value for %2$s cannot be negative, so 0 was used."
+msgstr "%1$s: de waarde voor %2$s mag niet negatief zijn, dus 0 is gebruikt."
+
+#. translators: %d: maximum number of currencies, for example 5.
+#: admin-app/src/App.jsx:202
+#, js-format
+msgid "The product price list shows at most %d currencies, so the extra ones were dropped."
+msgstr "De productprijslijst toont maximaal %d valuta's, dus de overige zijn weggelaten."
+
+#. translators: 1: currency code, 2: setting field name.
+#: admin-app/src/App.jsx:212
+#, js-format
+msgid "%1$s: the value for %2$s was adjusted before saving."
+msgstr "%1$s: de waarde voor %2$s is vóór het opslaan aangepast."
+
+#. translators: %s: setting field name.
+#: admin-app/src/App.jsx:221
+#, js-format
+msgid "The value for %s was adjusted before saving."
+msgstr "De waarde voor %s is vóór het opslaan aangepast."
+
+#: admin-app/src/App.jsx:313
+msgid "Failed to load settings."
+msgstr "Laden van instellingen mislukt."
+
+#: admin-app/src/App.jsx:401
+msgid "Settings saved, with changes:"
+msgstr "Instellingen opgeslagen, met wijzigingen:"
+
+#: admin-app/src/App.jsx:410
+msgid "Settings saved successfully."
+msgstr "Instellingen succesvol opgeslagen."
+
+#: admin-app/src/App.jsx:421
+#: admin-app/src/App.jsx:560
+msgid "Failed to save settings."
+msgstr "Opslaan van instellingen mislukt."
+
+#: admin-app/src/App.jsx:447
+msgid "Save your changes before syncing rates. Syncing updates the currencies already saved, so unsaved edits would be lost."
+msgstr "Sla je wijzigingen op voordat je koersen synchroniseert. Synchroniseren werkt de al opgeslagen valuta's bij, dus niet-opgeslagen bewerkingen zouden verloren gaan."
+
+#: admin-app/src/App.jsx:474
+msgid "Exchange rates synced successfully."
+msgstr "Wisselkoersen succesvol gesynchroniseerd."
+
+#: admin-app/src/App.jsx:484
+msgid "Failed to sync exchange rates."
+msgstr "Synchroniseren van wisselkoersen mislukt."
+
+#: admin-app/src/App.jsx:571
+msgid "Loading settings…"
+msgstr "Instellingen laden…"
+
+#: admin-app/src/App.jsx:579
+msgid "Manage Currencies"
+msgstr "Valuta's beheren"
+
+#: admin-app/src/App.jsx:584
+msgid "Display Options"
+msgstr "Weergave opties"
+
+#: admin-app/src/App.jsx:589
+msgid "Advanced"
+msgstr "Geavanceerd"
+
+#: admin-app/src/App.jsx:594
+msgid "How to use"
+msgstr "Gebruiksaanwijzing"
+
+#: admin-app/src/App.jsx:599
+msgid "About"
+msgstr "Over"
+
+#: admin-app/src/App.jsx:626
+msgid "You have unsaved changes."
+msgstr "Je hebt niet-opgeslagen wijzigingen."
+
+#: admin-app/src/App.jsx:638
+#: admin-app/src/App.jsx:718
+msgid "Saving…"
+msgstr "Aan het opslaan…"
+
+#: admin-app/src/App.jsx:639
+#: admin-app/src/App.jsx:719
+msgid "Save Changes"
+msgstr "Wijzigingen opslaan"
+
+#: admin-app/src/components/shared/BaseChangeBanner.jsx:51
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:361
+msgid "Syncing…"
+msgstr "Synchroniseren…"
+
+#. translators: %s: name of the code sample.
+#: admin-app/src/components/shared/CopyableCode.jsx:55
+#, js-format
+msgid "%s selected. Use your browser copy shortcut to copy it."
+msgstr "%s geselecteerd. Gebruik de kopieersneltoets van je browser om het te kopiëren."
+
+#. translators: %s: name of the code sample.
+#: admin-app/src/components/shared/CopyableCode.jsx:75
+#, js-format
+msgid "%s copied to clipboard."
+msgstr "%s gekopieerd naar klembord."
+
+#. translators: %s: name of the code sample.
+#: admin-app/src/components/shared/CopyableCode.jsx:98
+#, js-format
+msgid "Copy %s to clipboard"
+msgstr "%s naar klembord kopiëren"
+
+#: admin-app/src/components/shared/CopyableCode.jsx:104
+msgid "Copied"
+msgstr "Gekopieerd"
+
+#: admin-app/src/components/shared/CopyableCode.jsx:105
+msgid "Copy"
+msgstr "Kopiëren"
+
+#: admin-app/src/components/shared/CurrencyPicker.jsx:256
+msgid "Select a currency…"
+msgstr "Selecteer een valuta…"
+
+#: admin-app/src/components/shared/CurrencyPicker.jsx:278
+msgid "Search currencies"
+msgstr "Valuta's zoeken"
+
+#: admin-app/src/components/shared/CurrencyPicker.jsx:288
+msgid "Search…"
+msgstr "Zoeken…"
+
+#: admin-app/src/components/shared/CurrencyPicker.jsx:301
+msgid "Popular"
+msgstr "Populair"
+
+#: admin-app/src/components/shared/CurrencyPicker.jsx:332
+msgid "All"
+msgstr "Alles"
+
+#: admin-app/src/components/shared/CurrencyPicker.jsx:362
+msgid "No results found"
+msgstr "Geen resultaten gevonden"
+
+#: admin-app/src/components/tabs/About.jsx:32
+msgid "Plugin information could not be loaded."
+msgstr "Plugin-informatie kon niet worden geladen."
+
+#. translators: %s: plugin version number, for example 1.3.1.
+#: admin-app/src/components/tabs/About.jsx:49
+#, js-format
+msgid "Version %s"
+msgstr "Versie %s"
+
+#: admin-app/src/components/tabs/About.jsx:54
+msgid "Multi-currency for WooCommerce: browse, shop and check out in a chosen currency, with rates you control."
+msgstr "Multi-valuta voor WooCommerce: bekijk producten, winkel en reken af in een gekozen valuta, met koersen die je zelf beheert."
+
+#: admin-app/src/components/tabs/About.jsx:62
+msgid "Help and resources"
+msgstr "Hulp en gegevensbronnen"
+
+#: admin-app/src/components/tabs/About.jsx:66
+msgid "Documentation"
+msgstr "Documentatie"
+
+#: admin-app/src/components/tabs/About.jsx:81
+msgid "English, Turkish, German and Spanish."
+msgstr "Engels, Turks, Duits en Spaans."
+
+#: admin-app/src/components/tabs/About.jsx:89
+msgid "Support forum on WordPress.org"
+msgstr "Ondersteuningsforum op WordPress.org"
+
+#: admin-app/src/components/tabs/About.jsx:97
+msgid "Report a bug on GitHub"
+msgstr "Een bug melden op GitHub"
+
+#: admin-app/src/components/tabs/About.jsx:107
+msgid "Developer"
+msgstr "Ontwikkelaar"
+
+#: admin-app/src/components/tabs/About.jsx:111
+msgid "wpalemi.com"
+msgstr "wpalemi.com"
+
+#: admin-app/src/components/tabs/About.jsx:125
+msgid "Another plugin from us"
+msgstr "Nog een plugin van ons"
+
+#: admin-app/src/components/tabs/About.jsx:131
+msgid "MHM Rentiva turns WordPress into a vehicle rental site: fleet, availability, bookings and payments. Free on WordPress.org."
+msgstr "MHM Rentiva maakt van WordPress een site voor voertuigverhuur: wagenpark, beschikbaarheid, boekingen en betalingen. Gratis op WordPress.org."
+
+#: admin-app/src/components/tabs/About.jsx:137
+msgid "View MHM Rentiva on WordPress.org"
+msgstr "MHM Rentiva bekijken op WordPress.org"
+
+#: admin-app/src/components/tabs/AdvancedSettings.jsx:92
+msgid "When on, deleting the plugin also deletes each order’s currency code and applied exchange rate, per-product fixed prices, and all settings."
+msgstr "Als dit aan staat, worden bij het verwijderen van de plugin ook de valutacode en toegepaste wisselkoers van elke bestelling, de vaste prijzen per product en alle instellingen verwijderd."
+
+#: admin-app/src/components/tabs/AdvancedSettings.jsx:101
+msgid "Detection and conversion"
+msgstr "Detectie en omrekening"
+
+#: admin-app/src/components/tabs/AdvancedSettings.jsx:109
+msgid "Geolocation Detection"
+msgstr "Geolocatiedetectie"
+
+#: admin-app/src/components/tabs/AdvancedSettings.jsx:117
+msgid "Enable geolocation-based currency detection"
+msgstr "Valutadetectie op basis van geolocatie inschakelen"
+
+#: admin-app/src/components/tabs/AdvancedSettings.jsx:121
+msgid "Automatically detect visitor country and show matching currency."
+msgstr "Detecteer automatisch het land van de bezoeker en toon de bijbehorende valuta."
+
+#: admin-app/src/components/tabs/AdvancedSettings.jsx:131
+msgid "Needs either CloudFlare or a MaxMind database in WooCommerce. With neither, detection finds nothing and visitors keep the base currency. Visitor IP addresses never leave your server."
+msgstr "Vereist CloudFlare of een MaxMind-database in WooCommerce. Zonder een van beide vindt de detectie niets en houden bezoekers de basisvaluta. IP-adressen van bezoekers verlaten je server nooit."
+
+#: admin-app/src/components/tabs/AdvancedSettings.jsx:141
+msgid "Automatic Rate Updates"
+msgstr "Automatische koersupdates"
+
+#: admin-app/src/components/tabs/AdvancedSettings.jsx:150
+msgid "Update interval"
+msgstr "Update-interval"
+
+#: admin-app/src/components/tabs/AdvancedSettings.jsx:163
+msgid "Manual only"
+msgstr "Alleen handmatig"
+
+#: admin-app/src/components/tabs/AdvancedSettings.jsx:170
+msgid "Hourly"
+msgstr "Elk uur"
+
+#: admin-app/src/components/tabs/AdvancedSettings.jsx:177
+msgid "Twice daily"
+msgstr "Twee keer per dag"
+
+#: admin-app/src/components/tabs/AdvancedSettings.jsx:184
+msgid "Daily"
+msgstr "Dagelijks"
+
+#: admin-app/src/components/tabs/AdvancedSettings.jsx:221
+msgid "Cache Compatibility"
+msgstr "Cache-compatibiliteit"
+
+#: admin-app/src/components/tabs/AdvancedSettings.jsx:226
+msgid "Cache pages in the base currency"
+msgstr "Pagina's cachen in de basisvaluta"
+
+#: admin-app/src/components/tabs/AdvancedSettings.jsx:230
+msgid "Pages are cached in the store base currency and displayed prices are converted in the browser, so page caching plugins work without any configuration. Cart, checkout and order totals are always converted on the server. Turning this off makes the storefront convert prices on the server again, which caches badly. It does not restore the 1.0.0 behaviour exactly: the admin, REST API and scheduled-task fixes stay active either way."
+msgstr "Pagina's worden gecachet in de basisvaluta van de winkel en weergegeven prijzen worden in de browser omgerekend, zodat plugins voor paginacaching zonder configuratie werken. Totalen van winkelwagen, afrekenen en bestellingen worden altijd op de server omgerekend. Als je dit uitschakelt, rekent de winkel prijzen weer op de server om, wat slecht te cachen is. Het gedrag van 1.0.0 wordt hiermee niet exact teruggezet: de oplossingen voor de beheeromgeving, de REST API en geplande taken blijven hoe dan ook actief."
+
+#: admin-app/src/components/tabs/AdvancedSettings.jsx:252
+msgid "Data"
+msgstr "Gegevens"
+
+#: admin-app/src/components/tabs/AdvancedSettings.jsx:258
+msgid "Delete all data when the plugin is removed"
+msgstr "Alle gegevens verwijderen wanneer de plugin wordt verwijderd"
+
+#: admin-app/src/components/tabs/AdvancedSettings.jsx:262
+msgid "When off, your settings and the currency and exchange rate recorded on each order stay in place. Those records are the only basis for multi-currency sales history and cannot be recovered."
+msgstr "Als dit uit staat, blijven je instellingen en de valuta en wisselkoers die bij elke bestelling zijn vastgelegd behouden. Deze gegevens vormen de enige basis voor de verkoopgeschiedenis in meerdere valuta's en kunnen niet worden hersteld."
+
+#: admin-app/src/components/tabs/DisplayOptions.jsx:104
+msgid "Live Preview"
+msgstr "Live voorbeeld"
+
+#: admin-app/src/components/tabs/DisplayOptions.jsx:138
+msgid "This is a simplified preview. The actual switcher may vary based on your theme."
+msgstr "Dit is een vereenvoudigd voorbeeld. De werkelijke valutawisselaar kan afwijken, afhankelijk van je thema."
+
+#: admin-app/src/components/tabs/DisplayOptions.jsx:147
+msgid "Switcher Appearance"
+msgstr "Weergave van valutawisselaar"
+
+#: admin-app/src/components/tabs/DisplayOptions.jsx:151
+msgid "Show flag icon"
+msgstr "Vlagicoon tonen"
+
+#: admin-app/src/components/tabs/DisplayOptions.jsx:152
+msgid "Display country flag next to currency."
+msgstr "Toon de landvlag naast de valuta."
+
+#: admin-app/src/components/tabs/DisplayOptions.jsx:162
+msgid "Show currency name"
+msgstr "Valutanaam tonen"
+
+#: admin-app/src/components/tabs/DisplayOptions.jsx:166
+msgid "Display full currency name (e.g., \"US Dollar\")."
+msgstr "Toon de volledige valutanaam (bijv. \"Amerikaanse dollar\")."
+
+#: admin-app/src/components/tabs/DisplayOptions.jsx:176
+msgid "Show currency symbol"
+msgstr "Valutasymbool tonen"
+
+#: admin-app/src/components/tabs/DisplayOptions.jsx:180
+msgid "Display currency symbol (e.g., \"$\")."
+msgstr "Toon het valutasymbool (bijv. \"$\")."
+
+#: admin-app/src/components/tabs/DisplayOptions.jsx:190
+msgid "Show currency code"
+msgstr "Valutacode tonen"
+
+#: admin-app/src/components/tabs/DisplayOptions.jsx:194
+msgid "Display ISO currency code (e.g., \"USD\")."
+msgstr "Toon de ISO-valutacode (bijv. \"USD\")."
+
+#: admin-app/src/components/tabs/DisplayOptions.jsx:204
+msgid "Switcher size"
+msgstr "Grootte van valutawisselaar"
+
+#: admin-app/src/components/tabs/DisplayOptions.jsx:226
+msgid "Product Price Widget"
+msgstr "Productprijs-widget"
+
+#: admin-app/src/components/tabs/DisplayOptions.jsx:230
+msgid "Enable product price widget"
+msgstr "Productprijs-widget inschakelen"
+
+#: admin-app/src/components/tabs/DisplayOptions.jsx:234
+msgid "Show prices in multiple currencies on product pages."
+msgstr "Toon prijzen in meerdere valuta's op productpagina's."
+
+#: admin-app/src/components/tabs/DisplayOptions.jsx:252
+msgid "Currencies to display"
+msgstr "Te tonen valuta's"
+
+#: admin-app/src/components/tabs/DisplayOptions.jsx:265
+msgid "No currencies selected yet."
+msgstr "Nog geen valuta's geselecteerd."
+
+#. translators: %s: currency code, for example EUR.
+#: admin-app/src/components/tabs/DisplayOptions.jsx:286
+#, js-format
+msgid "Remove %s from the product price widget."
+msgstr "%s verwijderen uit de productprijs-widget."
+
+#. translators: 1: how many currencies are selected. 2: the maximum, for example 5.
+#: admin-app/src/components/tabs/DisplayOptions.jsx:312
+#, js-format
+msgid "%1$d / %2$d selected"
+msgstr "%1$d / %2$d geselecteerd"
+
+#: admin-app/src/components/tabs/DisplayOptions.jsx:323
+msgid "Show flags in widget"
+msgstr "Vlaggen tonen in widget"
+
+#: admin-app/src/components/tabs/HowToUse.jsx:43
+msgid "Comma-separated codes, for example USD,EUR. Without it, the currencies chosen on the Display Options tab are used. Codes you have not configured are ignored."
+msgstr "Door komma's gescheiden codes, bijvoorbeeld USD,EUR. Zonder dit worden de valuta's gebruikt die op de tab Weergaveopties zijn gekozen. Codes die je niet hebt ingesteld, worden genegeerd."
+
+#: admin-app/src/components/tabs/HowToUse.jsx:47
+msgid "Price a specific product instead of the one being viewed."
+msgstr "Toon de prijs van een specifiek product in plaats van het product dat wordt bekeken."
+
+#: admin-app/src/components/tabs/HowToUse.jsx:51
+msgid "true or false, overriding the saved Display Options setting."
+msgstr "true of false; overschrijft de opgeslagen instelling bij Weergaveopties."
+
+#: admin-app/src/components/tabs/HowToUse.jsx:55
+msgid "Price a fixed amount instead of a product. Mainly useful for testing a layout."
+msgstr "Toon de prijs van een vast bedrag in plaats van een product. Vooral handig om een lay-out te testen."
+
+#: admin-app/src/components/tabs/HowToUse.jsx:63
+msgid "Quick start"
+msgstr "Snel aan de slag"
+
+#: admin-app/src/components/tabs/HowToUse.jsx:66
+msgid "Add a currency on the Manage Currencies tab."
+msgstr "Voeg een valuta toe op de tab Valuta's beheren."
+
+#: admin-app/src/components/tabs/HowToUse.jsx:72
+msgid "Give it a rate, or set the update interval on the Advanced tab."
+msgstr "Geef deze een koers, of stel het update-interval in op de tab Geavanceerd."
+
+#: admin-app/src/components/tabs/HowToUse.jsx:78
+msgid "Place the switcher somewhere your visitors can reach it, using one of the options below."
+msgstr "Plaats de wisselaar ergens waar je bezoekers hem kunnen bereiken, met een van de onderstaande opties."
+
+#: admin-app/src/components/tabs/HowToUse.jsx:88
+msgid "Placing the currency switcher"
+msgstr "De valutawisselaar plaatsen"
+
+#: admin-app/src/components/tabs/HowToUse.jsx:93
+msgid "Shortcode"
+msgstr "Shortcode"
+
+#: admin-app/src/components/tabs/HowToUse.jsx:98
+msgid "currency switcher shortcode"
+msgstr "shortcode voor de valutawisselaar"
+
+#. translators: 1: attribute name, 2: the three accepted values, all shown as code and not translated.
+#: admin-app/src/components/tabs/HowToUse.jsx:106
+#, js-format
+msgid "Optional attribute: %1$s, which accepts %2$s. Leaving it out uses the size saved on the Display Options tab."
+msgstr "Optioneel attribuut: %1$s, dat %2$s accepteert. Als je het weglaat, wordt de grootte gebruikt die op de tab Weergaveopties is opgeslagen."
+
+#: admin-app/src/components/tabs/HowToUse.jsx:116
+msgid "currency switcher shortcode with a size"
+msgstr "shortcode voor de valutawisselaar met een grootte"
+
+#: admin-app/src/components/tabs/HowToUse.jsx:126
+msgid "Elementor"
+msgstr "Elementor"
+
+#. translators: %s: the widget's name exactly as it appears in the Elementor panel.
+#: admin-app/src/components/tabs/HowToUse.jsx:132
+#, js-format
+msgid "Drag the %s widget from the Elementor panel onto your layout."
+msgstr "Sleep de widget %s vanuit het Elementor-paneel naar je lay-out."
+
+#: admin-app/src/components/tabs/HowToUse.jsx:145
+msgid "Navigation menu"
+msgstr "Navigatiemenu"
+
+#: admin-app/src/components/tabs/HowToUse.jsx:149
+msgid "Appearance → Menus only appears when the active theme supports menus or widgets, which most block themes do not — there, use the shortcode or the Elementor widget instead."
+msgstr "Weergave → Menu's verschijnt alleen als het actieve thema menu's of widgets ondersteunt, wat de meeste blokthema's niet doen — gebruik daar in plaats daarvan de shortcode of de Elementor-widget."
+
+#. translators: %s: the exact checkbox label shown in Appearance → Menus.
+#: admin-app/src/components/tabs/HowToUse.jsx:157
+#, js-format
+msgid "When it is available, add the %s item to a menu, and it renders as the live switcher on the front end."
+msgstr "Als het beschikbaar is, voeg je het item %s toe aan een menu; het wordt dan op de front-end weergegeven als de werkende wisselaar."
+
+#: admin-app/src/components/tabs/HowToUse.jsx:166
+msgid "It shows the same flag, symbol, code and name choices as every other placement, but always renders at the small size, regardless of the size chosen on the Display Options tab."
+msgstr "Het toont dezelfde keuzes voor vlag, symbool, code en naam als elke andere plaatsing, maar wordt altijd in de kleine grootte weergegeven, ongeacht de grootte die op de tab Weergaveopties is gekozen."
+
+#: admin-app/src/components/tabs/HowToUse.jsx:177
+msgid "Showing a product price in several currencies"
+msgstr "Een productprijs in meerdere valuta's tonen"
+
+#: admin-app/src/components/tabs/HowToUse.jsx:184
+msgid "product price list shortcode"
+msgstr "shortcode voor de productprijslijst"
+
+#: admin-app/src/components/tabs/HowToUse.jsx:192
+msgid "Attribute"
+msgstr "Attribuut"
+
+#: admin-app/src/components/tabs/HowToUse.jsx:193
+msgid "What it does"
+msgstr "Wat het doet"
+
+#. translators: %s: the widget's name exactly as it appears in the Elementor panel.
+#: admin-app/src/components/tabs/HowToUse.jsx:210
+#, js-format
+msgid "The same list is available as the %s Elementor widget."
+msgstr "Dezelfde lijst is beschikbaar als de Elementor-widget %s."
+
+#: admin-app/src/components/tabs/HowToUse.jsx:219
+msgid "If you have switched the product price widget on under Display Options, the list already appears on every product page. Adding the shortcode to a product template as well will show it twice."
+msgstr "Als je de productprijswidget onder Weergaveopties hebt ingeschakeld, verschijnt de lijst al op elke productpagina. Als je de shortcode ook aan een producttemplate toevoegt, wordt deze twee keer getoond."
+
+#: admin-app/src/components/tabs/HowToUse.jsx:227
+msgid "Block themes"
+msgstr "Blokthema's"
+
+#: admin-app/src/components/tabs/HowToUse.jsx:229
+msgid "This plugin does not provide its own block yet. Use the core Shortcode block and paste either shortcode into it. The Elementor widgets remain available if you use Elementor."
+msgstr "Deze plugin biedt nog geen eigen blok. Gebruik het standaard Shortcode-blok en plak een van beide shortcodes erin. De Elementor-widgets blijven beschikbaar als je Elementor gebruikt."
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:323
+msgid "Enabled"
+msgstr "Ingeschakeld"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:325
+msgid "Rate"
+msgstr "Koers"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:326
+msgid "Fee"
+msgstr "Opslag"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:327
+msgid "Rounding"
+msgstr "Afronding"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:328
+msgid "Order"
+msgstr "Volgorde"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:329
+msgid "Actions"
+msgstr "Acties"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:364
+msgid "Sync Rates"
+msgstr "Koersen synchroniseren"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:371
+msgid "+ New Currency"
+msgstr "+ Nieuwe valuta"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:385
+msgid "Add"
+msgstr "Toevoegen"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:391
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:397
+msgid "Base currency:"
+msgstr "Basisvaluta:"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:401
+msgid "Set in WooCommerce > Settings > General"
+msgstr "Ingesteld in WooCommerce > Instellingen > Algemeen"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:436
+msgid "No currencies configured. Click \"+ New Currency\" to add one."
+msgstr "Geen valuta's ingesteld. Klik op \"+ Nieuwe valuta\" om er een toe te voegen."
+
+#. translators: %s: currency code, for example EUR.
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:477
+#, js-format
+msgid "Enable %s"
+msgstr "%s inschakelen"
+
+#. translators: %s: currency code, for example EUR.
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:537
+#, js-format
+msgid "Rate type for %s"
+msgstr "Koerstype voor %s"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:556
+msgid "Manual"
+msgstr "Handmatig"
+
+#. translators: %s: currency code, for example EUR.
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:577
+#, js-format
+msgid "Exchange rate for %s"
+msgstr "Wisselkoers voor %s"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:612
+msgid "Try again"
+msgstr "Opnieuw proberen"
+
+#. translators: %s: the store's base currency code, for example EUR.
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:620
+#, js-format
+msgid "or set the type to Manual and enter it against %s"
+msgstr "of stel het type in op Handmatig en voer de koers in ten opzichte van %s"
+
+#. translators: %s: the store's base currency code, for example EUR.
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:646
+#, js-format
+msgid "This rate is correct for %s"
+msgstr "Deze koers is correct ten opzichte van %s"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:654
+msgid "or type a new rate and save"
+msgstr "of voer een nieuwe koers in en sla op"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:664
+msgid "Save first"
+msgstr "Eerst opslaan"
+
+#. translators: %s: currency code, for example EUR.
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:682
+#, js-format
+msgid "Fee type for %s"
+msgstr "Opslagtype voor %s"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:694
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:774
+msgid "None"
+msgstr "Geen"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:701
+msgid "Percent"
+msgstr "Percentage"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:708
+msgid "Fixed"
+msgstr "Vast"
+
+#. translators: %s: currency code, for example EUR.
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:730
+#, js-format
+msgid "Fee amount for %s"
+msgstr "Opslagbedrag voor %s"
+
+#. translators: %s: currency code, for example EUR.
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:761
+#, js-format
+msgid "Rounding mode for %s"
+msgstr "Afrondingsmethode voor %s"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:781
+msgid "Nearest"
+msgstr "Dichtstbijzijnde"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:788
+msgid "Round up"
+msgstr "Naar boven afronden"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:795
+msgid "Round down"
+msgstr "Naar beneden afronden"
+
+#. translators: %s: currency code, for example EUR.
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:818
+#, js-format
+msgid "Rounding step for %s"
+msgstr "Afrondingsstap voor %s"
+
+#. translators: %s: currency code, for example EUR.
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:845
+#, js-format
+msgid "Subtract for %s"
+msgstr "Aftrekken voor %s"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:852
+msgid "Subtract"
+msgstr "Aftrekken"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:881
+msgid "Move up"
+msgstr "Omhoog verplaatsen"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:893
+msgid "Move down"
+msgstr "Omlaag verplaatsen"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:917
+msgid "Remove"
+msgstr "Verwijderen"
+
+#. translators: %s: the store's base currency code, for example EUR.
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:931
+#, js-format
+msgid "Customer sees: not shown — this currency is hidden until its rate is based on %s"
+msgstr "Klant ziet: niet weergegeven — deze valuta is verborgen totdat de koers gebaseerd is op %s"
+
+#. translators: 1: an amount in the store's currency, for example "100,00 $". 2: the same amount converted, for example "3.518,99 ₺".
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:939
+#, js-format
+msgid "Customer sees: %1$s → %2$s"
+msgstr "Klant ziet: %1$s → %2$s"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:960
+msgid "Close"
+msgstr "Sluiten"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:961
+msgid "Edit format"
+msgstr "Format bewerken"
+
+#. translators: %s: currency code, for example TRY.
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:973
+#, js-format
+msgid "Number format for %s"
+msgstr "Getalnotatie voor %s"
+
+#. translators: %s: the store's own base-currency amount, in the store's own format, for example "100,00 $".
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:983
+#, js-format
+msgid "Store setting: %s"
+msgstr "Winkelinstelling: %s"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:994
+msgid "Symbol"
+msgstr "Symbool"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1012
+msgid "Position"
+msgstr "Positie"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1022
+msgid "Left"
+msgstr "Links"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1029
+msgid "Right"
+msgstr "Rechts"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1036
+msgid "Left, with space"
+msgstr "Links, met spatie"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1043
+msgid "Right, with space"
+msgstr "Rechts, met spatie"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1064
+msgid "Decimals"
+msgstr "Decimalen"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1083
+msgid "Decimal separator"
+msgstr "Decimaalteken"
+
+#: admin-app/src/components/tabs/ManageCurrencies.jsx:1102
+msgid "Thousand separator"
+msgstr "Scheidingsteken voor duizendtallen"
+
+#. translators: 1: number of currencies. 2: the old base currency code, for example USD.
+#: admin-app/src/lib/freshness.js:169
+#, js-format
+msgid "%1$d currency is based on the old base currency (%2$s) — hidden"
+msgid_plural "%1$d currencies are based on the old base currency (%2$s) — hidden"
+msgstr[0] "%1$d valuta is gebaseerd op de oude basisvaluta (%2$s) — verborgen"
+msgstr[1] "%1$d valuta's zijn gebaseerd op de oude basisvaluta (%2$s) — verborgen"
+
+#. translators: %d: number of currencies.
+#: admin-app/src/lib/freshness.js:180
+#, js-format
+msgid "%d currency is based on an earlier base currency — hidden"
+msgid_plural "%d currencies are based on an earlier base currency — hidden"
+msgstr[0] "%d valuta is gebaseerd op een eerdere basisvaluta — verborgen"
+msgstr[1] "%d valuta's zijn gebaseerd op een eerdere basisvaluta — verborgen"
+
+#: admin-app/src/lib/freshness.js:202
+msgid "No sync recorded yet"
+msgstr "Nog geen synchronisatie geregistreerd"
+
+#: admin-app/src/lib/freshness.js:206
+msgid "The store's base currency changed since the last sync — rates need re-syncing."
+msgstr "De basisvaluta van de winkel is gewijzigd sinds de laatste synchronisatie — de koersen moeten opnieuw gesynchroniseerd worden."
+
+#. translators: %s: a human-readable interval, for example "3 days".
+#: admin-app/src/lib/freshness.js:215
+#, js-format
+msgid "Rates last updated %s ago"
+msgstr "Koersen %s geleden voor het laatst geüpdatet"
+
+#. translators: %s: a human-readable interval, for example "2 hours".
+#: admin-app/src/lib/freshness.js:223
+#, js-format
+msgid "Rates updated %s ago"
+msgstr "Koersen %s geleden geüpdatet"
+
+#. translators: %d: number of minutes.
+#: admin-app/src/lib/freshness.js:249
+#, js-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d minuut"
+msgstr[1] "%d minuten"
+
+#. translators: %d: number of hours.
+#: admin-app/src/lib/freshness.js:259
+#, js-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d uur"
+msgstr[1] "%d uur"
+
+#. translators: %d: number of days.
+#: admin-app/src/lib/freshness.js:268
+#, js-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d dag"
+msgstr[1] "%d dagen"
+
+#. translators: %d: number of minutes.
+#: admin-app/src/lib/freshness.js:296
+#, js-format
+msgid "Rate updated %d minute ago"
+msgid_plural "Rate updated %d minutes ago"
+msgstr[0] "Koers %d minuut geleden geüpdatet"
+msgstr[1] "Koers %d minuten geleden geüpdatet"
+
+#. translators: %d: number of hours.
+#: admin-app/src/lib/freshness.js:311
+#, js-format
+msgid "Rate updated %d hour ago"
+msgid_plural "Rate updated %d hours ago"
+msgstr[0] "Koers %d uur geleden geüpdatet"
+msgstr[1] "Koers %d uur geleden geüpdatet"
+
+#. translators: %d: number of days.
+#: admin-app/src/lib/freshness.js:325
+#, js-format
+msgid "Rate updated %d day ago"
+msgid_plural "Rate updated %d days ago"
+msgstr[0] "Koers %d dag geleden geüpdatet"
+msgstr[1] "Koers %d dagen geleden geüpdatet"
+
+#: admin-app/src/lib/freshness.js:368
+msgid "Automatic updates are switched on, but no update is scheduled. Re-save this setting to schedule one."
+msgstr "Automatische updates zijn ingeschakeld, maar er is geen update gepland. Sla deze instelling opnieuw op om er een te plannen."
+
+#. translators: %s: formatted date and time of the scheduled update.
+#: admin-app/src/lib/freshness.js:387
+#, js-format
+msgid "Next update was due %s and is waiting for the next visit to the site."
+msgstr "De volgende update stond gepland voor %s en wacht op het volgende bezoek aan de site."
+
+#. translators: 1: formatted date and time. 2: human-readable duration, e.g. "2 hours".
+#: admin-app/src/lib/freshness.js:400
+#, js-format
+msgid "Next update: %1$s, about %2$s from now. It runs on the first visit to the site after that time."
+msgstr "Volgende update: %1$s, over ongeveer %2$s. Deze wordt uitgevoerd bij het eerste bezoek aan de site na dat tijdstip."
+
+#. translators: %s: the base currency code the rate was entered against, for example USD.
+#: admin-app/src/lib/freshness.js:448
+#, js-format
+msgid "Entered manually · based on %s"
+msgstr "Handmatig ingevoerd · gebaseerd op %s"
+
+#. translators: %s: the base currency code the rate is based on, for example USD.
+#: admin-app/src/lib/freshness.js:465
+#, js-format
+msgid "Sync did not return this rate · based on %s"
+msgstr "Synchronisatie heeft deze koers niet opgeleverd · gebaseerd op %s"
+
+#. translators: %s: the base currency code the rate is based on, for example USD.
+#: admin-app/src/lib/freshness.js:481
+#, js-format
+msgid "Waiting for the next sync · based on %s"
+msgstr "Wacht op de volgende synchronisatie · gebaseerd op %s"
+
+#. translators: %s: the old base currency code, for example USD.
+#: admin-app/src/lib/freshness.js:494
+#, js-format
+msgid "Based on the old base currency (%s)"
+msgstr "Gebaseerd op de oude basisvaluta (%s)"
+
+#. translators: %s: the store's base currency code, for example EUR.
+#: admin-app/src/lib/freshness.js:511
+#, js-format
+msgid "Entered manually · confirmed for %s"
+msgstr "Handmatig ingevoerd · bevestigd voor %s"
+
+#: admin-app/src/lib/freshness.js:522
+msgid "entered manually"
+msgstr "handmatig ingevoerd"
+
+#: admin-app/src/lib/freshness.js:531
+msgid "No rate yet — this currency is not shown in the store"
+msgstr "Nog geen koers — deze valuta wordt niet in de winkel getoond"
+
+#: admin-app/src/lib/freshness.js:543
+msgid "rate saved, no sync recorded"
+msgstr "koers opgeslagen, geen synchronisatie geregistreerd"
+
+#. translators: 1: the old base currency code, for example USD. 2: the new base currency code, for example EUR.
+#: admin-app/src/lib/freshness.js:686
+#, js-format
+msgid "The store's base currency changed: %1$s → %2$s"
+msgstr "De basisvaluta van de winkel is gewijzigd: %1$s → %2$s"
+
+#. translators: %s: the new base currency code, for example EUR.
+#: admin-app/src/lib/freshness.js:695
+#, js-format
+msgid "The store's base currency changed to %s"
+msgstr "De basisvaluta van de winkel is gewijzigd naar %s"
+
+#. translators: %d: number of currencies.
+#: admin-app/src/lib/freshness.js:704
+#, js-format
+msgid "%d currency is still waiting"
+msgid_plural "%d currencies are still waiting"
+msgstr[0] "%d valuta wacht nog"
+msgstr[1] "%d valuta's wachten nog"
+
+#. translators: 1: number of currencies. 2: the old base currency code(s), for example USD. 3: the new base currency code, for example EUR.
+#: admin-app/src/lib/freshness.js:715
+#, js-format
+msgid "%1$d currency still has a rate based on %2$s. To avoid wrong prices it is not used in the store, the cart or the conversion API until its rate is based on %3$s. Visitors see prices in %3$s."
+msgid_plural "%1$d currencies still have rates based on %2$s. To avoid wrong prices they are not used in the store, the cart or the conversion API until their rates are based on %3$s. Visitors see prices in %3$s."
+msgstr[0] "%1$d valuta heeft nog een koers op basis van %2$s. Om verkeerde prijzen te voorkomen, wordt deze niet gebruikt in de winkel, de winkelwagen of de conversie-API totdat de koers op %3$s is gebaseerd. Bezoekers zien prijzen in %3$s."
+msgstr[1] "%1$d valuta's hebben nog koersen op basis van %2$s. Om verkeerde prijzen te voorkomen, worden deze niet gebruikt in de winkel, de winkelwagen of de conversie-API totdat de koersen op %3$s zijn gebaseerd. Bezoekers zien prijzen in %3$s."
+
+#. translators: %s: comma-separated currency codes, for example "TRY, GBP".
+#: admin-app/src/lib/freshness.js:729
+#, js-format
+msgid "Sync rates now (%s)"
+msgstr "Koersen nu synchroniseren (%s)"
+
+#. translators: 1: number of currencies. 2: comma-separated currency codes, for example "CHF". 3: the new base currency code, for example EUR.
+#: admin-app/src/lib/freshness.js:736
+#, js-format
+msgid "%1$d manually entered rate (%2$s) is not updated by syncing. Enter it against %3$s below."
+msgid_plural "%1$d manually entered rates (%2$s) are not updated by syncing. Enter them against %3$s below."
+msgstr[0] "%1$d handmatig ingevoerde koers (%2$s) wordt niet bijgewerkt door synchronisatie. Voer deze hieronder in ten opzichte van %3$s."
+msgstr[1] "%1$d handmatig ingevoerde koersen (%2$s) worden niet bijgewerkt door synchronisatie. Voer ze hieronder in ten opzichte van %3$s."
+
+#. translators: %s: the old base currency code, for example USD.
+#: admin-app/src/lib/freshness.js:775
+#, js-format
+msgid "%s is no longer in the list. To keep selling in it, add it with + New Currency."
+msgstr "%s staat niet meer in de lijst. Om er nog in te verkopen, voeg je deze toe met + Nieuwe valuta."

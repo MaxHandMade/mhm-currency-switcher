@@ -213,29 +213,29 @@ class LanguagePackPreferenceTest extends WP_UnitTestCase {
 	}
 
 	public function test_pack_for_a_locale_the_plugin_does_not_bundle_is_used_alone(): void {
-		$this->locale = 'fr_FR';
-		$this->assertFileDoesNotExist( MHMCS_PATH . 'languages/' . self::DOMAIN . '-fr_FR.mo', 'Precondition: no bundled fr_FR catalogue.' );
+		$this->locale = 'sv_SE';
+		$this->assertFileDoesNotExist( MHMCS_PATH . 'languages/' . self::DOMAIN . '-sv_SE.mo', 'Precondition: no bundled sv_SE catalogue.' );
 		$this->write_pack(
-			self::DOMAIN . '-fr_FR.l10n.php',
+			self::DOMAIN . '-sv_SE.l10n.php',
 			"<?php
-return array( 'domain' => 'mhm-currency-switcher', 'language' => 'fr_FR', 'plural-forms' => 'nplurals=2; plural=(n > 1);', 'messages' => array( 'Currency' => 'PACK-Devise' ) );
+return array( 'domain' => 'mhm-currency-switcher', 'language' => 'sv_SE', 'plural-forms' => 'nplurals=2; plural=(n != 1);', 'messages' => array( 'Currency' => 'PACK-Valuta' ) );
 "
 		);
-		$this->assertSame( 'PACK-Devise', $this->tr( 'Currency' ) );
+		$this->assertSame( 'PACK-Valuta', $this->tr( 'Currency' ) );
 		$this->assertSame( 'Auto', $this->tr( 'Auto' ), 'No bundled catalogue to fill from: the source string stays.' );
 
 		list( $bundled ) = $this->js_fixture();
-		$fr_pack         = WP_LANG_DIR . '/plugins/' . str_replace( '-' . self::LOCALE . '-', '-fr_FR-', basename( $bundled ) );
+		$sv_pack         = WP_LANG_DIR . '/plugins/' . str_replace( '-' . self::LOCALE . '-', '-sv_SE-', basename( $bundled ) );
 		$pack            = array(
 			'domain'      => 'messages',
 			'locale_data' => array(
 				'messages' => array(
-					''       => array( 'domain' => 'messages', 'lang' => 'fr', 'plural-forms' => 'nplurals=2; plural=n > 1;' ),
-					'Remove' => array( 'PACK-Retirer' ),
+					''       => array( 'domain' => 'messages', 'lang' => 'sv', 'plural-forms' => 'nplurals=2; plural=n != 1;' ),
+					'Remove' => array( 'PACK-Ta-bort' ),
 				),
 			),
 		);
-		$this->write_pack( basename( $fr_pack ), (string) wp_json_encode( $pack ) );
+		$this->write_pack( basename( $sv_pack ), (string) wp_json_encode( $pack ) );
 		$json = load_script_textdomain( self::HANDLE, self::DOMAIN, MHMCS_PATH . 'languages' );
 		$this->assertIsString( $json );
 		$this->assertSame( $pack['locale_data']['messages'], json_decode( $json, true )['locale_data']['messages'], 'Nothing bundled to merge: the pack JSON is returned as is.' );
