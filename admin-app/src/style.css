@@ -445,6 +445,17 @@
 	align-items: flex-start;
 }
 
+.mhmcs-fee-note {
+	margin: 6px 0 0;
+	font-size: 11px;
+	line-height: 1.4;
+	color: var( --mhmcs-text-secondary );
+}
+
+.mhmcs-fee-note.mhmcs-status--warn {
+	font-weight: 600;
+}
+
 .mhmcs-rate-cell .components-select-control,
 .mhmcs-fee-cell .components-select-control,
 .mhmcs-rounding-cell .components-select-control {

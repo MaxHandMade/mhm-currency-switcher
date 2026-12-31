@@ -373,8 +373,9 @@ configured (for example `USD`), sent as part of the request URL --
 `https://api.exchangerate-api.com/v4/latest/{BASE_CURRENCY}` -- when you
 press "Sync rates" in the admin panel, when you run `wp mhmcs rates-sync`
 from the command line, and on the schedule you configure under automatic
-rate updates (hourly, twice daily, or daily). No other data from your site
-is included.
+rate updates (hourly, twice daily, or daily). If the base is not USD, a second
+request with `USD` makes small rates more exact. No other data from your
+site is included.
 
 Terms of service and privacy policy: https://www.exchangerate-api.com/terms
 (ExchangeRate-API publishes its privacy policy inside that same page rather
@@ -481,6 +482,10 @@ runtime.
 * French (fr_FR), Italian (it_IT), Brazilian Portuguese (pt_BR), Dutch (nl_NL)
   and Polish (pl_PL) translations now ship with the plugin. They are machine
   translations that a native speaker has not reviewed yet.
+* Fix: small exchange rates are more exact, for example with TRY as the base.
+* Fix: in Storefront's menu the currency list could open outside the screen.
+* New: Manage Currencies shows what a fixed fee does to the rate.
+* The documentation link opens in your language where available.
 
 = 2.4.1 =
 * New: when the shop's base currency changes, every currency whose rate is

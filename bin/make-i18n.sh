@@ -111,7 +111,15 @@ fi
 echo "[i18n] plugin detection confirmed (copyright preamble + bugs-to header)"
 
 echo "[i18n] 2/5 update-po (all locales under languages/)"
-wp i18n update-po "${POT}" languages/
+# In a copy outside the mounted folder, here and in steps 3 and 4. Given a
+# directory, WP-CLI writes into the directory it is still listing; on a Windows
+# folder mounted in the container the listing then ended after the first file.
+# Seven of the eight languages stayed behind while every step said "Success"
+# (2026-12-31).
+WORK="$(mktemp -d /tmp/i18nXXXXXX)" # No dot: WP-CLI takes "tmp.abc" for a file name.
+cp languages/*.po "${WORK}/"
+wp i18n update-po "${POT}" "${WORK}"
+cp "${WORK}"/*.po languages/
 
 # update-po carries msgids across but leaves the .po header alone, and the
 # .mo/.l10n.php compiled below read their version from the .po — so without
@@ -130,10 +138,17 @@ for po in languages/*.po; do
 done
 
 echo "[i18n] 3/5 make-mo"
-wp i18n make-mo languages/ languages/
+cp languages/*.po "${WORK}/"
+wp i18n make-mo "${WORK}" "${WORK}"
 
 echo "[i18n] 4/5 make-php"
-wp i18n make-php languages/ languages/
+wp i18n make-php "${WORK}" "${WORK}"
+for po in languages/*.po; do
+	name="$(basename "${po%.po}")"
+	# Named one by one, so that a file WP-CLI did not write stops the script.
+	cp "${WORK}/${name}.mo" "${WORK}/${name}.l10n.php" languages/
+done
+rm -rf "${WORK}"
 
 # On Windows `make-php` writes a CRLF after the opening `<?php`. The ZIP is
 # built from the working tree, not from what git normalised on commit, so

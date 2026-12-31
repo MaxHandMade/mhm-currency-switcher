@@ -25,6 +25,7 @@ import {
 	rowAction,
 	oldBaseNote,
 } from '../../lib/freshness';
+import { asTyped, fixedFeeSum } from '../../utils/fixed-fee';
 import { toFieldValue, parseFieldValue } from '../../utils/numeric-field';
 
 /**
@@ -453,6 +454,10 @@ const ManageCurrencies = ( {
 						baseCurrency,
 						savedRates[ currency.code ]
 					);
+					const feeSum = fixedFeeSum(
+						currency.rate?.value,
+						currency.fee
+					);
 
 					const rowPreview = preview[ currency.code ];
 
@@ -747,6 +752,32 @@ const ManageCurrencies = ( {
 											/>
 										) }
 									</div>
+									{ feeSum && (
+										<p className="mhmcs-fee-note">
+											{ sprintf(
+												/* translators: 1: exchange rate, 2: fixed fee, 3: their sum. For example: 0.0193 + 1 = 1.0193. */
+												__(
+													'Added to the rate, not to the price: %1$s + %2$s = %3$s.',
+													'mhm-currency-switcher'
+												),
+												asTyped( currency.rate.value ),
+												asTyped( currency.fee.value ),
+												asTyped( feeSum.sum )
+											) }
+										</p>
+									) }
+									{ feeSum?.times > 0 && (
+										<p className="mhmcs-fee-note mhmcs-status mhmcs-status--warn">
+											{ sprintf(
+												/* translators: %s: a number, for example 53. */
+												__(
+													'Prices become about %s times as high.',
+													'mhm-currency-switcher'
+												),
+												asTyped( feeSum.times )
+											) }
+										</p>
+									) }
 								</div>
 								<div
 									className="mhmcs-cell"

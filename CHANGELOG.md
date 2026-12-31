@@ -14,6 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **French (`fr_FR`), Italian (`it_IT`), Brazilian Portuguese (`pt_BR`), Dutch (`nl_NL`) and Polish (`pl_PL`) translations ship with the plugin** (`.mo`, `.l10n.php` and the admin app's JSON). Machine-translated, pending native review; every placeholder and HTML tag was checked against the source.
+- **Manage Currencies shows what a fixed fee does.** It is added to the exchange rate, not to the price, so a fee of 1 on a rate of 0.0193 makes prices about 53 times as high. Under the fee the panel now writes the sum, and from one and a half times upwards a warning with the factor. The calculation itself has not changed.
+
+### Fixed
+
+- **Small exchange rates are more exact.** The rate provider serves about three digits below 10, which is coarse for a shop with a weak base currency: with TRY as the base, 0.0193 for USD instead of 0.01933. When the base is not USD the plugin now also requests the provider's USD table and uses the rate computed from it wherever its possible rounding error is smaller. Measured 2026-12-31 against the ECB: TRY to USD from -0.215% to -0.073%, IDR to GBP from +1.02% to -0.05%. If the second request fails, or its table is of another day or differs by more than 3%, the rate is used as served.
+- **A rate of zero, or a negative one, from the provider no longer replaces the stored rate.** It is left out, as if the provider had not sent it.
+- **The currency list in a menu stays readable in Storefront.** That theme makes menu items and images `display: block`, which put the flag on top of the code; and as the first menu item the list opened outside the left edge of the screen. Such a list now opens to the other side when it fits there. In that theme's folding phone menu only one currency of three was visible, because the menu cuts off what sticks out of it; there the menu now grows with the list.
+- **The documentation link on the About tab opens in the reader's language** where the documentation is online in it (Turkish, German, Spanish), otherwise in English.
 
 ## [2.4.1] - 2026-12-13
 

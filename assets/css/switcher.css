@@ -86,15 +86,31 @@
 	display: block !important;
 }
 
+/* Set by switcher.js when a container would cut the list off. */
+.mhmcs-switcher .mhmcs-dropdown.mhmcs-dropdown--in-flow {
+	position: static !important;
+}
+
 /* Option items */
 .mhmcs-option {
-	display: flex;
 	align-items: center;
 	gap: 6px;
 	padding: 6px 10px;
 	cursor: pointer;
 	white-space: nowrap;
 	transition: background-color 0.15s ease;
+}
+
+/* Themes style every list item and image in a menu: Storefront makes both
+   `display: block`, which put the flag on top of the currency code. */
+.mhmcs-switcher .mhmcs-option {
+	display: flex !important;
+}
+
+.mhmcs-switcher .mhmcs-flag {
+	flex: none;
+	width: 20px;
+	max-width: none;
 }
 
 .mhmcs-option:hover,
@@ -173,4 +189,10 @@
 	right: 0;
 	min-width: 160px;
 	flex-direction: column !important;
+}
+
+/* Set by switcher.js when the list would begin left of the screen. */
+.menu-item.mhmcs-menu-item .mhmcs-dropdown.mhmcs-dropdown--turned {
+	left: 0;
+	right: auto;
 }

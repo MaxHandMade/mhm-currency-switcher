@@ -185,6 +185,27 @@ final class Settings {
 	}
 
 	/**
+	 * Languages the documentation site is published in, besides English.
+	 *
+	 * Only languages that are ONLINE belong here: any other path is a 404.
+	 */
+	private const DOCS_LANGUAGES = array( 'de', 'es', 'tr' );
+
+	/**
+	 * Documentation address in the reader's language, English when the site
+	 * does not have it.
+	 *
+	 * @param string $locale Locale, for example `de_DE_formal`.
+	 * @return string
+	 */
+	private static function docs_url( string $locale ): string {
+		$language = strtolower( (string) strtok( $locale, '_' ) );
+
+		return 'https://maxhandmade.github.io/mhm-currency-switcher-docs/'
+			. ( in_array( $language, self::DOCS_LANGUAGES, true ) ? $language . '/' : '' );
+	}
+
+	/**
 	 * Static content for the About tab.
 	 *
 	 * 🔴 Every URL here is plain, with NO tracking or campaign parameters, and
@@ -208,7 +229,7 @@ final class Settings {
 	private static function about_payload(): array {
 		return array(
 			'version'       => MHMCS_VERSION,
-			'docsUrl'       => 'https://maxhandmade.github.io/mhm-currency-switcher-docs/',
+			'docsUrl'       => self::docs_url( function_exists( 'get_user_locale' ) ? get_user_locale() : '' ),
 			'forumUrl'      => 'https://wordpress.org/support/plugin/mhm-currency-switcher/',
 			'issuesUrl'     => 'https://github.com/MaxHandMade/mhm-currency-switcher/issues',
 			'siteUrl'       => 'https://wpalemi.com',
