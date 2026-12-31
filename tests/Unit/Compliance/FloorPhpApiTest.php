@@ -5,15 +5,15 @@
  *
  * 🔴 The case that bought this file. `bin/check-admin-only-functions.php` was
  * added to CI in this branch with the commit message "loading-context gate --
- * CI'da". It called `str_contains()`, which is PHP 8.0. The plugin's floor is
- * 7.4 and CI's integration matrix has a 7.4 entry, so the gate died there with
+ * CI'da". It called `str_contains()`, which is PHP 8.0. The plugin's floor was
+ * then 7.4 and CI's integration matrix had a 7.4 entry, so the gate died there with
  * a fatal on its first real run -- 815 admin-only functions catalogued, canaries
  * printed, and then nothing measured. Exit 255, no findings, no verdict.
  *
  * It survived unnoticed because of a scope gap, not luck:
  *   - `phpcs.xml.dist` scans the SHIPPED files (src/, the plugin file,
  *     uninstall.php). `bin/` is not shipped, so no ruleset ever read it.
- *   - The unit suite runs on 7.4 but never executes `bin/`.
+ *   - The unit suite runs on the floor but never executes `bin/`.
  *   - The workflow only triggers on master/develop, so the branch that added
  *     the gate never ran it until a pull request was opened.
  *
@@ -21,8 +21,8 @@
  *
  * WHAT THIS TEST CAN AND CANNOT SEE
  * ---------------------------------
- * It matches a NAMED LIST of post-7.4 spellings, so it is a sieve, not a
- * compatibility analyser: an 8.0 API that is not in the list below passes. That
+ * It matches a NAMED LIST of post-8.2 spellings, so it is a sieve, not a
+ * compatibility analyser: a newer API that is not in the list below passes. That
  * limit is the honest one available without adding a PHPCompatibility
  * dependency, and the list covers what actually gets typed by habit. When the
  * floor rises, this test goes green on its own and should be deleted rather
@@ -43,20 +43,26 @@ use PHPUnit\Framework\TestCase;
 class FloorPhpApiTest extends TestCase {
 
 	/**
-	 * Spellings that do not exist on PHP 7.4, and the version that added them.
+	 * Spellings that do not exist on PHP 8.2, and the version that added them.
 	 *
 	 * @var array<string, string>
 	 */
 	private const POST_FLOOR_SPELLINGS = array(
-		'str_contains('       => '8.0',
-		'str_starts_with('    => '8.0',
-		'str_ends_with('      => '8.0',
-		'get_debug_type('     => '8.0',
-		'preg_last_error_msg(' => '8.0',
-		'fdiv('               => '8.0',
-		'array_is_list('      => '8.1',
-		'enum_exists('        => '8.1',
-		'?->'                 => '8.0',
+		'json_validate('  => '8.3',
+		'mb_str_pad('     => '8.3',
+		'str_increment('  => '8.3',
+		'str_decrement('  => '8.3',
+		'array_find('     => '8.4',
+		'array_find_key(' => '8.4',
+		'array_any('      => '8.4',
+		'array_all('      => '8.4',
+		'mb_trim('        => '8.4',
+		'mb_ltrim('       => '8.4',
+		'mb_rtrim('       => '8.4',
+		'mb_ucfirst('     => '8.4',
+		'mb_lcfirst('     => '8.4',
+		'array_first('    => '8.5',
+		'array_last('     => '8.5',
 	);
 
 	/**
@@ -99,13 +105,13 @@ class FloorPhpApiTest extends TestCase {
 	/**
 	 * The floor this test is written against is still the declared one.
 	 *
-	 * Without this the whole file becomes decoration the day the plugin moves
-	 * to PHP 8: every assertion below would keep passing while measuring a rule
+	 * Without this the whole file becomes decoration the day the floor moves
+	 * again: every assertion below would keep passing while measuring a rule
 	 * that no longer applies.
 	 *
 	 * @return void
 	 */
-	public function test_the_declared_php_floor_is_still_seven_four(): void {
+	public function test_the_declared_php_floor_is_still_eight_two(): void {
 		$header = (string) file_get_contents( $this->root() . '/mhm-currency-switcher.php' );
 
 		$this->assertSame(
@@ -114,7 +120,7 @@ class FloorPhpApiTest extends TestCase {
 			'Guard: the plugin header still declares a PHP floor.'
 		);
 		$this->assertSame(
-			'7.4',
+			'8.2',
 			$m[1],
 			'The floor moved. Re-read the list in this file against the new floor, then delete '
 				. 'this test if the list is empty rather than leaving it green and meaningless.'
@@ -182,7 +188,7 @@ class FloorPhpApiTest extends TestCase {
 		$this->assertSame(
 			array(),
 			$offenders,
-			"These run against a PHP 7.4 floor and would fatal there:\n  " . implode( "\n  ", $offenders )
+			"These run against a PHP 8.2 floor and would fatal there:\n  " . implode( "\n  ", $offenders )
 		);
 	}
 }

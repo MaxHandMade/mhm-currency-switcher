@@ -8,9 +8,9 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-2.4.1-blue" alt="Version 2.4.1">
-  <img src="https://img.shields.io/badge/WordPress-6.6%2B-21759b" alt="WordPress 6.6+">
-  <img src="https://img.shields.io/badge/WooCommerce-9.1%2B-96588a" alt="WooCommerce 9.1+">
-  <img src="https://img.shields.io/badge/PHP-7.4%2B-777bb4" alt="PHP 7.4+">
+  <img src="https://img.shields.io/badge/WordPress-7.0%2B-21759b" alt="WordPress 7.0+">
+  <img src="https://img.shields.io/badge/WooCommerce-11.1%2B-96588a" alt="WooCommerce 11.1+">
+  <img src="https://img.shields.io/badge/PHP-8.2%2B-777bb4" alt="PHP 8.2+">
   <img src="https://img.shields.io/badge/license-GPLv2%2B-green" alt="GPLv2 or later">
 </p>
 
@@ -90,13 +90,12 @@ The settings screen — currencies, then display, then the rest:
 
 ## Requirements
 
-- WordPress 6.6 or later
-- WooCommerce 9.1 or later
-- PHP 7.4 or later
+- WordPress 7.0 or later
+- WooCommerce 11.1 or later
+- PHP 8.2 or later
 
-WordPress 6.6 is a hard floor, not a guess: the settings screen is a React app
-that depends on the `react-jsx-runtime` script handle, which WordPress core only
-registers from 6.6. On 6.5 and below WordPress refuses the install.
+These are the oldest versions the automated tests run on. WordPress refuses the
+install on an older WordPress or PHP.
 
 ## Installation
 
@@ -230,22 +229,21 @@ needs nothing but Docker and matches what CI does:
 
 ```bash
 bin/test-integration-docker.sh                                    # WP latest
-PHP_VERSION=7.4 WC_VERSION=9.1.4 bin/test-integration-docker.sh 6.6
+PHP_VERSION=8.2 WC_VERSION=11.1.3 bin/test-integration-docker.sh 7.0
 ```
 
-It tests one WordPress/WooCommerce pair per run; CI runs four pairs — PHP
-7.4/WP 6.6/WC 9.1.4, PHP 8.1/WP 6.8/WC 9.8.5, PHP 8.2 and 8.4 on WP latest/WC
-latest — plus the latest pair with HPOS. The lowest pair is pinned to the
-declared floor, and every leg fails unless the WordPress and WooCommerce it
-installed are the versions it asked for. A weekly canary runs the suite on
-WordPress trunk.
+It tests one WordPress/WooCommerce pair per run; CI runs four — PHP 8.2/WP
+7.0/WC 11.1.3, PHP 8.4 and 8.5 on WP latest/WC latest, and PHP 8.2 on the latest
+pair with HPOS. The lowest pair is pinned to the declared floor, and every leg
+fails unless the WordPress and WooCommerce it installed are the versions it asked
+for. A weekly canary runs the suite on WordPress trunk.
 
 To verify the declared floor itself — which the test suite cannot, because it
 never loads an admin page — build a ZIP and open it on that version:
 
 ```bash
 python bin/build-release.py
-bin/verify-wp-floor.sh up wordpress:6.6-php8.1-apache 8150 floor-ok build/mhm-currency-switcher.2.4.1.zip
+bin/verify-wp-floor.sh up wordpress:7.0-php8.2-apache 8150 floor-ok build/mhm-currency-switcher.2.4.1.zip
 bin/verify-wp-floor.sh down floor-ok
 ```
 

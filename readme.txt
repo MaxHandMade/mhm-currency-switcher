@@ -1,14 +1,14 @@
 === MHM Currency Switcher ===
 Contributors: maxhandmade
 Tags: woocommerce, currency, multi-currency, currency switcher, exchange rate
-Requires at least: 6.6
+Requires at least: 7.0
 Tested up to: 7.2
-Requires PHP: 7.4
+Requires PHP: 8.2
 Stable tag: 2.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Requires Plugins: woocommerce
-WC requires at least: 9.1
+WC requires at least: 11.1
 WC tested up to: 11.4
 
 Multi-currency support for WooCommerce. Let your customers browse, shop, and checkout in their preferred currency with real-time exchange rates.

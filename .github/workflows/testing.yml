@@ -69,7 +69,8 @@ jobs:
         # shipped with a green "WP 6.0" tick. Real WordPress coverage now
         # lives in the `integration` job below.
         # 8.4 added 2026-09-22: production runs 8.3, hosts are moving to 8.4.
-        php: ['7.4', '8.1', '8.2', '8.3', '8.4']
+        # 8.2 is the declared floor; it is due to be dropped after 24 March 2027.
+        php: ['8.2', '8.3', '8.4', '8.5']
 
     steps:
       - name: Check out source code
@@ -118,35 +119,28 @@ jobs:
         # Read the resolved version off the "[install-wp-tests] resolved: WC"
         # line in this job's log; that number is what readme.txt's
         # "WC tested up to" is allowed to claim.
-        # The floor moved 6.0 -> 6.6 in v1.1.2 and this matrix moved with it.
-        # The admin bundle depends on the `react-jsx-runtime` script handle,
-        # which WordPress core only registers from 6.6; below that the handle
-        # is unregistered, so wp_enqueue_script drops the admin app silently
-        # and the settings screen is an empty div. Testing 6.0 after raising
-        # the floor would have covered a version we no longer claim while
-        # leaving the version we DO claim untested.
+        # The first pair is the declared floor and moves with it. WordPress 6.6
+        # is what the admin bundle technically needs (`react-jsx-runtime`); the
+        # 7.0 floor is the owner's support decision, above that.
         include:
-          - php: '7.4'
-            wp: '6.6'
-            wc: '9.1.4'
-          - php: '8.1'
-            wp: '6.8'
-            wc: '9.8.5'
+          # The floor. PHP 8.2 is due to be dropped after 24 March 2027.
           - php: '8.2'
+            wp: '7.0'
+            wc: '11.1.3'
+          - php: '8.4'
             wp: 'latest'
             wc: 'latest'
-          # The newest PHP on the current pair. Added 2026-09-22 and verified
-          # by CI (PR run), not by bin/test-integration-docker.sh.
-          - php: '8.4'
+          # The newest PHP on the current pair.
+          - php: '8.5'
             wp: 'latest'
             wc: 'latest'
           # The ubuntu-26.04 floor entry was removed 2026-11-10: ubuntu-latest
           # now resolves to 26.04 (measured: "Image: ubuntu-26.04", 26.04.1),
-          # so it duplicated the 7.4 entry, as its own comment anticipated.
+          # so it duplicated the floor entry, as its own comment anticipated.
           # HPOS, on the current pair only.
           #
           # 🔴 A DELIBERATE LIMIT, stated rather than left silent: this is a
-          # fourth entry, not a second dimension multiplied across all three.
+          # fourth entry, not a second dimension multiplied across the others.
           # Crossing them would double this job's wall clock for coverage that
           # is almost entirely redundant — HPOS is WooCommerce's current path,
           # and the storage backend is behind WC's own CRUD, which this plugin

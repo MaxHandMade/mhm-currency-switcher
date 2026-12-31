@@ -16,7 +16,7 @@ namespace MhmCurrencySwitcher\Tests\Integration;
  * from 6.9, tabindex on a list item only from 7.1. Those two are therefore set
  * by assets/js/switcher.js. Everything the PHP renderer DOES print is asserted
  * here, against real kses, so the claim in Switcher.php's escape comment is
- * measured on every matrix leg (6.6 floor, 6.8, latest, trunk) rather than
+ * measured on every matrix leg (7.0 floor, latest, trunk) rather than
  * read off one version's allowlist.
  *
  * Attribute ORDER is deliberately not asserted: WordPress 7.2's HTML-API kses

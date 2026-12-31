@@ -12,7 +12,7 @@
 #   WordPress drops a script whose dependency is unregistered — silently, no
 #   error, no log — so the settings screen was an empty page on WP 6.0–6.5 in
 #   every release from 0.3.0 to 1.1.1, while readme.txt advertised 6.0.
-#   Measured and fixed 2026-07-29; the floor is now 6.6.
+#   Measured and fixed 2026-07-29 (floor raised to 6.6; it is 7.0 today).
 #
 #   Run this whenever `Requires at least:` changes, and before any WordPress.org
 #   submission.
@@ -28,9 +28,9 @@
 #   bin/verify-wp-floor.sh down <name>
 #
 # EXAMPLE — the floor, and the version below it as a negative control:
-#   bin/verify-wp-floor.sh up wordpress:6.6-php8.1-apache 8150 floor-ok
-#   bin/verify-wp-floor.sh up wordpress:6.5-php8.1-apache 8151 floor-neg
-#   # open both in a browser, compare, then:
+#   bin/verify-wp-floor.sh up wordpress:7.0-php8.2-apache 8150 floor-ok
+#   bin/verify-wp-floor.sh up wordpress:6.9-php8.2-apache 8151 floor-neg
+#   # floor-neg should refuse the plugin install; open floor-ok in a browser, then:
 #   bin/verify-wp-floor.sh down floor-ok && bin/verify-wp-floor.sh down floor-neg
 #
 # A pass is NOT "the containers came up". A pass is: you opened
@@ -52,11 +52,11 @@ if [ "$MODE" != "up" ]; then
 	exit 1
 fi
 
-WPIMG="${1:?wp imaji gerekli, or. wordpress:6.6-php8.1-apache}"
+WPIMG="${1:?wp imaji gerekli, or. wordpress:7.0-php8.2-apache}"
 PORT="${2:?port gerekli}"
 NAME="${3:?ad gerekli}"
 ZIP="${4:-/c/tmp/plugin-builds/mhm-currency-switcher.2.1.0.zip}"
-WC_PIN="${WC_VERSION:-9.1.4}"
+WC_PIN="${WC_VERSION:-11.1.3}"
 
 [ -f "$ZIP" ] || { echo "[floor] ZIP yok: $ZIP" >&2; exit 1; }
 

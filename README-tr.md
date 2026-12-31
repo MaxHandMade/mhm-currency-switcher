@@ -8,9 +8,9 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/s%C3%BCr%C3%BCm-2.4.1-blue" alt="Sürüm 2.4.1">
-  <img src="https://img.shields.io/badge/WordPress-6.6%2B-21759b" alt="WordPress 6.6+">
-  <img src="https://img.shields.io/badge/WooCommerce-9.1%2B-96588a" alt="WooCommerce 9.1+">
-  <img src="https://img.shields.io/badge/PHP-7.4%2B-777bb4" alt="PHP 7.4+">
+  <img src="https://img.shields.io/badge/WordPress-7.0%2B-21759b" alt="WordPress 7.0+">
+  <img src="https://img.shields.io/badge/WooCommerce-11.1%2B-96588a" alt="WooCommerce 11.1+">
+  <img src="https://img.shields.io/badge/PHP-8.2%2B-777bb4" alt="PHP 8.2+">
   <img src="https://img.shields.io/badge/lisans-GPLv2%2B-green" alt="GPLv2 veya sonrası">
 </p>
 
@@ -91,14 +91,12 @@ Ayarlar ekranı — önce para birimleri, sonra görünüm, sonra gerisi:
 
 ## Gereksinimler
 
-- WordPress 6.6 veya sonrası
-- WooCommerce 9.1 veya sonrası
-- PHP 7.4 veya sonrası
+- WordPress 7.0 veya sonrası
+- WooCommerce 11.1 veya sonrası
+- PHP 8.2 veya sonrası
 
-WordPress 6.6 bir tahmin değil, kesin bir taban: ayarlar ekranı bir React
-uygulaması ve `react-jsx-runtime` script handle'ına bağımlı; WordPress çekirdeği
-onu **ancak 6.6'dan itibaren** kaydediyor. 6.5 ve altında WordPress kurulumu
-reddediyor.
+Bunlar otomatik testlerin koştuğu en eski sürümler. Daha eski bir WordPress ya
+da PHP üzerinde WordPress kurulumu reddediyor.
 
 ## Kurulum
 
@@ -234,21 +232,21 @@ koşucusu Docker'dan başka hiçbir şey istemez ve CI'ın yaptığının aynıs
 
 ```bash
 bin/test-integration-docker.sh                                    # WP en son
-PHP_VERSION=7.4 WC_VERSION=9.1.4 bin/test-integration-docker.sh 6.6
+PHP_VERSION=8.2 WC_VERSION=11.1.3 bin/test-integration-docker.sh 7.0
 ```
 
 Her koşumda tek bir WordPress/WooCommerce çifti sınanır; CI dört çift koşar —
-PHP 7.4/WP 6.6/WC 9.1.4, PHP 8.1/WP 6.8/WC 9.8.5, WP en son/WC en son üzerinde
-PHP 8.2 ve 8.4 — artı en son çift HPOS ile. En alt çift beyan edilen tabana
-sabitlidir ve her koşum, kurduğu WordPress ile WooCommerce istediği sürüm
-değilse düşer. Haftalık bir canary süiti WordPress trunk üzerinde koşar.
+PHP 8.2/WP 7.0/WC 11.1.3, WP en son/WC en son üzerinde PHP 8.4 ve 8.5, bir de en
+son çiftte HPOS ile PHP 8.2. En alt çift beyan edilen tabana sabitlidir ve her
+koşum, kurduğu WordPress ile WooCommerce istediği sürüm değilse düşer. Haftalık
+bir canary süiti WordPress trunk üzerinde koşar.
 
 Beyan edilen tabanın kendisini doğrulamak için — test süiti bunu yapamaz, çünkü
 hiç yönetim sayfası yüklemez — bir ZIP üretip o sürümde açın:
 
 ```bash
 python bin/build-release.py
-bin/verify-wp-floor.sh up wordpress:6.6-php8.1-apache 8150 floor-ok build/mhm-currency-switcher.2.4.1.zip
+bin/verify-wp-floor.sh up wordpress:7.0-php8.2-apache 8150 floor-ok build/mhm-currency-switcher.2.4.1.zip
 bin/verify-wp-floor.sh down floor-ok
 ```
 
