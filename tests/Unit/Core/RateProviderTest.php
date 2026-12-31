@@ -88,6 +88,107 @@ class RateProviderTest extends TestCase {
 	}
 
 	/**
+	 * The provider rounds rates below 10 to about three digits. For a weak
+	 * base currency that is a visible error, so those rates are computed
+	 * through the USD table. Figures as served on 2026-12-31.
+	 *
+	 * @return void
+	 */
+	public function test_small_rates_are_computed_through_the_usd_table(): void {
+		$GLOBALS['__mhmcs_test_http_get_urls'] = array();
+		$GLOBALS['__mhmcs_test_http_get_map']  = array(
+			'/latest/TRY' => $this->http_ok( array( 'rates' => array( 'TRY' => 1, 'USD' => 0.0193, 'EUR' => 0.0182, 'IDR' => 357.33 ) ) ),
+			'/latest/USD' => $this->http_ok( array( 'rates' => array( 'USD' => 1, 'TRY' => 51.74, 'EUR' => 0.943, 'IDR' => 18498.62 ) ) ),
+		);
+
+		$provider = ( new \ReflectionClass( RateProvider::class ) )->newInstanceWithoutConstructor();
+		$rates    = $provider->fetch_rates( 'TRY', true );
+
+		unset( $GLOBALS['__mhmcs_test_http_get_map'] );
+
+		$this->assertSame( 0.0193274, $rates['USD'], 'One USD in TRY has four digits, the direct rate three.' );
+		$this->assertSame( 0.0182257, $rates['EUR'] );
+		$this->assertSame( 357.33, $rates['IDR'], 'Already the more exact figure: left as served.' );
+		$this->assertEqualsWithDelta( 1.0, $rates['TRY'], 0.0 );
+	}
+
+	/**
+	 * Without a usable USD table the rates stay as the provider served them.
+	 *
+	 * @dataProvider unusable_usd_tables
+	 *
+	 * @param array<string, mixed>|null $table USD table, null = request failed.
+	 * @return void
+	 */
+	public function test_rates_stay_as_served_without_a_usable_usd_table( ?array $table ): void {
+		$served = array( 'USD' => 0.0193, 'EUR' => 0.0182 );
+		$map    = array( '/latest/TRY' => $this->http_ok( array( 'rates' => $served ) ) );
+
+		if ( null !== $table ) {
+			$map['/latest/USD'] = $this->http_ok( array( 'rates' => $table ) );
+		}
+
+		$GLOBALS['__mhmcs_test_http_get_map'] = $map;
+
+		$provider = ( new \ReflectionClass( RateProvider::class ) )->newInstanceWithoutConstructor();
+		$rates    = $provider->fetch_rates( 'TRY', true );
+
+		unset( $GLOBALS['__mhmcs_test_http_get_map'] );
+
+		$this->assertSame( $served, $rates );
+	}
+
+	/**
+	 * Tables of two different days are not combined: a rate made from both is
+	 * wrong by the day's movement, which is more than the rounding it repairs.
+	 *
+	 * @return void
+	 */
+	public function test_tables_of_different_days_are_not_combined(): void {
+		$served = array( 'USD' => 0.0193 );
+
+		$GLOBALS['__mhmcs_test_http_get_map'] = array(
+			'/latest/TRY' => $this->http_ok( array( 'date' => '2026-12-31', 'rates' => $served ) ),
+			'/latest/USD' => $this->http_ok( array( 'date' => '2026-12-30', 'rates' => array( 'USD' => 1, 'TRY' => 51.0 ) ) ),
+		);
+
+		$provider = ( new \ReflectionClass( RateProvider::class ) )->newInstanceWithoutConstructor();
+		$rates    = $provider->fetch_rates( 'TRY', true );
+
+		unset( $GLOBALS['__mhmcs_test_http_get_map'] );
+
+		$this->assertSame( $served, $rates );
+	}
+
+	/**
+	 * A zero, negative or endless rate is no rate. Passed on, it would replace
+	 * the stored one and hide the currency from the shop.
+	 *
+	 * @return void
+	 */
+	public function test_an_impossible_rate_is_left_out(): void {
+		$rates = RateProvider::parse_exchangerate_response(
+			array( 'rates' => array( 'USD' => 0, 'EUR' => -1.2, 'JPY' => '1e999', 'GBP' => 0.78 ) )
+		);
+
+		$this->assertSame( array( 'GBP' => 0.78 ), $rates );
+	}
+
+	/**
+	 * USD tables that must not touch a rate.
+	 *
+	 * @return array<string, array{0: array<string, mixed>|null}>
+	 */
+	public static function unusable_usd_tables(): array {
+		return array(
+			'request failed'      => array( null ),
+			'base missing'        => array( array( 'USD' => 1, 'EUR' => 0.943 ) ),
+			'base is zero'        => array( array( 'USD' => 1, 'EUR' => 0.943, 'TRY' => 0 ) ),
+			'figures do not agree' => array( array( 'USD' => 1, 'EUR' => 0.943, 'TRY' => 5.174 ) ),
+		);
+	}
+
+	/**
 	 * 🔴 Regression: `rawurlencode()` was lost during the ECB migration.
 	 *
 	 * `$base` comes from `CurrencyStore::get_base_currency()`, which reads

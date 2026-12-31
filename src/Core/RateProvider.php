@@ -346,7 +346,8 @@ final class RateProvider {
 		$rates = array();
 
 		foreach ( $body['rates'] as $code => $value ) {
-			if ( is_numeric( $value ) ) {
+			// A zero, negative or infinite figure would replace a good stored rate.
+			if ( is_numeric( $value ) && (float) $value > 0.0 && is_finite( (float) $value ) ) {
 				$rates[ strtoupper( (string) $code ) ] = (float) $value;
 			}
 		}
@@ -357,19 +358,87 @@ final class RateProvider {
 	/**
 	 * Fetch rates from the ExchangeRate-API (primary source).
 	 *
+	 * The USD table is fetched as well, to make small rates more exact. When
+	 * that second request fails, or its table is of another day, the rates are
+	 * used as served.
+	 *
 	 * @param string $base Base currency code (ISO 4217).
 	 * @return array<string, float> Currency code => rate map.
 	 */
 	private function fetch_from_exchangerate_api( string $base ): array {
-		$url = 'https://api.exchangerate-api.com/v4/latest/' . rawurlencode( strtoupper( $base ) );
+		$url   = 'https://api.exchangerate-api.com/v4/latest/';
+		$table = $this->do_request( $url . rawurlencode( strtoupper( $base ) ) );
+		$rates = null === $table ? array() : self::parse_exchangerate_response( $table );
 
-		$data = $this->do_request( $url );
-
-		if ( null === $data ) {
-			return array();
+		if ( empty( $rates ) || 'USD' === strtoupper( $base ) ) {
+			return $rates;
 		}
 
-		return self::parse_exchangerate_response( $data );
+		// A short wait: the rates are already there, this only sharpens them.
+		$usd = $this->do_request( $url . 'USD', 5 );
+
+		if ( null === $usd || ( $usd['date'] ?? null ) !== ( $table['date'] ?? null ) ) {
+			return $rates;
+		}
+
+		return self::refine_rates( $rates, self::parse_exchangerate_response( $usd ), $base );
+	}
+
+	/**
+	 * Replace rates the provider rounded too coarsely.
+	 *
+	 * The provider rounds to two decimals from 10 upwards and to about three
+	 * digits below. A shop with a weak base currency has only rates below 1:
+	 * for TRY the provider served 0.0193 for USD, and 51.74 the other way round,
+	 * which is 0.0193274 (measured 2026-12-31; the ECB's figure of the day before
+	 * was 0.0193415). So each rate is also computed as USD[code] / USD[base], and
+	 * the figure with the smaller possible rounding error is used.
+	 *
+	 * A computed figure more than 3% away from the served one is ignored: that
+	 * is no rounding, the two tables do not belong together.
+	 *
+	 * @param array<string, float> $rates Rates against $base, as served.
+	 * @param array<string, float> $usd   Rates against USD.
+	 * @param string               $base  Base currency code (ISO 4217).
+	 * @return array<string, float> Currency code => rate map.
+	 */
+	private static function refine_rates( array $rates, array $usd, string $base ): array {
+		$base = strtoupper( $base );
+
+		if ( ! isset( $usd[ $base ] ) ) {
+			return $rates;
+		}
+
+		$usd_base = $usd[ $base ];
+
+		$usd['USD'] = 1.0;
+
+		foreach ( $rates as $code => $rate ) {
+			if ( $code === $base || ! isset( $usd[ $code ] ) ) {
+				continue;
+			}
+
+			$cross = $usd[ $code ] / $usd_base;
+			$error = self::rounding_error( $usd_base ) + ( 'USD' === $code ? 0.0 : self::rounding_error( $usd[ $code ] ) );
+
+			if ( $error < self::rounding_error( $rate ) && abs( $cross / $rate - 1 ) <= 0.03 ) {
+				$rates[ $code ] = round( $cross, 5 - (int) floor( log10( $cross ) ) ); // Six digits.
+			}
+		}
+
+		return $rates;
+	}
+
+	/**
+	 * Relative error the provider's rounding can have caused, as an estimate.
+	 *
+	 * @param float $value Served rate, above zero.
+	 * @return float
+	 */
+	private static function rounding_error( float $value ): float {
+		$step = $value >= 10.0 ? 0.01 : max( 0.000001, 10 ** ( floor( log10( $value ) ) - 2 ) );
+
+		return $step / 2 / $value;
 	}
 
 	/**
@@ -725,14 +794,15 @@ final class RateProvider {
 	/**
 	 * Perform an HTTP GET request and return the decoded JSON body.
 	 *
-	 * @param string $url Full request URL.
+	 * @param string $url     Full request URL.
+	 * @param int    $timeout Seconds to wait.
 	 * @return array<string, mixed>|null Decoded body or null on failure.
 	 */
-	private function do_request( string $url ): ?array {
+	private function do_request( string $url, int $timeout = 10 ): ?array {
 		$response = wp_remote_get(
 			$url,
 			array(
-				'timeout'             => 10,
+				'timeout'             => $timeout,
 				'sslverify'           => true,
 				// A redirected or compromised endpoint must not be able to
 				// stream an unbounded body straight into memory. 1 MB is far

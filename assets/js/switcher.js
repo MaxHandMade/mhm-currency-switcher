@@ -344,6 +344,42 @@
 	}
 
 	/**
+	 * Keep an open list readable where it would run out of view.
+	 *
+	 * Turned round when it begins left of the screen:
+	 * In a menu the list opens towards the left, which suits a switcher at the
+	 * end of the menu. As the first item it left the screen (Storefront,
+	 * 2026-12-31). It is turned only when it then fits.
+	 *
+	 * In the flow when a container cuts it off at the bottom: folding phone
+	 * menus have `overflow: hidden`, and Storefront's showed one currency of
+	 * three. In the flow the menu grows with the list.
+	 *
+	 * @param {Element} switcher One .mhmcs-switcher element.
+	 * @param {Element} dropdown Its open list.
+	 * @return {void}
+	 */
+	function keepOnScreen(switcher, dropdown) {
+		dropdown.classList.remove('mhmcs-dropdown--turned', 'mhmcs-dropdown--in-flow');
+
+		var box = dropdown.getBoundingClientRect();
+		var screenWidth = document.documentElement.clientWidth || window.innerWidth;
+
+		if (box.left < 0 && switcher.getBoundingClientRect().left + box.width <= screenWidth) {
+			dropdown.classList.add('mhmcs-dropdown--turned');
+		}
+
+		for (var around = switcher.parentElement; around && around !== document.body; around = around.parentElement) {
+			var overflow = window.getComputedStyle(around).overflowY;
+
+			if ((overflow === 'hidden' || overflow === 'clip') && box.bottom > around.getBoundingClientRect().bottom + 1) {
+				dropdown.classList.add('mhmcs-dropdown--in-flow');
+				return;
+			}
+		}
+	}
+
+	/**
 	 * Listboxes given an id by init(), for aria-controls.
 	 *
 	 * @type {number}
@@ -408,6 +444,7 @@
 				closeAllDropdowns();
 				dropdown.classList.add('mhmcs-open');
 				button.setAttribute('aria-expanded', 'true');
+				keepOnScreen(switcher, dropdown);
 			}
 
 			function close() {

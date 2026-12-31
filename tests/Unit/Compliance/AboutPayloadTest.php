@@ -72,6 +72,44 @@ class AboutPayloadTest extends TestCase {
 	}
 
 	/**
+	 * The documentation opens in the reader's language when the site has it,
+	 * otherwise in English.
+	 *
+	 * @dataProvider documentation_languages
+	 *
+	 * @param string $locale User locale.
+	 * @param string $path   Expected path after the site's root.
+	 * @return void
+	 */
+	public function test_the_documentation_opens_in_the_readers_language( string $locale, string $path ): void {
+		$method = new ReflectionMethod( Settings::class, 'docs_url' );
+		$method->setAccessible( true );
+
+		$this->assertSame(
+			'https://maxhandmade.github.io/mhm-currency-switcher-docs/' . $path,
+			$method->invoke( null, $locale )
+		);
+	}
+
+	/**
+	 * Locales and documentation paths.
+	 *
+	 * @return array<string, array{0: string, 1: string}>
+	 */
+	public static function documentation_languages(): array {
+		return array(
+			'Turkish'                => array( 'tr_TR', 'tr/' ),
+			'German, formal'         => array( 'de_DE_formal', 'de/' ),
+			'Austrian German'        => array( 'de_AT', 'de/' ),
+			'Mexican Spanish'        => array( 'es_MX', 'es/' ),
+			'English'                => array( 'en_US', '' ),
+			'no documentation in it' => array( 'ja', '' ),
+			'code that starts alike' => array( 'tru', '' ),
+			'empty'                  => array( '', '' ),
+		);
+	}
+
+	/**
 	 * Nothing on that tab talks to a server.
 	 *
 	 * The payload is the tab's whole data source, so if every value is a

@@ -423,6 +423,48 @@ describe( 'switcher keyboard operation', () => {
 		expect( focused( page ).closest( '.mhmcs-switcher' ).id ).toBe( 'two' );
 	} );
 
+	/*
+	 * Measured in Storefront (2026-12-31): the menu variant opens towards the
+	 * left, and as the first menu item its list began 43px left of the screen.
+	 */
+	test.each( [
+		[ 'runs out on the left', { left: -43, right: 117 }, true ],
+		[ 'fits', { left: 300, right: 460 }, false ],
+		[ 'would run out on the right instead', { left: -5, right: 1000 }, false ],
+	] )( 'a list that %s is turned round only when that helps', async ( name, box, turned ) => {
+		const page = await boot();
+		const list = page.document.querySelector( '.mhmcs-dropdown' );
+		const holder = page.document.querySelector( '.mhmcs-switcher' );
+
+		list.getBoundingClientRect = () => ( { ...box, width: box.right - box.left } );
+		holder.getBoundingClientRect = () => ( { left: 42, right: 117, width: 75 } );
+
+		button( page ).click();
+		expect( list.classList.contains( 'mhmcs-dropdown--turned' ) ).toBe( turned );
+	} );
+
+	test.each( [
+		[ 'a container that hides what sticks out', 'hidden', 200, true ],
+		[ 'a container with room for it', 'hidden', 400, false ],
+		[ 'a container that shows what sticks out', 'visible', 200, false ],
+	] )( 'an open list in %s', async ( name, overflow, bottom, inFlow ) => {
+		const page = await boot();
+		const list = page.document.querySelector( '.mhmcs-dropdown' );
+		const around = page.document.querySelector( '.mhmcs-switcher' ).parentElement;
+
+		// boot() may put the switcher straight into the body, which is the
+		// screen and not a container.
+		const container = page.document.createElement( 'div' );
+		around.insertBefore( container, around.firstChild );
+		container.appendChild( page.document.querySelector( '.mhmcs-switcher' ) );
+		container.style.overflowY = overflow;
+		container.getBoundingClientRect = () => ( { left: 0, bottom } );
+		list.getBoundingClientRect = () => ( { left: 0, right: 160, width: 160, bottom: 300 } );
+
+		button( page ).click();
+		expect( list.classList.contains( 'mhmcs-dropdown--in-flow' ) ).toBe( inFlow );
+	} );
+
 	test( 'a mouse click still opens the list WITHOUT stealing focus into it', async () => {
 		const page = await boot();
 
