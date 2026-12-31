@@ -4,8 +4,8 @@
  * Plugin URI:        https://wpalemi.com/currency-switcher/
  * Description:       Multi-currency support for WooCommerce with real-time exchange rates and seamless checkout integration.
  * Version:           2.4.1
- * Requires at least: 6.6
- * Requires PHP:      7.4
+ * Requires at least: 7.0
+ * Requires PHP:      8.2
  * Author:            MaxHandMade
  * Author URI:        https://wpalemi.com
  * License:           GPLv2 or later
@@ -13,7 +13,7 @@
  * Text Domain:       mhm-currency-switcher
  * Domain Path:       /languages
  * Requires Plugins:  woocommerce
- * WC requires at least: 9.1
+ * WC requires at least: 11.1
  * WC tested up to:   11.4
  *
  * @package MhmCurrencySwitcher

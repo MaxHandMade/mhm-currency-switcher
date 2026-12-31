@@ -210,7 +210,7 @@ final class Switcher {
 		 * aria-haspopup, aria-controls and the options' tabindex are set by
 		 * assets/js/switcher.js, not here: this markup passes wp_kses_post(),
 		 * which strips aria-haspopup on a button before WordPress 6.9 and
-		 * tabindex on a list item before 7.1 (the plugin supports 6.6). They
+		 * tabindex on a list item before 7.1 (the plugin supports 7.0). They
 		 * only mean something once that script is running anyway.
 		 */
 		$html .= '<button class="mhmcs-selected" type="button" aria-expanded="false">';
@@ -252,8 +252,8 @@ final class Switcher {
 		 * data-* and aria-* and role included. Which attributes survive differs
 		 * by WordPress version, so the ones printed above are asserted against
 		 * real kses on every CI matrix leg by SwitcherAccessibleMarkupTest
-		 * (aria-haspopup and tabindex are not on that list on the 6.6 floor,
-		 * which is why the script sets them). It is here because the shape is
+		 * (tabindex is not on that list on the 7.0 floor, which is why the
+		 * script sets it, along with aria-haspopup). It is here because the shape is
 		 * what a reviewer reads, and "the callback's RETURN value is unescaped"
 		 * is the single most repeated rejection class in this house's WP.org
 		 * history -- three rounds running on another plugin. WordPress's own rule

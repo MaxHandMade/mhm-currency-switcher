@@ -922,7 +922,7 @@ final class CacheCompatDiagnostic {
 	 * option and asserts the meta written is the stored one.
 	 *
 	 * No native return type: WP_Error and WP_REST_Response share no common
-	 * ancestor, and this plugin's floor is PHP 7.4 (no union return types).
+	 * ancestor. (A union type is possible on the PHP 8.2 floor; none is used.)
 	 * WordPress's own REST callbacks are typed the same way for the same
 	 * reason — rest_ensure_response() is what normalises either into an
 	 * HTTP response once WP_REST_Server actually dispatches this.

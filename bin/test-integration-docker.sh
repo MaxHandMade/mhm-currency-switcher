@@ -14,7 +14,7 @@
 #   bin/test-integration-docker.sh [wp-version]
 #
 # Env overrides:
-#   PHP_VERSION   PHP image tag to test against (default: 7.4, the
+#   PHP_VERSION   PHP image tag to test against (default: 8.2, the
 #                 plugin's "Requires PHP" floor -- see mhm-currency-switcher.php)
 #   WC_VERSION    WooCommerce version to install (default: latest)
 #
@@ -29,7 +29,7 @@ CYAN="\033[0;36m"
 RESET="\033[0m"
 
 WP_VERSION=${1:-latest}
-PHP_VERSION=${PHP_VERSION:-7.4}
+PHP_VERSION=${PHP_VERSION:-8.2}
 WC_VERSION=${WC_VERSION:-latest}
 
 # --- Resolve the repo root as a path Docker Desktop can bind-mount -------

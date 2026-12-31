@@ -1309,10 +1309,9 @@ final class RestAPI {
 	 * @return array{value: float, reason: string|null}
 	 */
 	private static function sanitize_numeric( $raw, float $default, bool $allow_negative ): array {
-		// Trimmed first so the answer does not depend on the PHP version:
-		// `is_numeric( '0.92 ' )` is false on 7.4 — the plugin's floor — and
-		// true from 8.0 on. Untrimmed, the same submission would be stored on
-		// one host and corrected to 0 on another.
+		// Trimmed first so surrounding whitespace never changes the answer:
+		// `is_numeric()` accepts it unevenly (PHP 7.x rejected a trailing
+		// space).
 		$raw = is_string( $raw ) ? trim( $raw ) : $raw;
 
 		if ( ! is_numeric( $raw ) ) {

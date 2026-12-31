@@ -34,9 +34,9 @@ WooCommerce mağazanızda birden fazla para birimini desteklemenizi sağlayan d�
 
 | Gereksinim | Minimum Sürüm |
 |-----------|---------------|
-| WordPress | 6.6 |
-| PHP | 7.4 |
-| WooCommerce | 9.1 (11.1 ile test edildi) |
+| WordPress | 7.0 |
+| PHP | 8.2 |
+| WooCommerce | 11.1 |
 
 ### Kurulum Adımları
 

@@ -2,8 +2,8 @@
 /**
  * The admin bundle's script dependencies are a floor decision, not a detail.
  *
- * The plugin's "Requires at least: 6.6" exists because the bundle depends on
- * `react-jsx-runtime`, which core first registers in 6.6. An unregistered
+ * The bundle depends on `react-jsx-runtime`, which core first registers in 6.6,
+ * so 6.6 is the lowest floor it can ever have (the declared one is higher). An unregistered
  * dependency makes wp_enqueue_script() emit nothing at all — no error, no
  * console message — which is how the settings screen was a blank div on WP
  * 6.0–6.5 for every release from v0.3.0 to v1.1.1 while every one of them
@@ -33,7 +33,7 @@
  * rebuilds it. Delete this test and the CI step still rebuilds and diffs, but
  * nothing pins the resulting handle LIST to what the plugin's declared floor
  * can actually serve — a rebuilt-and-committed bundle with a new, correctly
- * committed `wp-date` dependency would pass CI and still break WP 6.6. If you
+ * committed `wp-date` dependency would pass CI and still break the declared floor. If you
  * are looking at removing either one, read the other first.
  *
  * @package MhmCurrencySwitcher\Tests\Unit\Compliance

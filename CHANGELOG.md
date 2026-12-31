@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The minimum versions are now WordPress 7.0, WooCommerce 11.1 and PHP 8.2** (they were 6.6, 9.1 and 7.4): sites on an older WordPress or PHP keep their current version and cannot install the update, and shops on an older WooCommerce should update WooCommerce before updating this plugin.
+
 ### Added
 
 - **French (`fr_FR`), Italian (`it_IT`), Brazilian Portuguese (`pt_BR`), Dutch (`nl_NL`) and Polish (`pl_PL`) translations ship with the plugin** (`.mo`, `.l10n.php` and the admin app's JSON). Machine-translated, pending native review; every placeholder and HTML tag was checked against the source.

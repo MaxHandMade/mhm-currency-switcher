@@ -503,8 +503,8 @@ final class RateProvider {
 	 * "file:///etc/hosts"` entity makes the whole document unparsable,
 	 * it does not leak the file's contents). What this method does NOT
 	 * additionally guard against is entity SUBSTITUTION itself: that has
-	 * been off by default since libxml 2.9.0 (2012), and PHP 7.4 — this
-	 * plugin's floor — shipped in 2019, long after every supported
+	 * been off by default since libxml 2.9.0 (2012), and even PHP 7.4
+	 * shipped in 2019, long after every supported
 	 * distribution had moved past libxml < 2.9. An explicit
 	 * libxml_disable_entity_loader() call was tried here and removed: it
 	 * protects a practically empty set of installs while adding a
