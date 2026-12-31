@@ -5,6 +5,12 @@ All notable changes to the MHM Currency Switcher plugin will be documented in th
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **French (`fr_FR`), Italian (`it_IT`), Brazilian Portuguese (`pt_BR`), Dutch (`nl_NL`) and Polish (`pl_PL`) translations ship with the plugin** (`.mo`, `.l10n.php` and the admin app's JSON). Machine-translated, pending native review; every placeholder and HTML tag was checked against the source.
+
 ## [2.4.1] - 2026-12-13
 
 ### Added
