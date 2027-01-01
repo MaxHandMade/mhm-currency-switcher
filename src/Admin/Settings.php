@@ -185,11 +185,22 @@ final class Settings {
 	}
 
 	/**
-	 * Languages the documentation site is published in, besides English.
+	 * Languages the documentation site is published in, besides English, and
+	 * each one's path there. Paths are case sensitive.
 	 *
 	 * Only languages that are ONLINE belong here: any other path is a 404.
+	 * Every Portuguese locale gets the Brazilian text, the only one there is.
 	 */
-	private const DOCS_LANGUAGES = array( 'de', 'es', 'tr' );
+	private const DOCS_LANGUAGES = array(
+		'de' => 'de',
+		'es' => 'es',
+		'fr' => 'fr',
+		'it' => 'it',
+		'nl' => 'nl',
+		'pl' => 'pl',
+		'pt' => 'pt-BR',
+		'tr' => 'tr',
+	);
 
 	/**
 	 * Documentation address in the reader's language, English when the site
@@ -202,7 +213,7 @@ final class Settings {
 		$language = strtolower( (string) strtok( $locale, '_' ) );
 
 		return 'https://maxhandmade.github.io/mhm-currency-switcher-docs/'
-			. ( in_array( $language, self::DOCS_LANGUAGES, true ) ? $language . '/' : '' );
+			. ( isset( self::DOCS_LANGUAGES[ $language ] ) ? self::DOCS_LANGUAGES[ $language ] . '/' : '' );
 	}
 
 	/**
