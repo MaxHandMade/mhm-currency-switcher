@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **French (`fr_FR`), Italian (`it_IT`), Brazilian Portuguese (`pt_BR`), Dutch (`nl_NL`) and Polish (`pl_PL`) translations ship with the plugin** (`.mo`, `.l10n.php` and the admin app's JSON). Machine-translated, pending native review; every placeholder and HTML tag was checked against the source.
-- **Manage Currencies shows what a fixed fee does.** It is added to the exchange rate, not to the price, so a fee of 1 on a rate of 0.0193 makes prices about 53 times as high. Under the fee the panel now writes the sum, and from one and a half times upwards a warning with the factor. The calculation itself has not changed.
+- **Manage Currencies shows what a fixed fee does.** It is added to the exchange rate, not to the price, so a fee of 1 on a rate of 0.0193 makes prices about 53 times as high. Under a fee above zero the panel now writes the sum, and from one and a half times upwards a warning with the factor. The calculation itself has not changed.
 
 ### Fixed
 
@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The currency list in a menu stays readable in Storefront.** That theme makes menu items and images `display: block`, which put the flag on top of the code; and as the first menu item the list opened outside the left edge of the screen. Such a list now opens to the other side when it fits there. In that theme's folding phone menu only one currency of three was visible, because the menu cuts off what sticks out of it; there the menu now grows with the list.
 - **The documentation link on the About tab opens in the reader's language** where the documentation is online in it (Turkish, German, Spanish, French, Italian, Brazilian Portuguese, Dutch, Polish), otherwise in English. The line next to it named four languages; it now names all nine.
 - **The currency list is no longer stretched in Astra's menu.** Astra gives its header menu a line height of 80px and the list inherited it: 92px per row, 370px for four currencies. The rows now use the button's line height.
+- **A variable product's price range follows a change of the base currency.** WooCommerce keeps that range for up to 30 days, and the plugin did not add the base currency to what tells two ranges apart. A shop that made one of its listed currencies the new base could go on advertising the range converted from the old base, mostly to logged-in customers: a product at 55–60 TRY was shown at 2,852–3,112. The cart always charged the right price.
 - **The settings tabs fit on a phone.** At 375px the five tabs made the page 455px wide, so it scrolled sideways and the last tab was off screen. They now go on to a second line.
 
 ## [2.4.1] - 2026-12-13

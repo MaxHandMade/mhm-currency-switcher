@@ -394,6 +394,8 @@ runtime.
 * The documentation link opens in your language where available.
 * Fix: in Astra's menu the currency list was several times too tall.
 * Fix: on a phone the last settings tab was outside the screen.
+* Fix: after the base currency changed, a variable product could keep showing
+  its old price range.
 
 = 2.4.1 =
 * New: when the shop's base currency changes, every currency whose rate is

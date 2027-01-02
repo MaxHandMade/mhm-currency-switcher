@@ -355,7 +355,7 @@ final class PriceFilter {
 		 * one was missed. A key that already contains what the amounts depend on
 		 * cannot go stale: a changed rate simply produces a different bucket.
 		 *
-		 * Four components, and each earned its place by being something the
+		 * Five components, and each earned its place by being something the
 		 * cached AMOUNTS depend on:
 		 *
 		 * - the effective rate, fee included;
@@ -371,7 +371,11 @@ final class PriceFilter {
 		 *   reads like one. WooCommerce writes these buckets through
 		 *   `wc_format_decimal( $price, wc_get_price_decimals() )`, and this
 		 *   plugin filters `wc_get_price_decimals` at priority 100 to the
-		 *   currency's own value — so the stored number itself changes with it.
+		 *   currency's own value — so the stored number itself changes with it;
+		 * - the base currency. A currency that becomes the base stops being
+		 *   converted, but its row keeps the rate it had under the old base, so
+		 *   everything above stays the same and the range converted from the old
+		 *   base would be served as the new base range.
 		 *
 		 * The rest of the format block — symbol, position, separators — stays
 		 * out: those change how an amount is rendered, not what it is, and
@@ -388,6 +392,7 @@ final class PriceFilter {
 			. ':' . (string) ( $rounding['value'] ?? 0 )
 			. ':' . (string) ( $rounding['subtract'] ?? 0 );
 		$hash[] = 'd:' . (string) ( $format['decimals'] ?? '' );
+		$hash[] = 'b:' . $this->store->get_base_currency();
 
 		return $hash;
 	}
