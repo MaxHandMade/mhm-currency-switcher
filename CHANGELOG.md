@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.0] - 2027-01-02
+
 ### Changed
 
 - **The plugin's name is now "MHM Currency Switcher – Multi Currency for WooCommerce"** on the Plugins screen and on WordPress.org. The slug, the text domain and the name inside the settings screen are unchanged. The descriptions no longer call the exchange rates "real-time": they are fetched on demand or on a schedule.
