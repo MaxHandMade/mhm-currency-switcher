@@ -1,7 +1,8 @@
 === MHM Currency Switcher: older release notes ===
 
 Release notes up to version 2.3.2. The notes of newer versions are in
-readme.txt, which is also what the WordPress.org page shows.
+readme.txt, which is also what the WordPress.org page shows. Where an old note
+says "Known limits", it means that section of readme.txt.
 
 == Changelog ==
 

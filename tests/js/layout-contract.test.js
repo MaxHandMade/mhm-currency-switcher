@@ -5,9 +5,9 @@
 /**
  * Two layout rules that broke in a real browser, pinned on the shipped CSS.
  *
- * jsdom has no layout, so nothing here measures pixels. It resolves the
- * cascade: the shipped stylesheet is loaded next to the theme or core rule it
- * has to live with, and the computed value on the element is what is checked.
+ * jsdom has no layout, so nothing here measures pixels, and it does not
+ * inherit line-height. What is checked is that the shipped stylesheet declares
+ * the value on the element itself; the result on screen needs a browser.
  *
  * @package MhmCurrencySwitcher
  */

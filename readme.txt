@@ -230,16 +230,17 @@ of the documentation explains each one.
   first visitor's currency.
 * Prices are converted on the server for logged-in visitors. If you cache at the
   edge, make sure your cache never serves those pages to others.
-* A `?currency=EUR` link applies to that page view only, and your cache stores
-  each such address separately.
+* A `?currency=EUR` link applies to that page view only, and not to a visitor
+  who has already chosen a currency. Caches usually store each such address
+  separately.
 * Switching the mode off converts displayed prices on the server again. Admin
   screens, scheduled tasks and, unless a request asks for a currency, the
   `wc/v3` REST API stay in the base currency either way.
 * WooCommerce Analytics adds up orders in different currencies without
   converting them. Each order keeps its own currency and exchange rate.
 * Check your rates yourself if the base currency was changed while the plugin
-  was inactive or by a database import. Also check manual rates entered before
-  2.4.1 if you have changed the base currency since.
+  was inactive or by a database import. Also check your manual rates if you
+  changed the base currency before updating to 2.4.1.
 
 == Screenshots ==
 

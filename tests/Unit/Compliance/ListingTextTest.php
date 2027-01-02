@@ -76,7 +76,8 @@ class ListingTextTest extends TestCase {
 	 */
 	private function versions( string $file, string $section ): array {
 		$body = $this->capture( '/^== ' . $section . ' ==\n(.*?)(?=^== |\z)/ms', $this->source( $file ) );
-		preg_match_all( '/^= (\d+\.\d+\.\d+) =$/m', $body, $found );
+		// A heading counts only when a note follows it.
+		preg_match_all( '/^= (\d+\.\d+\.\d+) =\n[^=\s]/m', $body, $found );
 		$this->assertNotEmpty( $found[1], "{$file} has no versions under {$section}: the scan is broken." );
 
 		return $found[1];
@@ -92,6 +93,7 @@ class ListingTextTest extends TestCase {
 
 		$this->assertSame( $name, $this->capture( '/\A=== (.+) ===\n/', $this->source( 'readme.txt' ) ) );
 		$this->assertStringStartsWith( 'MHM Currency Switcher', $name );
+		$this->assertStringEndsWith( 'for WooCommerce', $name, 'WordPress.org allows the trademark only in this form.' );
 		$this->assertSame( 'mhm-currency-switcher', $this->header( 'Text Domain' ) );
 	}
 
@@ -158,6 +160,11 @@ class ListingTextTest extends TestCase {
 
 		$this->assertSame( array(), array_values( array_intersect( $recent, $older ) ), 'In both files.' );
 		$this->assertSame( array(), array_values( array_diff( $released[1], $recent, $older ) ), 'In neither file.' );
+
+		// Upgrade notices exist since 2.2.0, and follow their version's notes.
+		$noticed = static fn( array $versions ): array => array_values( array_filter( $versions, static fn( string $version ): bool => version_compare( $version, '2.2.0', '>=' ) ) );
+		$this->assertSame( $noticed( $recent ), $this->versions( 'readme.txt', 'Upgrade Notice' ) );
+		$this->assertSame( $noticed( $older ), $this->versions( 'changelog.txt', 'Upgrade Notice' ) );
 		$this->assertStringContainsString( '/changelog.txt', $this->source( 'readme.txt' ), 'The readme must say where the older notes are.' );
 	}
 }
