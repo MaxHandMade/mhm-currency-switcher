@@ -142,7 +142,7 @@ class ReadmeLengthBudgetTest extends TestCase {
 					$section,
 					intdiv( self::pieces( $sections[ $section ] ) + 1, 2 ),
 					$words,
-					'description' === $section ? 'Description also carries every section WordPress.org does not know (Known limits, External services, Source code): move text into the FAQ or shorten it.' : 'Shorten it (older changelog entries can move to CHANGELOG.md).'
+					'description' === $section ? 'Description also carries every section WordPress.org does not know (Known limits, External services, Source code): move text into the FAQ or shorten it.' : 'Shorten it (older changelog entries move to changelog.txt).'
 				)
 			);
 		}

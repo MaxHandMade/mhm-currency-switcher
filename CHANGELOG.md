@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The plugin's name is now "MHM Currency Switcher – Multi Currency for WooCommerce"** on the Plugins screen and on WordPress.org. The slug, the text domain and the name inside the settings screen are unchanged. The descriptions no longer call the exchange rates "real-time": they are fetched on demand or on a schedule.
+- **`readme.txt` is shorter.** Release notes up to 2.3.2 moved to the new `changelog.txt`, which ships with the plugin, and "Known limits" is a summary that links to the full page in the documentation.
 - **The minimum versions are now WordPress 7.0, WooCommerce 11.1 and PHP 8.2** (they were 6.6, 9.1 and 7.4): sites on an older WordPress or PHP keep their current version and cannot install the update, and shops on an older WooCommerce should update WooCommerce before updating this plugin.
 
 ### Added
@@ -22,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A rate of zero, or a negative one, from the provider no longer replaces the stored rate.** It is left out, as if the provider had not sent it.
 - **The currency list in a menu stays readable in Storefront.** That theme makes menu items and images `display: block`, which put the flag on top of the code; and as the first menu item the list opened outside the left edge of the screen. Such a list now opens to the other side when it fits there. In that theme's folding phone menu only one currency of three was visible, because the menu cuts off what sticks out of it; there the menu now grows with the list.
 - **The documentation link on the About tab opens in the reader's language** where the documentation is online in it (Turkish, German, Spanish, French, Italian, Brazilian Portuguese, Dutch, Polish), otherwise in English.
+- **The currency list is no longer stretched in Astra's menu.** Astra gives its header menu a line height of 80px and the list inherited it: 92px per row, 370px for four currencies. The rows now use the button's line height.
+- **The settings tabs fit on a phone.** At 375px the five tabs made the page 455px wide, so it scrolled sideways and the last tab was off screen. They now go on to a second line.
 
 ## [2.4.1] - 2026-12-13
 

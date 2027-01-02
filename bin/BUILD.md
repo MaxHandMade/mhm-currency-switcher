@@ -164,8 +164,8 @@ React bundle: YES
 
 ### ZIP'in içinde olanlar (331 dosya ~ 0.73 MB — v1.1.1'de ölçüldü)
 
-Kök seviyede **yalnız dört dosya**: `mhm-currency-switcher.php`, `readme.txt`,
-`uninstall.php`, `LICENSE`. (`README.md` 2.1.0'da paketten cikti.) Geri kalani dizinler:
+Kök seviyede **yalnız beş dosya**: `mhm-currency-switcher.php`, `readme.txt`,
+`changelog.txt` (eski sürüm notları), `uninstall.php`, `LICENSE`. (`README.md` 2.1.0'da paketten cikti.) Geri kalani dizinler:
 
 - `src/` — tüm PHP class'ları
 - `admin-app/build/` — **production React bundle (zorunlu runtime)**
@@ -192,11 +192,14 @@ Kök seviyede **yalnız dört dosya**: `mhm-currency-switcher.php`, `readme.txt`
 Release'i öne almak, doğrulanmamış bir asset'i indirilebilir yapar.
 
 ```bash
-# 1. Versiyonu bump et — ALTI yer, hiçbirini atlama:
+# 1. Versiyonu bump et — YEDİ yer, hiçbirini atlama:
 #    - mhm-currency-switcher.php  header "Version:"
 #    - mhm-currency-switcher.php  define MHMCS_VERSION
 #    - readme.txt                 Stable tag
-#    - readme.txt                 "== Changelog ==" altına yeni "= X.Y.Z =" bloğu
+#    - readme.txt                 "== Changelog ==" altına yeni "= X.Y.Z =" bloğu;
+#                                 en eski sürümün notu changelog.txt'nin başına taşınır
+#    - readme.txt                 "== Upgrade Notice ==" için de aynısı: yeni blok eklenir,
+#                                 en eskisi changelog.txt'deki aynı bölümün başına taşınır
 #    - CHANGELOG.md               yeni "## [X.Y.Z]" girdisi
 #    - languages/*.pot ve *.po    Project-Id-Version
 #      Sonra kataloğu YENİDEN DERLE (make-mo + make-php + make-json): .mo ve

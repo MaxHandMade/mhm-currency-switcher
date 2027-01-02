@@ -1,6 +1,6 @@
 {
 	"name": "maxhandmade/mhm-currency-switcher",
-	"description": "Multi-currency support for WooCommerce with real-time exchange rates and seamless checkout integration.",
+	"description": "Currency switcher for WooCommerce: show prices and check out in the customer's currency, with automatic exchange rates.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
 	"authors": [

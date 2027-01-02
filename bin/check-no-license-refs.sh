@@ -16,7 +16,7 @@ STATUS=0
 # readme.txt is just as much a Guideline 5 violation as one in src/ — and
 # readme.txt is the first thing a WP.org reviewer reads.
 SCAN_PHP="src/ mhm-currency-switcher.php uninstall.php templates/"
-SCAN_ALL="src/ mhm-currency-switcher.php uninstall.php templates/ admin-app/src/ readme.txt"
+SCAN_ALL="src/ mhm-currency-switcher.php uninstall.php templates/ admin-app/src/ readme.txt changelog.txt"
 
 check() {
 	local label="$1"
