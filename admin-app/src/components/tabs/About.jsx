@@ -75,11 +75,13 @@ const About = ( { about } ) => {
 							 * Then said "English and Turkish." after the site
 							 * added German and Spanish (2026-11-24): measured
 							 * 2026-11-28, / /tr/ /de/ /es/ all answer 200 with
-							 * html lang en-US, tr-TR, de-DE, es-ES. When the
+							 * html lang en-US, tr-TR, de-DE, es-ES. French, Italian,
+							 * Brazilian Portuguese, Dutch and Polish joined them;
+							 * all nine measured 2027-01-02. When the
 							 * docs gain a language, this line changes with it.
 							 */ }
 							{ __(
-								'English, Turkish, German and Spanish.',
+								'English, Turkish, German, Spanish, French, Italian, Portuguese (Brazil), Dutch and Polish.',
 								'mhm-currency-switcher'
 							) }
 						</span>

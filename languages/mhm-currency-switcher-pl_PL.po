@@ -7,7 +7,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-02T04:14:35+00:00\n"
+"POT-Creation-Date: 2027-01-02T05:02:59+00:00\n"
 "PO-Revision-Date: 2026-12-31 00:08+0000\n"
 "Language: pl_PL\n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
@@ -519,35 +519,35 @@ msgstr "Pomoc i zasoby"
 msgid "Documentation"
 msgstr "Dokumentacja"
 
-#: admin-app/src/components/tabs/About.jsx:81
-msgid "English, Turkish, German and Spanish."
-msgstr "Angielski, turecki, niemiecki i hiszpański."
+#: admin-app/src/components/tabs/About.jsx:83
+msgid "English, Turkish, German, Spanish, French, Italian, Portuguese (Brazil), Dutch and Polish."
+msgstr "Angielski, turecki, niemiecki, hiszpański, francuski, włoski, portugalski (Brazylia), niderlandzki i polski."
 
-#: admin-app/src/components/tabs/About.jsx:89
+#: admin-app/src/components/tabs/About.jsx:91
 msgid "Support forum on WordPress.org"
 msgstr "Forum wsparcia na WordPress.org"
 
-#: admin-app/src/components/tabs/About.jsx:97
+#: admin-app/src/components/tabs/About.jsx:99
 msgid "Report a bug on GitHub"
 msgstr "Zgłoś błąd na GitHubie"
 
-#: admin-app/src/components/tabs/About.jsx:107
+#: admin-app/src/components/tabs/About.jsx:109
 msgid "Developer"
 msgstr "Autor"
 
-#: admin-app/src/components/tabs/About.jsx:111
+#: admin-app/src/components/tabs/About.jsx:113
 msgid "wpalemi.com"
 msgstr "wpalemi.com"
 
-#: admin-app/src/components/tabs/About.jsx:125
+#: admin-app/src/components/tabs/About.jsx:127
 msgid "Another plugin from us"
 msgstr "Inna nasza wtyczka"
 
-#: admin-app/src/components/tabs/About.jsx:131
+#: admin-app/src/components/tabs/About.jsx:133
 msgid "MHM Rentiva turns WordPress into a vehicle rental site: fleet, availability, bookings and payments. Free on WordPress.org."
 msgstr "MHM Rentiva zmienia WordPressa w witrynę wypożyczalni pojazdów: flota, dostępność, rezerwacje i płatności. Za darmo na WordPress.org."
 
-#: admin-app/src/components/tabs/About.jsx:137
+#: admin-app/src/components/tabs/About.jsx:139
 msgid "View MHM Rentiva on WordPress.org"
 msgstr "Zobacz MHM Rentiva na WordPress.org"
 
