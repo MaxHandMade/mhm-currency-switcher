@@ -7,15 +7,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-31T08:06:28+00:00\n"
+"POT-Creation-Date: 2027-01-02T02:58:44+00:00\n"
 "PO-Revision-Date: 2026-12-31 00:08+0000\n"
 "Language: nl_NL\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: mhm-currency-switcher\n"
 "X-Generator: po-cevir.py\n"
 
-#. Plugin Name of the plugin
-#: mhm-currency-switcher.php
 #: src/Admin/Settings.php:52
 #: src/Frontend/NavMenu.php:75
 #: src/Integration/Elementor/ElementorIntegration.php:101
@@ -31,8 +29,8 @@ msgstr "https://wpalemi.com/currency-switcher/"
 
 #. Description of the plugin
 #: mhm-currency-switcher.php
-msgid "Multi-currency support for WooCommerce with real-time exchange rates and seamless checkout integration."
-msgstr "Ondersteuning voor meerdere valuta's in WooCommerce met realtime wisselkoersen en naadloze integratie met het afrekenen."
+msgid "Currency switcher for WooCommerce: show prices and check out in the customer's currency, with automatic exchange rates."
+msgstr "Valutawisselaar voor WooCommerce: prijzen en afrekenen in de valuta van de klant, met automatische wisselkoersen."
 
 #. Author of the plugin
 #: mhm-currency-switcher.php
@@ -1263,3 +1261,8 @@ msgstr "Wordt bij de koers opgeteld, niet bij de prijs: %1$s + %2$s = %3$s."
 #, js-format
 msgid "Prices become about %s times as high."
 msgstr "Prijzen worden ongeveer %s keer zo hoog."
+
+#. Plugin Name of the plugin
+#: mhm-currency-switcher.php
+msgid "MHM Currency Switcher – Multi Currency for WooCommerce"
+msgstr "MHM Currency Switcher – Meerdere valuta's voor WooCommerce"

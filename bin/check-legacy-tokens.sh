@@ -16,7 +16,7 @@ STATUS=0
 # Every shipped surface. Mirrors check-no-license-refs.sh's SCAN_ALL, which
 # already learned this lesson: a violation in the root bootstrap or in
 # uninstall.php ships just as surely as one in src/.
-SOURCE_ROOTS="src/ assets/ admin-app/src/ mhm-currency-switcher.php uninstall.php readme.txt README.md README-tr.md docs/kullanim-kilavuzu.md"
+SOURCE_ROOTS="src/ assets/ admin-app/src/ mhm-currency-switcher.php uninstall.php readme.txt changelog.txt README.md README-tr.md docs/kullanim-kilavuzu.md"
 
 # tests/ is deliberately out of scope: tests carry forbidden tokens ON PURPOSE
 # (asserting that an old name is no longer recognised). Their closure is
@@ -46,7 +46,8 @@ scan() {
 	fi
 }
 
-# readme.txt's `== Changelog ==` section legitimately names old shortcodes.
+# The `== Changelog ==` section legitimately names old shortcodes, in readme.txt
+# and in changelog.txt, where the older notes live.
 # The exemption is SECTION-bound, not file-bound: a hit above that heading
 # is still a failure.
 #
@@ -64,7 +65,7 @@ filter_readme_changelog() {
 	while IFS= read -r line; do
 		path="${line%%:*}"
 		base="${path##*/}"
-		if [ "$base" = "readme.txt" ]; then
+		if [ "$base" = "readme.txt" ] || [ "$base" = "changelog.txt" ]; then
 			if [ -z "${changelog_cache[$path]+set}" ]; then
 				changelog_cache[$path]=$(grep -n '^== Changelog ==' -- "$path" 2>/dev/null | head -1 | cut -d: -f1)
 			fi

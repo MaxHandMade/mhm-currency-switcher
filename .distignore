@@ -91,6 +91,7 @@ README-tr.md
 # that ships.
 README.md
 # readme.txt is the WordPress.org standard — KEEP
+# changelog.txt holds the older release notes that left readme.txt — KEEP
 
 # Translation catalogues: the RUNTIME files ship, the editable source does not.
 #

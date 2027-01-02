@@ -292,6 +292,7 @@ assets/images/flags/zw.svg
 assets/js/cache-notice-snooze.js
 assets/js/price-converter.js
 assets/js/switcher.js
+changelog.txt
 languages/mhm-currency-switcher-de_DE-8cd971876f635cc43f0d9e68f8f44c64.json
 languages/mhm-currency-switcher-de_DE.l10n.php
 languages/mhm-currency-switcher-de_DE.mo
