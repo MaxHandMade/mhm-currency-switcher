@@ -192,12 +192,14 @@ Kök seviyede **yalnız beş dosya**: `mhm-currency-switcher.php`, `readme.txt`,
 Release'i öne almak, doğrulanmamış bir asset'i indirilebilir yapar.
 
 ```bash
-# 1. Versiyonu bump et — ALTI yer, hiçbirini atlama:
+# 1. Versiyonu bump et — YEDİ yer, hiçbirini atlama:
 #    - mhm-currency-switcher.php  header "Version:"
 #    - mhm-currency-switcher.php  define MHMCS_VERSION
 #    - readme.txt                 Stable tag
 #    - readme.txt                 "== Changelog ==" altına yeni "= X.Y.Z =" bloğu;
 #                                 en eski sürümün notu changelog.txt'nin başına taşınır
+#    - readme.txt                 "== Upgrade Notice ==" için de aynısı: yeni blok eklenir,
+#                                 en eskisi changelog.txt'deki aynı bölümün başına taşınır
 #    - CHANGELOG.md               yeni "## [X.Y.Z]" girdisi
 #    - languages/*.pot ve *.po    Project-Id-Version
 #      Sonra kataloğu YENİDEN DERLE (make-mo + make-php + make-json): .mo ve

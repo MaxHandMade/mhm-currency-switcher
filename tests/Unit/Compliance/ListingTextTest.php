@@ -163,8 +163,8 @@ class ListingTextTest extends TestCase {
 
 		// Upgrade notices exist since 2.2.0, and follow their version's notes.
 		$noticed = static fn( array $versions ): array => array_values( array_filter( $versions, static fn( string $version ): bool => version_compare( $version, '2.2.0', '>=' ) ) );
-		$this->assertSame( $noticed( $recent ), $this->versions( 'readme.txt', 'Upgrade Notice' ) );
-		$this->assertSame( $noticed( $older ), $this->versions( 'changelog.txt', 'Upgrade Notice' ) );
+		$this->assertSame( $noticed( $recent ), $this->versions( 'readme.txt', 'Upgrade Notice' ), 'readme.txt: each release note needs its upgrade notice.' );
+		$this->assertSame( $noticed( $older ), $this->versions( 'changelog.txt', 'Upgrade Notice' ), 'changelog.txt: a moved release note takes its upgrade notice along.' );
 		$this->assertStringContainsString( '/changelog.txt', $this->source( 'readme.txt' ), 'The readme must say where the older notes are.' );
 	}
 }
