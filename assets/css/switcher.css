@@ -105,6 +105,9 @@
    `display: block`, which put the flag on top of the currency code. */
 .mhmcs-switcher .mhmcs-option {
 	display: flex !important;
+	/* The same as the button. Without it the list inherits the line height of
+	   the menu: 80px in Astra, which made every row 92px high. */
+	line-height: 1.4;
 }
 
 .mhmcs-switcher .mhmcs-flag {

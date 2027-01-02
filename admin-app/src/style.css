@@ -77,6 +77,15 @@
 	margin-bottom: 20px;
 }
 
+/*
+ * Five tabs do not fit on one line of a phone: at 375px they needed 445px, the
+ * page scrolled sideways and "About" was outside the screen. On a wider screen
+ * they fit on one line and this changes nothing.
+ */
+.mhmcs-admin .components-tab-panel__tabs {
+	flex-wrap: wrap;
+}
+
 .mhmcs-admin .components-tab-panel__tabs-item.is-active {
 	box-shadow: inset 0 -3px 0 var( --mhmcs-brand-2 );
 	font-weight: 600;
