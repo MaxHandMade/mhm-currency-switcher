@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.4.1-blue" alt="Version 2.4.1">
+  <img src="https://img.shields.io/badge/version-2.5.0-blue" alt="Version 2.5.0">
   <img src="https://img.shields.io/badge/WordPress-7.0%2B-21759b" alt="WordPress 7.0+">
   <img src="https://img.shields.io/badge/WooCommerce-11.1%2B-96588a" alt="WooCommerce 11.1+">
   <img src="https://img.shields.io/badge/PHP-8.2%2B-777bb4" alt="PHP 8.2+">
@@ -54,7 +54,7 @@ Everything else follows from that decision:
 | **Five ways to place the switcher** | two shortcodes, two Elementor widgets, or a navigation menu item |
 | **Geolocation** | detect the visitor's country and preselect a matching currency (off by default, opt-in) |
 | **283 flag icons** | SVG, bundled, no external requests |
-| **Translation-ready** | full `.pot` template ships with the plugin; language packs (Turkish included) are delivered through WordPress.org once translations are published there |
+| **Translated** | eight languages ship with the plugin: Turkish, German, Spanish, French, Italian, Brazilian Portuguese, Dutch and Polish; a WordPress.org language pack takes precedence where there is one, and the `.pot` template is included for others |
 | **WP-CLI** | sync rates, inspect a currency, flush the cache, list what is configured |
 
 > **A note on geolocation.** Country detection goes through WooCommerce's own
@@ -245,7 +245,7 @@ never loads an admin page — build a ZIP and open it on that version:
 
 ```bash
 python bin/build-release.py
-bin/verify-wp-floor.sh up wordpress:7.0-php8.2-apache 8150 floor-ok build/mhm-currency-switcher.2.4.1.zip
+bin/verify-wp-floor.sh up wordpress:7.0-php8.2-apache 8150 floor-ok build/mhm-currency-switcher.2.5.0.zip
 bin/verify-wp-floor.sh down floor-ok
 ```
 

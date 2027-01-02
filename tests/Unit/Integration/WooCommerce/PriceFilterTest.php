@@ -268,7 +268,7 @@ class PriceFilterTest extends TestCase {
 		$hash   = array( 'existing_hash_1', 'existing_hash_2' );
 		$result = $this->price_filter->add_currency_to_hash( $hash, null, true );
 
-		$this->assertCount( 6, $result );
+		$this->assertCount( 7, $result );
 		$this->assertSame( 'USD', $result[2] );
 		$this->assertStringStartsWith( 'r:', (string) $result[3], 'The effective rate must be part of the key.' );
 		$this->assertStringStartsWith( 'q:', (string) $result[4], 'The rounding rules must be part of the key.' );
@@ -279,6 +279,7 @@ class PriceFilterTest extends TestCase {
 				. 'wc_format_decimal( $price, wc_get_price_decimals() ), and this plugin filters '
 				. 'that value per currency, so the stored number changes with it.'
 		);
+		$this->assertSame( 'b:TRY', $result[6], 'The base currency must be part of the key.' );
 	}
 
 	/**
@@ -370,6 +371,43 @@ class PriceFilterTest extends TestCase {
 			$after,
 			'The same cache key was produced for two different rates, so the range cached at the '
 				. 'first rate will be served after the second one takes effect.'
+		);
+	}
+
+	/**
+	 * 🔴 The same row under another base currency must not share a key.
+	 *
+	 * A row can outlive the base it was entered against, and the plain case is
+	 * the new base itself: a shop on EUR keeps a USD row, then makes USD its
+	 * base. Nothing is converted any more, but the row still carries the old
+	 * rate, so every component built from it is unchanged and WooCommerce
+	 * serves the range converted from EUR as the USD range.
+	 *
+	 * @return void
+	 */
+	public function test_a_changed_base_currency_changes_the_hash(): void {
+		$_COOKIE[ DetectionService::COOKIE_NAME ] = 'USD';
+
+		$rows = array(
+			array(
+				'code'    => 'USD',
+				'enabled' => true,
+				'rate'    => array( 'type' => 'manual', 'value' => 1.08 ),
+			),
+		);
+
+		$this->store->set_data( 'EUR', $rows );
+		$before = $this->price_filter->add_currency_to_hash( array(), null, true );
+
+		$this->store->set_data( 'USD', $rows );
+		$after = $this->price_filter->add_currency_to_hash( array(), null, true );
+
+		$this->assertSame( 'USD', $before[0], 'Precondition: both reads are for the same currency.' );
+		$this->assertSame( 'USD', $after[0], 'Precondition: both reads are for the same currency.' );
+		$this->assertNotSame(
+			$before,
+			$after,
+			'The range converted from the old base currency will be served as the new base range.'
 		);
 	}
 

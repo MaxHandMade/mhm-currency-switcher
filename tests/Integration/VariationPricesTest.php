@@ -65,6 +65,34 @@ class VariationPricesTest extends MhmcsIntegrationTestCase {
 	}
 
 	/**
+	 * When a configured currency becomes the shop's base, its range is the
+	 * stored prices, not the ones converted from the previous base.
+	 *
+	 * The row of the new base stays in the list with its old rate, so the
+	 * rate, the rounding rules and the decimals are all unchanged; only the
+	 * base currency itself tells the two ranges apart. Seen on a shop that
+	 * moved from USD to TRY: a hoodie at 55-60 was advertised at 2,852-3,112.
+	 *
+	 * @return void
+	 */
+	public function test_changing_the_base_currency_does_not_serve_the_old_converted_range(): void {
+		$built      = $this->create_variable_product( array( 50.0, 100.0 ) );
+		$product_id = $built['product']->get_id();
+
+		$this->set_visitor_currency( self::TARGET_CURRENCY );
+
+		$before = array_map( 'floatval', array_values( wc_get_product( $product_id )->get_variation_prices()['price'] ) );
+		$this->assertEqualsWithDelta( 100.0, min( $before ), 0.001, 'Precondition: the range converted from USD is cached (50 * 2.0).' );
+
+		update_option( 'woocommerce_currency', self::TARGET_CURRENCY );
+
+		$after = array_map( 'floatval', array_values( wc_get_product( $product_id )->get_variation_prices()['price'] ) );
+
+		$this->assertEqualsWithDelta( 50.0, min( $after ), 0.001, 'The new base range must be the stored prices.' );
+		$this->assertEqualsWithDelta( 100.0, max( $after ), 0.001, 'The new base range must be the stored prices.' );
+	}
+
+	/**
 	 * Requesting the same currency twice must reuse WooCommerce's
 	 * transient rather than recompute the range from scratch each time.
 	 *

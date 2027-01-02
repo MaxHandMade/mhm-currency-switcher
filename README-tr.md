@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/s%C3%BCr%C3%BCm-2.4.1-blue" alt="Sürüm 2.4.1">
+  <img src="https://img.shields.io/badge/s%C3%BCr%C3%BCm-2.5.0-blue" alt="Sürüm 2.5.0">
   <img src="https://img.shields.io/badge/WordPress-7.0%2B-21759b" alt="WordPress 7.0+">
   <img src="https://img.shields.io/badge/WooCommerce-11.1%2B-96588a" alt="WooCommerce 11.1+">
   <img src="https://img.shields.io/badge/PHP-8.2%2B-777bb4" alt="PHP 8.2+">
@@ -248,7 +248,7 @@ hiç yönetim sayfası yüklemez — bir ZIP üretip o sürümde açın:
 
 ```bash
 python bin/build-release.py
-bin/verify-wp-floor.sh up wordpress:7.0-php8.2-apache 8150 floor-ok build/mhm-currency-switcher.2.4.1.zip
+bin/verify-wp-floor.sh up wordpress:7.0-php8.2-apache 8150 floor-ok build/mhm-currency-switcher.2.5.0.zip
 bin/verify-wp-floor.sh down floor-ok
 ```
 

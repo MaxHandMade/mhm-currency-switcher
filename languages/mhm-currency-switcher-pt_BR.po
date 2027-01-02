@@ -1,13 +1,13 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: MHM Currency Switcher 2.4.1\n"
+"Project-Id-Version: MHM Currency Switcher 2.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mhm-currency-switcher\n"
 "Last-Translator: machine translation (Claude), pending native review\n"
 "Language-Team: Portuguese (Brazil)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-02T03:19:14+00:00\n"
+"POT-Creation-Date: 2027-01-02T05:02:59+00:00\n"
 "PO-Revision-Date: 2026-12-31 00:08+0000\n"
 "Language: pt_BR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
@@ -519,35 +519,35 @@ msgstr "Ajuda e recursos"
 msgid "Documentation"
 msgstr "Documentação"
 
-#: admin-app/src/components/tabs/About.jsx:81
-msgid "English, Turkish, German and Spanish."
-msgstr "Inglês, turco, alemão e espanhol."
+#: admin-app/src/components/tabs/About.jsx:83
+msgid "English, Turkish, German, Spanish, French, Italian, Portuguese (Brazil), Dutch and Polish."
+msgstr "Inglês, turco, alemão, espanhol, francês, italiano, português (Brasil), holandês e polonês."
 
-#: admin-app/src/components/tabs/About.jsx:89
+#: admin-app/src/components/tabs/About.jsx:91
 msgid "Support forum on WordPress.org"
 msgstr "Fórum de suporte no WordPress.org"
 
-#: admin-app/src/components/tabs/About.jsx:97
+#: admin-app/src/components/tabs/About.jsx:99
 msgid "Report a bug on GitHub"
 msgstr "Relatar um erro no GitHub"
 
-#: admin-app/src/components/tabs/About.jsx:107
+#: admin-app/src/components/tabs/About.jsx:109
 msgid "Developer"
 msgstr "Desenvolvedor"
 
-#: admin-app/src/components/tabs/About.jsx:111
+#: admin-app/src/components/tabs/About.jsx:113
 msgid "wpalemi.com"
 msgstr "wpalemi.com"
 
-#: admin-app/src/components/tabs/About.jsx:125
+#: admin-app/src/components/tabs/About.jsx:127
 msgid "Another plugin from us"
 msgstr "Outro plugin nosso"
 
-#: admin-app/src/components/tabs/About.jsx:131
+#: admin-app/src/components/tabs/About.jsx:133
 msgid "MHM Rentiva turns WordPress into a vehicle rental site: fleet, availability, bookings and payments. Free on WordPress.org."
 msgstr "O MHM Rentiva transforma o WordPress em um site de aluguel de veículos: frota, disponibilidade, reservas e pagamentos. Gratuito no WordPress.org."
 
-#: admin-app/src/components/tabs/About.jsx:137
+#: admin-app/src/components/tabs/About.jsx:139
 msgid "View MHM Rentiva on WordPress.org"
 msgstr "Ver o MHM Rentiva no WordPress.org"
 

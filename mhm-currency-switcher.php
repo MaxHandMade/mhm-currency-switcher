@@ -3,7 +3,7 @@
  * Plugin Name:       MHM Currency Switcher – Multi Currency for WooCommerce
  * Plugin URI:        https://wpalemi.com/currency-switcher/
  * Description:       Currency switcher for WooCommerce: show prices and check out in the customer's currency, with automatic exchange rates.
- * Version:           2.4.1
+ * Version:           2.5.0
  * Requires at least: 7.0
  * Requires PHP:      8.2
  * Author:            MaxHandMade
@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Plugin version.
  */
-define( 'MHMCS_VERSION', '2.4.1' );
+define( 'MHMCS_VERSION', '2.5.0' );
 
 /**
  * Plugin main file.
