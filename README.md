@@ -67,11 +67,11 @@ Everything else follows from that decision:
 
 ## Screenshots
 
-The switcher in a live shop's navigation menu, and a shop priced in US dollars
+The switcher in a shop's navigation menu, and a shop priced in US dollars
 as a visitor sees it after choosing Turkish lira:
 
 <p>
-  <img src=".wordpress-org/screenshot-2.png" alt="Currency switcher in a site's navigation menu, dropdown open showing Turkish lira, US dollar, euro and pound sterling" width="420">
+  <img src=".wordpress-org/screenshot-2.png" alt="Currency switcher in a site's navigation menu, dropdown open showing US dollar, Turkish lira, euro and pound sterling" width="420">
 </p>
 
 <p>
@@ -170,7 +170,9 @@ both settings have consequences, and they are different ones.
 
 ## Accepted limits
 
-Full explanations live in [readme.txt](readme.txt) under "Known limits". In short:
+Full explanations are on the
+[Known limits](https://maxhandmade.github.io/mhm-currency-switcher-docs/docs/known-limits/)
+page of the documentation. In short:
 
 - **Off is not exactly the pre-1.1.0 behaviour.** Three fixes sit above the
   setting and stay either way: no conversion on admin screens or admin AJAX,

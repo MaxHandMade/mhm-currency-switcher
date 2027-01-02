@@ -68,11 +68,11 @@ Geri kalan her şey bu karardan çıkar:
 
 ## Ekran görüntüleri
 
-Canlı bir mağazanın navigasyon menüsündeki switcher ve ABD doları ile fiyatlanan
+Bir mağazanın navigasyon menüsündeki switcher ve ABD doları ile fiyatlanan
 bir mağazayı ziyaretçi Türk lirası seçtiğinde gördüğü hâli:
 
 <p>
-  <img src=".wordpress-org/screenshot-2.png" alt="Bir sitenin navigasyon menüsünde para birimi switcher'ı; açılır liste Türk lirası, ABD doları, euro ve sterlini gösteriyor" width="420">
+  <img src=".wordpress-org/screenshot-2.png" alt="Bir sitenin navigasyon menüsünde para birimi switcher'ı; açılır liste ABD doları, Türk lirası, euro ve sterlini gösteriyor" width="420">
 </p>
 
 <p>
@@ -171,7 +171,9 @@ sonuçları var ve bunlar birbirinden farklı.
 
 ## Kabul edilen sınırlar
 
-Tam açıklamalar [readme.txt](readme.txt) içinde "Known limits" başlığı altında.
+Tam açıklamalar belgelerin
+[Bilinen Sınırlar](https://maxhandmade.github.io/mhm-currency-switcher-docs/tr/docs/known-limits/)
+sayfasında.
 Kısaca:
 
 - **Kapalı hâli, 1.1.0 öncesinin birebir aynısı değil.** Üç düzeltme bu ayarın
